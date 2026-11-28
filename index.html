@@ -1458,7 +1458,7 @@ const STD=[
  [/romanian|rdl|stiff/,"Romanian deadlift",[.75,1.1,1.5,2,2.6],"bw"],
  [/deadlift/,"Deadlift",[1,1.5,2,2.5,3],"bw"],
  [/seated calf/,"Seated calf raise",[.3,.6,1,1.5,2],"bw"],
- [/leg press calf/,"Leg press calf raise (stack machine)",[.4,.75,1.15,1.6,2.1],"bw"],
+ [/leg press calf/,"Leg press calf raise (stack machine, short range)",[.8,1.3,2,2.8,3.6],"bw"],
  [/calf/,"Calf raise",[.5,1,1.5,2.25,3],"bw"],
  [/leg press.*(sled|45|plate)|(sled|45°?|plate).*leg press/,"Leg press (45° plate-loaded sled)",[1,1.75,2.75,4,5.25],"bw"],
  [/leg press/,"Leg press (stack machine, machines vary)",[.6,1,1.5,2.1,2.8],"bw"],
@@ -1988,7 +1988,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-11-28m";
+const BUILD="2026-11-28n";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
