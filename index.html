@@ -498,7 +498,7 @@ function vToday(){
 }
 const curW=()=>state.workouts.find(w=>w.d===ui.date);
 const ALT=[["Leg extensions",/leg ext|sissy/i,["Leg extension","Single-leg extension","Sissy squat"]],
-["Hamstrings · curls",/leg curl|hamstring curl|nordic/i,["Lying leg curl","Seated leg curl","Standing single-leg curl","Nordic curl"]],
+["Hamstrings · curls",/leg curl|hamstring curl|nordic/i,["Lying leg curl","Seated leg curl","Standing single-leg curl","Dumbbell lying leg curl","Slider leg curl","Nordic curl"]],
 ["Rear delts",/rear|face ?pull|reverse (pec|fly)/i,["Reverse pec deck","Face pull","Cable rear delt fly","Rear delt dumbbell fly"]],
 ["Side delts",/lateral|side raise|upright/i,["Dumbbell lateral raise","Cable lateral raise","Machine lateral raise","Lean-away lateral raise","Upright row"]],
 ["Shoulders · press",/shoulder press|overhead press|military|arnold|\bohp\b/i,["Seated dumbbell shoulder press","Machine shoulder press","Barbell overhead press","Arnold press","Smith machine shoulder press"]],
@@ -536,7 +536,7 @@ const LIB={"🦵 Legs":[["Quads",[["Back squat","4×6–10"],["Front squat","4×
   ["Forearms & grip",[["Wrist curl","3×12–20"],["Reverse curl","3×10–15"],["Farmer's carry","3×40 s"],["Dead hang","3×30 s"]]]],
 "🧱 Core":[["Abs",[["Cable crunch","3×10–15"],["Hanging leg raise","3×8–15"],["Ab wheel rollout","3×8–12"],["Decline crunch","3×12–20"],["Machine crunch","3×10–15"],["Russian twist","3×16–20"],["Dead bug","3×10–12"],["Pallof press","3×10–12"]]],
   ["Holds",[["Plank","3×45 s"],["Side plank","3×30 s"],["Hollow hold","3×30 s"],["L-sit","3×20 s"]]]]};
-const notUni=n=>/pec deck|cable fly|crossover|low-to-high cable|high-to-low cable/i.test(n)||(/leg curl/i.test(n)&&!/nordic|dumbbell|\bdb\b|slider|ball/i.test(n))||(/abduct|adduct/i.test(n)&&!/band|side-lying|copenhagen/i.test(n));
+const notUni=n=>/pec deck|cable fly|crossover|low-to-high cable|high-to-low cable/i.test(n)||(/leg curl/i.test(n)&&!/nordic|dumbbell|\bdb\b|slider|ball|standing/i.test(n))||(/abduct|adduct/i.test(n)&&!/band|side-lying|copenhagen/i.test(n));
 function exLib(key,W){const regs=Object.keys(LIB),nm=((W&&W.name)||"").toLowerCase();if(!ui.exr)ui.exr=/push|chest/.test(nm)?regs[1]:/pull|back/.test(nm)?regs[2]:/shoulder/.test(nm)?regs[3]:/arm/.test(nm)?regs[4]:/core|abs/.test(nm)?regs[5]:regs[0];
   const have=new Set(W?W.ex.map(e=>norm(e.n)):[]),uni=(state.settings.gym||"uni")==="uni",open=key==="custom"||ui.libOpen;
   return`<section class="card"><details ${open?"open":""} data-d="lib"><summary><h2 style="display:inline;margin:0">📚 Exercise library</h2> <span class="mut sm">tap to add</span></summary>
@@ -1214,7 +1214,7 @@ function aiRv(kind){const key=GK(),T=RVK[kind][0];
    <details style="margin-top:8px"><summary class="sm">Wins and fixes</summary>${li("✅ Going well",r.wins)}${li("⚠️ Fix",r.fixes)}</details>
    <div class="exh" style="margin-top:10px"><span class="mut sm">Updated ${new Date(R.at).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})}${R.h!==h?" · new data since":""}</span><button class="ghost" data-a="rvgo" data-k="${kind}" ${busy?"disabled":""} style="min-height:34px;padding:4px 12px">↻ Refresh</button></div>`
   :busy?"":`<button class="pri wide" style="margin-top:8px" data-a="rvgo" data-k="${kind}">Analyze</button>`}</section>`}
-const GYMEQ={uni:"Uni gym (GUC): free weights, benches, barbells, dumbbells in 2 kg steps, common machines. NO pec deck / fly machine, NO cable crossover or cable fly station, NO leg curl machine (lying or seated), NO hip abduction or adduction machine. Dumbbells: 2, 4, 6, 8 kg, then steps of 4 (12, 16, 20…).",other:"The Cave gym: full equipment incl. cable stations, cable crossover and pec deck / fly machine. Dumbbells in 2.5 kg steps but there is no 27.5 kg pair (25 then 30)."};
+const GYMEQ={uni:"Uni gym (GUC): free weights, benches, barbells, dumbbells in 2 kg steps, common machines. NO pec deck / fly machine, NO cable crossover or cable fly station, NO leg curl machine (lying or seated) — but standing single-leg curls work on the leg extension machine, NO hip abduction or adduction machine. Dumbbells: 2, 4, 6, 8 kg, then steps of 4 (12, 16, 20…).",other:"The Cave gym: full equipment incl. cable stations, cable crossover and pec deck / fly machine. Dumbbells in 2.5 kg steps but there is no 27.5 kg pair (25 then 30)."};
 let gaBusy=0;
 function gaCtx(){const S=state.settings,g=S.gym||"uni",key=sessKey(),P=state.plan[key]||{name:key,ex:[]},SK=((state.skip||{})[ui.date])||[],W=curW(),o=[];
   o.push(`DATE: ${ui.date} (${pd(ui.date).toDateString()}). Session: ${key==="custom"?((curW()||{}).name||"Custom session")+" (custom workout set by his in-person coach; respect the coach's choices, only adjust if Karim asks)":P.name}. Gym today: ${GYMS[g]}. ${GYMEQ[g]} Dumbbells available here (kg): ${dbs().join(", ")||"unknown"}.`);
@@ -1975,6 +1975,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("tdev1128")){state.h
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("unilegs")){state.gymSwap=state.gymSwap||{};const G=state.gymSwap.uni=state.gymSwap.uni||{};if(!G["leg curl"])G["leg curl"]="Dumbbell lying leg curl";state.seeded.push("unilegs")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("smithform")){state.strict=state.strict||{};for(const w of state.workouts)for(const e of w.ex)if(/smith/i.test(e.n)&&/squat|rdl|romanian|stiff/i.test(e.n))state.strict[norm(e.n)]=1;for(const n of ["Smith machine squat","Smith machine Romanian deadlift","Smith machine stiff-leg deadlift"])state.strict[norm(n)]=1;state.seeded.push("smithform")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("learnmode")){state.strict=state.strict||{};state.learn=state.learn||{};for(const k of Object.keys(state.strict))if(/smith/.test(k)&&/squat|rdl|romanian|stiff/.test(k)){delete state.strict[k];state.learn[k]=1}state.seeded.push("learnmode")}}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("unistandcurl")){state.gymSwap=state.gymSwap||{};const G=state.gymSwap.uni=state.gymSwap.uni||{};G["leg curl"]="Standing single-leg curl";state.seeded.push("unistandcurl")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("bulkbar1")){if(!state.foods.some(f=>/^Bulk Muscle protein bar/i.test(f.n)))state.foods.unshift({id:uid(),n:"Bulk Muscle protein bar (white choco cheesecake)",u:"1 bar (70 g)",k:291,p:20,c:32.5,f:9});state.seeded.push("bulkbar1");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("hidefly")){state.hiddenLifts=state.hiddenLifts||[];const ks=new Set(["dumbbell fly"]);for(const W of state.workouts)for(const e of W.ex)if(/(dumbbell|db) ?fly/i.test(e.n))ks.add(norm(e.n));for(const k of ks)if(!state.hiddenLifts.includes(k))state.hiddenLifts.push(k);state.seeded.push("hidefly");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("inbody1122")){const o=state.body.find(q=>q.d==="2026-11-22"),x={w:70.5,smm:30.9,bfm:16.4,pbf:23.2};if(o)Object.assign(o,x);else state.body.push({d:"2026-11-22",...x});state.body.sort((a,b)=>a.d.localeCompare(b.d));state.seeded.push("inbody1122");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
@@ -1983,7 +1984,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-11-28j";
+const BUILD="2026-11-28k";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
