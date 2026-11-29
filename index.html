@@ -1450,7 +1450,7 @@ const STD=[
  [/machine (chest )?press|chest press/,"Machine chest press (machines vary)",[.4,.65,.95,1.35,1.8],"bw"],
  [/bench|decline press|flat.*press/,"Bench press",[.5,.75,1,1.5,2],"bw"],
  [/overhead.*(ext|tricep)|tricep.*overhead/,"Overhead triceps extension",[.12,.22,.36,.55,.78],"bw"],
- [/machine.*shoulder|shoulder.*machine/,"Machine shoulder press (machines vary)",[.4,.65,.95,1.3,1.7],"bw"],
+ [/machine.*shoulder|shoulder.*machine/,"Machine shoulder press (machines vary)",[.45,.75,1.1,1.5,2],"bw"],
  [/overhead|ohp|military|shoulder press/,"Shoulder press",[.35,.55,.8,1.1,1.4],"bw"],
  [/smith.*squat/,"Smith machine squat (plates only, bar not counted)",[.45,.85,1.2,1.75,2.25],"bw"],
  [/hack squat|pendulum/,"Hack squat",[.5,1,1.5,2.25,3],"bw"],
@@ -1469,17 +1469,17 @@ const STD=[
  [/leg ext/,"Leg extension",[.35,.6,.9,1.3,1.75],"bw"],
  [/hip thrust/,"Hip thrust",[.75,1.25,1.75,2.5,3.25],"bw"],
  [/glute bridge(?!.*hold)/,"Glute bridge",[.6,1,1.5,2.1,2.8],"bw"],
- [/abduct/,"Hip abduction",[.6,.9,1.25,1.7,2.2],"bw"],
- [/adduct/,"Hip adduction",[.6,.9,1.25,1.7,2.2],"bw"],
+ [/abduct/,"Hip abduction",[.7,1.05,1.5,2.1,2.8],"bw"],
+ [/adduct/,"Hip adduction",[.7,1.05,1.5,2.1,2.8],"bw"],
  [/pull-?ups?\b|\bchin-?ups?\b/,"Pull-ups",[1,4,10,18,27],"reps"],
  [/\bdips?\b/,"Dips",[1,6,14,24,35],"reps"],
  [/push-?ups?/,"Push-ups",[4,15,30,45,65],"reps"],
- [/straight.?arm/,"Straight-arm pulldown",[.15,.3,.45,.6,.8],"bw"],
+ [/straight.?arm/,"Straight-arm pulldown",[.12,.22,.35,.5,.68],"bw"],
  [/pulldown|lat pull/,"Lat pulldown",[.5,.75,1,1.3,1.65],"bw"],
  [/(dumbbell|db).*row|one.?arm.*row/,"Dumbbell row (per hand)",[.2,.35,.55,.8,1.05],"bw"],
  [/barbell row|bent.*row|pendlay/,"Barbell row",[.5,.75,1,1.5,1.75],"bw"],
  [/chest-?supported row|t-?bar|iso.?lateral row|hammer.*row/,"Chest-supported / plate-loaded row (plates only)",[.6,1,1.5,2.1,2.8],"bw"],[/cable row|seated row|machine row/,"Seated / machine row",[.5,.75,1,1.4,1.75],"bw"],
- [/(dumbbell|db|hammer|incline|spider|concentration).*curl/,"Dumbbell curl (per hand)",[.1,.18,.28,.42,.55],"bw"],
+ [/(incline|spider|concentration|preacher).*curl/,"Strict curl: incline / preacher / spider (per hand)",[.07,.12,.18,.27,.36],"bw"],[/(dumbbell|db|hammer).*curl/,"Dumbbell curl (per hand)",[.1,.18,.28,.42,.55],"bw"],
  [/curl/,"Barbell / cable curl",[.2,.4,.6,.85,1.1],"bw"],
  [/pushdown|push-down|tricep.*(ext|press)/,"Triceps pushdown",[.2,.35,.55,.75,1],"bw"],
  [/(ez|bar).*skull|skull.*\b(ez|bar)\b/,"Skull crushers (EZ bar)",[.15,.3,.5,.7,.9],"bw"],
@@ -1995,7 +1995,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-11-29e";
+const BUILD="2026-11-29f";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
