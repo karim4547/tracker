@@ -574,7 +574,7 @@ const isDB=n=>/dumbbell|\bdb\b|hammer|lateral|incline curl|arnold|kickback|goble
 function dbs(){const S=state.settings;return String(S.gym==="other"?S.dbO:S.dbU).split(/[,\s]+/).map(Number).filter(x=>x>0).sort((a,b)=>a-b)}
 function dbNext(w,dir){const L=dbs();if(!L.length)return Math.max(0,w+dir*state.settings.incD);return dir>0?(L.find(x=>x>w+0.01)??L[L.length-1]):([...L].reverse().find(x=>x<w-0.01)??L[0])}
 function dbNear(w){const L=dbs();if(!L.length||L.some(x=>Math.abs(x-w)<0.01))return w;return L.reduce((a,x)=>Math.abs(x-w)<Math.abs(a-w)-0.01?x:a,L[0])}
-function incOf(n){const S=state.settings;n=n.toLowerCase();if(/dumbbell|\bdb\b|hammer|lateral|incline curl|arnold|kickback|goblet/.test(n))return S.incD;if(/cable|machine|pulldown|pushdown|push-down|pec deck|leg press|leg ext|leg curl|smith|face pull|rope/.test(n))return S.incM;return S.incB}
+function incOf(n){const S=state.settings;n=n.toLowerCase();if(/dumbbell|\bdb\b|hammer|lateral|incline curl|arnold|kickback|goblet/.test(n))return S.incD;if(/cable|machine|chest-?supported row|t-?bar|pulldown|pushdown|push-down|pec deck|leg press|leg ext|leg curl|smith|face pull|rope/.test(n))return S.incM;return S.incB}
 function histOf(n,before,anyGym){const g=state.settings.gym||"uni",sep=!anyGym&&isMach(n)&&(state.sepGym||{})[norm(n)]!==0;return state.workouts.filter(w=>w.d<before&&(!sep||(w.gym||"uni")===g)).sort((a,b)=>b.d.localeCompare(a.d)).map(w=>{const e=w.ex.find(x=>norm(x.n)===norm(n)&&x.sets.length);return e?{d:w.d,sets:e.sets}:null}).filter(Boolean)}
 function bestOf(n,skipD,skipJ){let b={e:0,w:0,r:0};for(const W of state.workouts){const e=W.ex.find(x=>norm(x.n)===norm(n));if(!e)continue;e.sets.forEach((s,j)=>{if(W.d===skipD&&j>=skipJ)return;const v=e1(s[0],s[1]);if(v>b.e)b.e=v;if(s[0]>b.w)b.w=s[0];if(!s[0]&&s[1]>b.r)b.r=s[1]})}return b}
 const wsOf=sets=>{const top=Math.max(...sets.map(s=>s[0]));return{top,reps:sets.filter(s=>s[0]===top).map(s=>s[1])}};
@@ -1654,7 +1654,7 @@ function render(){
 const shift=n=>{const d=pd(ui.date);d.setDate(d.getDate()+n);ui.date=ymd(d);render()};
 function addEntry(x,q){const e={id:uid(),n:x.n,k:+x.k||0,p:+x.p||0,c:+x.c||0,f:+x.f||0,q:q||1};if(x.ing)e.ing=x.ing;if(x.sid){const sp=stk().find(z=>z.id===x.sid);if(sp){sp.q=Math.max(0,r1((sp.q||0)-e.q));e.sid=x.sid}}(state.logs[ui.date]=state.logs[ui.date]||[]).push(e);ui.newE=e.id;commit();sfx("add");const G=grade(e.k,e.p);toast(`Added ${esc(x.n)} · ${fmt(e.k*e.q)} kcal${G?` · <b>${G[1]}</b> ${G[3].toLowerCase()}`:""}`,"good",["undo","Undo"])}
 function ensureW(){let W=curW();if(!W){W={d:ui.date,s:sessKey(),ex:[],gym:state.settings.gym||"uni"};state.workouts.push(W)}else if(!W.gym)W.gym=state.settings.gym||"uni";return W}
-const isMach=n=>/machine|leg ext|leg curl|leg press|pec deck|cable|pushdown|pulldown|lat pull|seated row|abduct|adduct|calf raise|hack squat|smith|reverse pec|rope/i.test(n||"")&&!/dumbbell|barbell|\bdb\b|bodyweight/i.test(n||"");
+const isMach=n=>/machine|chest-?supported row|t-?bar|leg ext|leg curl|leg press|pec deck|cable|pushdown|pulldown|lat pull|seated row|abduct|adduct|calf raise|hack squat|smith|reverse pec|rope/i.test(n||"")&&!/dumbbell|barbell|\bdb\b|bodyweight/i.test(n||"");
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
   if(a==="prev")shift(-1);else if(a==="next")shift(1);else if(a==="tod"){ui.date=ymd(new Date());render()}
@@ -1995,7 +1995,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-11-29b";
+const BUILD="2026-11-29c";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
