@@ -324,7 +324,7 @@ function durMin(t){t=String(t||"");let m=0,u=0;const h=t.match(/(\d+(?:[.,]\d+)?
   if(h){m+=parseFloat(h[1].replace(",","."))*60;u=1}if(mi){m+=parseFloat(mi[1].replace(",","."));u=1}if(se){m+=parseFloat(se[1].replace(",","."))/60;u=1}if(!u&&c){m=+c[1]*60+ +c[2]+(c[3]?+c[3]/60:0);u=1}return u?m:null}
 const posMin=t=>{t=String(t||"").trim();if(!/^\d+(?::\d{1,2}){0,2}(?:\.\d+)?$/.test(t))return null;return t.split(":").reduce((a,b)=>a*60+parseFloat(b),0)/60};
 const stDur=(k,t)=>k!=="sleep"?(posMin(t)??durMin(t)):durMin(t);
-const hmS=m=>m==null?"–":`${Math.floor(m/60)}h ${z(Math.round(m%60))}m`;
+const hmS=m=>{if(m==null)return"–";m=Math.round(m);return `${Math.floor(m/60)}h ${z(m%60)}m`};
 function numOf(v){v=String(v||"").replace(/,(?=\d{3}\b)/g,"").replace(",",".");const m=v.match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null}
 function parseHK(txt){if(!/TRK/i.test(txt||""))return null;const o={},V={},U={},SV=[],SD=[];let cur=null;
   for(const raw of txt.split(/\n|;|\|/)){const line=raw.trim();if(!line||/^TRK$/i.test(line))continue;const m=line.match(/^([a-z][a-z0-9]*)\s*[:=]\s*(.*)$/i);
@@ -1420,9 +1420,9 @@ function vWatchP(){
   {const SL=has.filter(d=>K(d).sleep!=null),ln=SL[SL.length-1];
    if(SL.length){const h=K(ln),st=[["deep","Deep","#6366f1"],["core","Core","#3b82f6"],["rem","REM","#22d3ee"],["awake","Awake","#f59e0b"]].filter(x=>h[x[0]]!=null),tt=st.reduce((a,x)=>a+h[x[0]],0)||1;
      G.wsl={unit:"h",line:S.sleep,vals:SL.slice(-14).map(d=>[lab(d),r1(K(d).sleep),K(d).sleep>=S.sleep?"var(--grn)":K(d).sleep>=S.sleep-1?"var(--yel)":"var(--red)"])};
-     const stg=(h.deep||0)+(h.core||0)+(h.rem||0),base=stg>30?stg:h.sleep*60,uns=Math.round(h.sleep*60-stg),dp=h.deep!=null?h.deep/base*100:null,rp=h.rem!=null?h.rem/base*100:null,av=mean(SL.slice(-7).map(d=>K(d).sleep)),sdv=sd(SL.slice(-7).map(d=>K(d).sleep));
-     out+=card("😴 Sleep",`<div class="stats">${stat("Last night",hmS(h.sleep*60),short(ln))}${stat("7-day average",hmS(av*60),`goal ${S.sleep} h`,av>=S.sleep?"ok":"bad")}${dp!=null?stat("Deep",Math.round(dp)+"%",dp>=13?"healthy (13–23%)":"low (aim 13–23%)",dp>=13?"ok":"bad"):""}${rp!=null?stat("REM",Math.round(rp)+"%",rp>=18?"healthy (20–25%)":"low (aim 20–25%)",rp>=18?"ok":"bad"):""}</div>${stg>30&&uns>15?`<p class="mut sm">${hmS(uns)} had no stages (a nap or sleep added without the Watch), so Deep and REM are % of the ${hmS(stg)} the Watch tracked.</p>`:""}
-     ${st.length?`<div style="display:flex;height:16px;border-radius:9px;overflow:hidden;margin:8px 0">${st.map(x=>`<i style="width:${h[x[0]]/tt*100}%;background:${x[2]}"></i>`).join("")}</div><p class="sm">${st.map(x=>`<span style="color:${x[2]}">●</span> ${x[1]} ${hmS(h[x[0]])}`).join(" · ")}</p>`:`<p class="mut sm">Add the sleep-stage blocks in Settings → Apple Health to see deep, core and REM.</p>`}
+     const stg=(h.deep||0)+(h.core||0)+(h.rem||0),base=stg>30?stg:h.sleep*60,uns=Math.round(h.sleep*60-stg),est=stg>30&&uns>15,E=k=>est&&["deep","core","rem"].includes(k)?h[k]*(1+uns/stg):h[k],dp=h.deep!=null?h.deep/base*100:null,rp=h.rem!=null?h.rem/base*100:null,av=mean(SL.slice(-7).map(d=>K(d).sleep)),sdv=sd(SL.slice(-7).map(d=>K(d).sleep));
+     out+=card("😴 Sleep",`<div class="stats">${stat("Last night",hmS(h.sleep*60),short(ln))}${stat("7-day average",hmS(av*60),`goal ${S.sleep} h`,av>=S.sleep?"ok":"bad")}${dp!=null?stat("Deep",Math.round(dp)+"%",dp>=13?"healthy (13–23%)":"low (aim 13–23%)",dp>=13?"ok":"bad"):""}${rp!=null?stat("REM",Math.round(rp)+"%",rp>=18?"healthy (20–25%)":"low (aim 20–25%)",rp>=18?"ok":"bad"):""}</div>${stg>30&&uns>15?`<p class="mut sm">${hmS(uns)} was recorded without stages. The ~ amounts below estimate it using the same mix as your tracked ${hmS(stg)}.</p>`:""}
+     ${st.length?`<div style="display:flex;height:16px;border-radius:9px;overflow:hidden;margin:8px 0">${st.map(x=>`<i style="width:${E(x[0])/(est?h.sleep*60+(h.awake||0):tt)*100}%;background:${x[2]}"></i>`).join("")}</div><p class="sm">${st.map(x=>`<span style="color:${x[2]}">●</span> ${x[1]} ${est&&x[0]!=="awake"?"~":""}${hmS(E(x[0]))}`).join(" · ")}</p>`:`<p class="mut sm">Add the sleep-stage blocks in Settings → Apple Health to see deep, core and REM.</p>`}
      <div class="fig short"><svg data-g="wsl" role="img" aria-label="Sleep per night"></svg></div><p class="sm">${SL.length>=4?(sdv>1?`Your sleep swings by about ${r1(sdv)} h night to night. A steady bedtime matters almost as much as total hours for recovery and fat loss.`:"Your sleep length is consistent. Keep the same bedtime."):"Sleep trends build up over a few nights."} Deep sleep is when most growth hormone is released, so it's the stage that matters most for muscle.</p>`)}}
   {const h=K(T),Lx=has.slice(-7),av=k=>{const v=Lx.map(d=>K(d)[k]).filter(x=>x!=null);return v.length?mean(v):null},bt=hkBase("temp",T,14);
    const sp=av("spo2"),tp=h.temp??av("temp"),ns=av("noise"),dl=av("daylight"),ws=av("wspeed"),hr=Math.max(...has.map(d=>K(d).hrrec||0))||null,sd2=av("stand");
@@ -1995,7 +1995,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-11-29a";
+const BUILD="2026-11-29b";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
