@@ -1586,8 +1586,8 @@ function liftSheet(n){
   const byW={};for(const q of x.s)for(const t of q.sets)byW[t[0]]=Math.max(byW[t[0]]||0,t[1]);
   const C=coach(x.n,"",[...x.s].reverse());
   sheet(`<h2>${esc(x.n)}</h2><button class="lnk sm" data-a="hidelift" data-n="${esc(x.n)}" style="margin:-4px 0 6px">🙈 Hide from progress</button>${r?`<div class="lt" style="margin:6px 0 10px"><span class="lvl big" style="--c:${LV[r.lvl][1]}">${LV[r.lvl][0]}</span><span class="mut sm">${esc(r.name)} standard</span></div>
-  <div class="ladv">${LV.map((l,k)=>`<div class="${k===r.lvl?"on":""}" style="--c:${l[1]}"><b>${l[0]}</b><span>${r.kind==="reps"?(k?r.lv[k-1]:0)+"+ reps":(k?r1(r.lv[k-1]*r.bw):0)+"+ kg"}</span></div>`).join("")}</div>
-  <p class="sm">${r.next?`You're at <b>${r.cur}</b>${r.kind==="bw"?" estimated max":""}. <b>${r.gap}</b> more gets you to <b>${LV[r.lvl+1][0]}</b>. At about 1% a week that's roughly ${Math.max(1,Math.ceil(Math.log(r.next/Math.max(r.val,1e-3))/Math.log(1.01)))} weeks.`:`Top level. Hold it and keep form perfect.`}</p>`:`<p class="mut sm">No standard for this exercise yet. Progress still tracked below.</p>`}
+  <div class="ladv">${LV.map((l,k)=>`<div class="${k===r.lvl?"on":""}" style="--c:${l[1]}"><b>${l[0]}</b><span>${r.kind==="reps"?(k?r.lv[k]+"+ reps":"under "+r.lv[1]+" reps"):(k?r1(r.lv[k]*r.bw)+"+ kg":"under "+r1(r.lv[1]*r.bw)+" kg")}</span></div>`).join("")}</div>
+  <p class="sm">${r.avg&&x.rg?`You use this machine at both gyms, so your level is the average: ${Object.entries(x.rg).map(([g,q])=>`${GYMS[g]||g} <b>${q.cur}</b> (${LV[q.lvl][0]})`).join(" · ")}. Machines differ, so the same effort reads differently at each gym.`:r.next?`You're at <b>${r.cur}</b>${r.kind==="bw"?" estimated max":""}. <b>${r.gap}</b> more gets you to <b>${LV[r.lvl+1][0]}</b>. At about 1% a week that's roughly ${Math.max(1,Math.ceil(Math.log(r.next/Math.max(r.val,1e-3))/Math.log(1.01)))} weeks.`:`Top level. Hold it and keep form perfect.`}</p>`:`<p class="mut sm">No standard for this exercise yet. Progress still tracked below.</p>`}
   <div class="coach ${C.k}"><b>Next session: ${C.head}</b><span>${C.why}</span></div>
   ${FC.lift?`<b>Estimated max${FC.lift.goal?" · dotted = next level":""}</b><div class="fig"><svg data-fc="lift" role="img" aria-label="Estimated max over time"></svg></div>`:""}
   <b>Volume per session</b><div class="fig short"><svg data-g="lv" role="img" aria-label="Volume per session"></svg></div>
@@ -2006,7 +2006,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-11-30d";
+const BUILD="2026-11-30e";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
