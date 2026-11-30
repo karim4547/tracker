@@ -54,7 +54,7 @@ details summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 .stat{background:var(--soft);border-radius:12px;padding:10px 12px}.stat .num{font-size:30px;font-weight:700;line-height:1.1}
 .fig{position:relative;min-height:170px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);white-space:nowrap}
-.ok{color:var(--grn)}.bad{color:var(--red)}
+.ok{color:var(--grn)}.hdots{display:flex;gap:4px;margin:6px 0 4px}.hd{flex:1;text-align:center;font-size:11px;font-weight:700;line-height:20px;border-radius:6px;background:var(--soft);color:var(--mut)}.hd.on{background:var(--grn);color:#fff}.bad{color:var(--red)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 label.f{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
 .tog{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-weight:600;cursor:pointer}.tog input{width:24px;height:24px;min-height:24px;accent-color:var(--red)}
@@ -419,14 +419,16 @@ function vHealthSet(){const S=state.settings;return `<details class="card" data-
   <p class="mut sm">Watches tend to overestimate calories burned, so the forecast trims them by default. Right now it's using: <b>${burnTD(S).src}</b> → ${fmt(burnTD(S).v)} kcal/day.</p></details>`}
 function crWeek(){const d=pd(ui.date),dow=(d.getDay()+6)%7;let n=0;for(let i=0;i<=dow;i++){const x=new Date(d);x.setDate(d.getDate()-i);if(((state.hab||{})[ymd(x)]||{}).cr)n++}return n}
 function vdWeek(){const d=pd(ui.date),dow=(d.getDay()+6)%7;let n=0;for(let i=0;i<=dow;i++){const x=new Date(d);x.setDate(d.getDate()-i);if(((state.hab||{})[ymd(x)]||{}).vd)n++}return n}
+function habDots(k){const d=pd(ui.date),L="MTWTFSS";let o="";for(let i=6;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);const on=((state.hab||{})[ymd(x)]||{})[k];o+=`<span class="hd ${on?"on":""}" title="${ymd(x)}">${L[(x.getDay()+6)%7]}</span>`}return `<div class="hdots" aria-label="Last 7 days">${o}</div>`}
+function crTotal(){const st=state.settings.crStart;if(!st)return 0;return Object.keys(state.hab||{}).filter(d=>d>=st&&d<=ui.date&&state.hab[d].cr).length}
 function vHabits(){const S=state.settings,h=habD(),w=(h.w||0)*0.25;
   const tile=(ic,lab,val,goal,unit,pct,ctrl)=>`<div class="hab ${pct>=1?"done":""}"><div class="hh"><span class="bi">${ic}</span><span class="grow"><b>${lab}</b><span class="mut sm">${val} / ${goal} ${unit}</span></span>${pct>=1?"<span class=ok>✓</span>":""}</div><div class="bar"><i style="width:${Math.min(100,pct*100)}%"></i></div>${ctrl}</div>`;
   return `<section class="card"><h2>Habits</h2><div class="habs">
    ${tile("💧","Water",r1(w),S.water,"L",w/S.water,`<div class="stp"><button data-a="hab" data-k="w" data-d="-0.8" aria-label="Remove a glass">−</button><span class="sm">200 ml glass</span><button data-a="hab" data-k="w" data-d="0.8" aria-label="Add a glass">+</button></div>`)}
    ${tile("😴","Sleep",h.s||0,S.sleep,"h",(h.s||0)/S.sleep,`<div class="stp"><button data-a="hab" data-k="s" data-d="-0.5" aria-label="Less sleep">−</button><span class="sm">last night</span><button data-a="hab" data-k="s" data-d="0.5" aria-label="More sleep">+</button></div>`)}
    ${tile("👟","Steps",fmt(h.st||0),fmt(S.steps),"",(h.st||0)/S.steps,`<input type="number" inputmode="numeric" id="steps" value="${h.st||""}" placeholder="Enter steps" aria-label="Steps today">`)}
-   ${state.settings.crStart?(()=>{const wk=crWeek();return tile("💪","Creatine 5 g",wk,7,"this week",wk/7,`<button class="${h.cr?"ghost":"pri"}" data-a="cr" style="width:100%;white-space:normal;font-size:14px;padding:8px 6px">${h.cr?"✓ Taken · undo":"Mark taken"}</button>`)})():""}
-   ${(()=>{const wk=vdWeek();return tile("💊","Vitamin D3",wk,5,"this week",wk/5,`<button class="${h.vd?"ghost":"pri"}" data-a="vd" style="width:100%;white-space:normal;font-size:14px;padding:8px 6px">${h.vd?"✓ Taken · undo":"Mark taken"}</button>`)})()}
+   ${state.settings.crStart?(()=>{const wk=crWeek();const tot=crTotal(),full=new Date(pd(ui.date));full.setDate(full.getDate()+Math.max(0,28-tot));return tile("💪","Creatine 5 g",wk,7,"this week",wk/7,habDots("cr")+`<div class="mut sm" style="margin:2px 0 6px">${tot>=28?"Muscles full ✓ · keep 5 g a day":`Day ${tot} of ~28 · full around ${short(ymd(full))}`}</div><button class="${h.cr?"ghost":"pri"}" data-a="cr" style="width:100%;white-space:normal;font-size:14px;padding:8px 6px">${h.cr?"✓ Taken · undo":"Mark taken"}</button>`)})():""}
+   ${(()=>{const wk=vdWeek();return tile("💊","Vitamin D3",wk,5,"this week",wk/5,habDots("vd")+`<button class="${h.vd?"ghost":"pri"}" data-a="vd" style="width:100%;white-space:normal;font-size:14px;padding:8px 6px">${h.vd?"✓ Taken · undo":"Mark taken"}</button>`)})()}
   </div></section>`}
 function hashS(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
 function questsFor(d){
@@ -2002,7 +2004,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-11-30a";
+const BUILD="2026-11-30b";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
