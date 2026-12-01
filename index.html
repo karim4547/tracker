@@ -199,6 +199,116 @@ main.enter .wt{animation:pop .4s both}
 .phcmp img{object-fit:cover!important;transform-origin:center}.phsbs{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:16px;overflow:hidden;margin-top:6px}.phsbs>div{position:relative;aspect-ratio:3/4;overflow:hidden;background:#111}.phsbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
 .phal{touch-action:none;cursor:grab}.phgl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 1px),#fff9 calc(50% - 1px),#fff9 calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(0deg,transparent calc(33% - 1px),#fff5 calc(33% - 1px),#fff5 calc(33% + 1px),transparent calc(33% + 1px)),linear-gradient(0deg,transparent calc(67% - 1px),#fff5 calc(67% - 1px),#fff5 calc(67% + 1px),transparent calc(67% + 1px))}
 .cam{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:3/4}.cam video,.cam .ghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cam .ghost{opacity:.35;pointer-events:none}.mir{transform:scaleX(-1)}#camc{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;color:#fff;text-shadow:0 2px 12px #000;pointer-events:none}
+/* ===== SKINS ===== */
+.skbtn{flex:0 0 auto;min-height:34px;width:34px;padding:0;border-radius:99px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.15);color:inherit;font-size:16px}
+.skpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:8px}
+.skc{display:grid;gap:6px;text-align:left;padding:10px;border-radius:14px;min-height:0;white-space:normal;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+.skc.on{border-color:var(--red)}
+.skc i{display:block;height:64px;border-radius:10px}
+.skc b{font-size:15px}.skc span{font-size:12px;color:var(--mut)}
+.sk-hud i{background:radial-gradient(circle at 50% 50%,transparent 18px,#2ee6ff 19px,#2ee6ff 21px,transparent 22px),radial-gradient(circle at 50% 50%,transparent 26px,#2ee6ff55 27px,transparent 29px),repeating-linear-gradient(0deg,#2ee6ff14 0 1px,transparent 1px 10px),#03080d}
+.sk-neon i{background:radial-gradient(circle at 20% 20%,#ff2fd0aa,transparent 60%),radial-gradient(circle at 80% 90%,#6a3dffcc,transparent 60%),#0c0618}
+.sk-min i{background:linear-gradient(#fff,#fff) 12px 12px/60% 14px no-repeat,linear-gradient(#e8434b,#e8434b) 12px 34px/40% 8px no-repeat,#f2f1ee;box-shadow:inset 0 0 0 1px #e6e5e1}
+.sk-dark i{background:linear-gradient(135deg,#d7262e,#e0a200) 12px 12px/40% 10px no-repeat,linear-gradient(#23262b,#23262b) 12px 30px/70% 22px no-repeat,#0f1013}
+.card,button,.stat,.hab,.mg,.rdy,.lt1{transition:transform .18s ease,box-shadow .25s,background .3s,border-color .3s}
+button:active{transform:scale(.97)}
+@keyframes skflash{0%{opacity:.9}100%{opacity:0}}
+.skfx{position:fixed;inset:0;z-index:50;pointer-events:none;animation:skflash .6s ease-out forwards}
+
+/* ----- Dark refined ----- */
+html[data-skin=dark]{color-scheme:dark;--bg:#0d0e11;--card:#17191d;--soft:#202328;--line:#2a2d33}
+html[data-skin=dark] body{background:radial-gradient(1200px 500px at 50% -200px,#d7262e18,transparent),var(--bg)}
+html[data-skin=dark] header{background:linear-gradient(180deg,#17191d,#121418);box-shadow:0 1px 0 #ffffff0d,0 8px 24px #0006}
+html[data-skin=dark] .card{background:linear-gradient(180deg,#1a1c21,#16181c);border-color:#ffffff0f;border-radius:18px;box-shadow:0 1px 0 #ffffff08 inset,0 10px 30px #0005}
+html[data-skin=dark] nav{background:rgb(18 19 23/.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top-color:#ffffff10}
+html[data-skin=dark] nav a[aria-current=page]{color:#fff;background:#ffffff0d}
+html[data-skin=dark] nav a[aria-current=page] svg{color:#ff4b53;filter:drop-shadow(0 0 6px #d7262e88)}
+html[data-skin=dark] .bar i{background-image:linear-gradient(90deg,rgb(255 255 255/.0),rgb(255 255 255/.18))}
+
+/* ----- Clean minimal ----- */
+html[data-skin=min]{color-scheme:light;--bg:#f5f4f1;--card:#fff;--ink:#17181b;--mut:#74777e;--line:#ebeae6;--soft:#f3f2ef;--red:#e5484d;--blue:#3b6ef0;--yel:#e6a700;--grn:#21a35b;--rub:#fff}
+html[data-skin=min] body{background:var(--bg)}
+html[data-skin=min] header{background:rgb(255 255 255/.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 #0000000d}
+html[data-skin=min] .pill{color:var(--mut);border-color:var(--line)}
+html[data-skin=min] .skbtn{background:var(--soft);border-color:var(--line)}
+html[data-skin=min] nav{background:rgb(255 255 255/.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #0000000d}
+html[data-skin=min] nav a{color:#9a9da4}
+html[data-skin=min] nav a[aria-current=page]{color:var(--ink)}
+html[data-skin=min] nav a[aria-current=page] svg{color:var(--red)}
+html[data-skin=min] .card{border:0;border-radius:24px;box-shadow:0 1px 2px #0000000a,0 10px 28px #0000000d}
+html[data-skin=min] .card:active{transform:scale(.995)}
+html[data-skin=min] h1,html[data-skin=min] h2{letter-spacing:-.01em}
+html[data-skin=min] .rt{fill:var(--ink)}
+html[data-skin=min] .stat,html[data-skin=min] .hab,html[data-skin=min] .mg,html[data-skin=min] .lt1{border-radius:18px}
+html[data-skin=min] input,html[data-skin=min] select,html[data-skin=min] textarea{background:var(--soft);border-color:transparent;border-radius:14px}
+
+/* ----- Neon gamer ----- */
+html[data-skin=neon]{color-scheme:dark;--bg:#0b0616;--card:rgb(28 12 50/.72);--ink:#f7ecff;--mut:#b79bd6;--line:rgb(255 90 220/.22);--soft:rgb(255 90 220/.08);--red:#ff3d9a;--blue:#8b5cff;--yel:#ffd23f;--grn:#3dffb5;--rub:rgb(13 6 26/.88)}
+html[data-skin=neon] body{background:radial-gradient(700px 500px at 0% 0%,#ff2fd02e,transparent 70%),radial-gradient(800px 600px at 100% 100%,#6a3dff38,transparent 70%),#0b0616;background-attachment:fixed}
+html[data-skin=neon] header{background:rgb(13 6 26/.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #ff4fd833}
+html[data-skin=neon] header h1{background:linear-gradient(90deg,#ff4fd8,#a06bff,#3de0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ff4fd855)}
+html[data-skin=neon] .card{border-radius:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 0 1px #ff4fd812,0 14px 34px #6a3dff30}
+html[data-skin=neon] h2{background:linear-gradient(90deg,#ff7ae0,#b38cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-skin=neon] .pri{background:linear-gradient(90deg,#ff3d9a,#8b5cff);border:0;color:#fff;box-shadow:0 0 18px #ff3d9a66}
+html[data-skin=neon] .bar i{box-shadow:0 0 10px currentColor;background-image:linear-gradient(90deg,transparent,rgb(255 255 255/.25))}
+html[data-skin=neon] nav{background:rgb(13 6 26/.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ff4fd833}
+html[data-skin=neon] nav a[aria-current=page]{color:#fff}
+html[data-skin=neon] nav a[aria-current=page] svg{color:#ff4fd8;filter:drop-shadow(0 0 8px #ff4fd8)}
+html[data-skin=neon] .lvchip{background:linear-gradient(135deg,#ff3d9a,#8b5cff);box-shadow:0 0 16px #ff3d9a77}
+html[data-skin=neon] .chip,html[data-skin=neon] .stat,html[data-skin=neon] .hab{border:1px solid var(--line)}
+
+/* ----- Holo HUD ----- */
+html[data-skin=hud]{color-scheme:dark;--bg:#02070c;--card:rgb(6 22 32/.66);--ink:#d8f6ff;--mut:#6fa2b4;--line:rgb(70 220 255/.24);--soft:rgb(50 200 255/.07);--red:#ff4d61;--blue:#2ee6ff;--yel:#ffc23d;--grn:#3dffa8;--rub:rgb(2 10 16/.86);--hud:#2ee6ff}
+html[data-skin=hud] body{background:radial-gradient(900px 500px at 50% -120px,rgb(0 200 255/.22),transparent 70%),repeating-linear-gradient(0deg,rgb(0 220 255/.045) 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,rgb(0 220 255/.045) 0 1px,transparent 1px 36px),#02070c;background-attachment:fixed}
+html[data-skin=hud] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(180deg,transparent 0 2px,rgb(0 0 0/.16) 2px 3px)}
+html[data-skin=hud] body::before{content:"";position:fixed;left:0;right:0;height:120px;top:-120px;pointer-events:none;z-index:39;background:linear-gradient(180deg,transparent,rgb(46 230 255/.07),transparent);animation:hudscan 7s linear infinite}
+@keyframes hudscan{to{transform:translateY(calc(100vh + 120px))}}
+html[data-skin=hud] h1,html[data-skin=hud] h2,html[data-skin=hud] .big,html[data-skin=hud] .num,html[data-skin=hud] .rt{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.06em}
+html[data-skin=hud] h1{text-transform:uppercase;font-size:18px;color:var(--hud);text-shadow:0 0 12px rgb(46 230 255/.7)}
+html[data-skin=hud] h1::after{content:"// online";display:block;font-size:10px;letter-spacing:.3em;color:var(--mut);text-shadow:none}
+html[data-skin=hud] h2{text-transform:uppercase;font-size:17px;color:var(--hud);text-shadow:0 0 10px rgb(46 230 255/.45)}
+html[data-skin=hud] header{background:linear-gradient(180deg,rgb(2 12 20/.95),rgb(2 12 20/.75));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 0 24px rgb(0 200 255/.12)}
+html[data-skin=hud] .pill{border-color:var(--line);color:var(--hud);font-family:ui-monospace,monospace;font-size:11px}
+html[data-skin=hud] .card{position:relative;border-radius:4px;border:1px solid var(--line);background:linear-gradient(180deg,rgb(8 34 48/.62),rgb(3 14 22/.78));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 30px rgb(0 200 255/.07),0 0 18px rgb(0 160 255/.06);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+html[data-skin=hud] .card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--hud),var(--hud)) 0 16px/2px 22px no-repeat,linear-gradient(var(--hud),var(--hud)) 16px 0/22px 2px no-repeat,linear-gradient(var(--hud),var(--hud)) right 0 bottom 16px/2px 22px no-repeat,linear-gradient(var(--hud),var(--hud)) right 16px bottom 0/22px 2px no-repeat;opacity:.85;filter:drop-shadow(0 0 4px var(--hud))}
+html[data-skin=hud] button{border-radius:3px;border:1px solid var(--line);background:rgb(46 230 255/.06);color:var(--ink);letter-spacing:.03em}
+html[data-skin=hud] .pri{background:linear-gradient(90deg,rgb(46 230 255/.25),rgb(61 255 168/.18));border-color:var(--hud);color:#eaffff;box-shadow:0 0 14px rgb(46 230 255/.35);text-transform:uppercase;letter-spacing:.1em}
+html[data-skin=hud] .ghost{background:none;border-color:transparent}
+html[data-skin=hud] .seg .on,html[data-skin=hud] .lchips button.on{background:rgb(46 230 255/.2);color:#fff;border-color:var(--hud);box-shadow:0 0 10px rgb(46 230 255/.35)}
+html[data-skin=hud] input,html[data-skin=hud] select,html[data-skin=hud] textarea{border-radius:3px;background:rgb(0 30 44/.6);border-color:var(--line);font-family:ui-monospace,monospace}
+html[data-skin=hud] .bar{border-radius:0;background:rgb(46 230 255/.08);height:8px}
+html[data-skin=hud] .bar i{border-radius:0;box-shadow:0 0 10px currentColor;background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgb(0 0 0/.35) 6px 8px)}
+html[data-skin=hud] .stat,html[data-skin=hud] .hab,html[data-skin=hud] .mg,html[data-skin=hud] .lt1,html[data-skin=hud] .rdy,html[data-skin=hud] .chip,html[data-skin=hud] .wt{border-radius:3px;border:1px solid var(--line)}
+html[data-skin=hud] .rt{fill:var(--hud)}
+html[data-skin=hud] nav{background:linear-gradient(0deg,rgb(2 10 16/.96),rgb(2 10 16/.8));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -4px 24px rgb(0 200 255/.12)}
+html[data-skin=hud] nav a{color:#5f8b9a;text-transform:uppercase;font-size:10px;letter-spacing:.12em;font-family:ui-monospace,monospace}
+html[data-skin=hud] nav a[aria-current=page]{color:var(--hud);text-shadow:0 0 8px var(--hud)}
+html[data-skin=hud] nav a[aria-current=page] svg{color:var(--hud);filter:drop-shadow(0 0 6px var(--hud))}
+html[data-skin=hud] .lvchip{border-radius:3px;background:linear-gradient(135deg,rgb(46 230 255/.3),rgb(61 255 168/.2));border:1px solid var(--hud);box-shadow:0 0 12px rgb(46 230 255/.4);font-family:ui-monospace,monospace}
+html[data-skin=hud] .skbtn{border-radius:3px;border-color:var(--hud);color:var(--hud)}
+html[data-skin=hud] #sheet .spn{border-radius:6px 6px 0 0;border-top:1px solid var(--hud);background:linear-gradient(180deg,#061a26,#02090f);box-shadow:0 -8px 30px rgb(0 200 255/.2)}
+html[data-skin=hud] .toast{background:#03131d;color:var(--hud);border:1px solid var(--hud);box-shadow:0 0 18px rgb(46 230 255/.4)}
+
+/* HUD core (Today) */
+.hcore{padding:14px 12px}
+.hsay{font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace;color:var(--hud);min-height:4.5em;margin:0 0 6px;white-space:pre-wrap}
+.hsay::after{content:"▍";animation:blink 1s steps(1) infinite;opacity:.8}
+@keyframes blink{50%{opacity:0}}
+.hgrid{display:grid;grid-template-columns:1fr minmax(0,240px) 1fr;gap:8px;align-items:center}
+.hrd{display:grid;gap:8px}
+.hr1{border:1px solid var(--line);background:rgb(46 230 255/.05);padding:7px 8px;font-family:ui-monospace,monospace;border-radius:2px;cursor:pointer}
+.hr1 small{display:block;font-size:9px;letter-spacing:.2em;color:var(--mut)}
+.hr1 b{display:block;font-size:17px;color:var(--c,var(--hud));text-shadow:0 0 8px var(--c,var(--hud))}
+.hr1 span{font-size:10px;color:var(--mut)}
+.hr1.on{border-color:var(--c);box-shadow:0 0 12px var(--c)}
+.hring{width:100%;display:block;overflow:visible}
+.hring .spin{transform-origin:120px 120px;animation:hspin 18s linear infinite}
+.hring .spin2{transform-origin:120px 120px;animation:hspin 30s linear infinite reverse}
+@keyframes hspin{to{transform:rotate(360deg)}}
+.hring .arcg{transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 4px currentColor)}
+.hring text{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+@media(max-width:430px){.hgrid{grid-template-columns:1fr}.hgrid .hcen{order:-1;max-width:270px;margin:0 auto;width:100%}.hrd{grid-template-columns:repeat(3,1fr);gap:6px}.hr1{padding:6px}.hr1 b{font-size:15px}.hr1 span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html[data-skin=hud] body::before,.hring .spin,.hring .spin2{animation:none}}
 </style></head><body><div id="app"></div><script type="application/json" id="state">{"v": 1, "ts": 1, "settings": {"gBf": 17, "kMin": 1800, "kMax": 1900, "protein": 140, "weight": 70, "height": 167, "age": 21, "lbm": 55, "act": 1.375}, "foods": [{"id": "hp", "n": "HiPRO Plain", "u": "200 g cup", "k": 118, "p": 18, "c": 9.7, "f": 0.8}, {"id": "hb", "n": "HiPRO Mixed Berries", "u": "200 g cup", "k": 127, "p": 17.9, "c": 11.8, "f": 0.9}, {"id": "mo", "n": "Mocha overnight oats", "u": "1 box", "k": 360, "p": 29.4, "c": 40.4, "f": 8.3}, {"id": "sw", "n": "Chicken shawarma wrap", "u": "1 wrap", "k": 421, "p": 41.9, "c": 32.5, "f": 11.5}, {"id": "ch", "n": "Chicken breast, cooked", "u": "100 g", "k": 165, "p": 31, "c": 0, "f": 3.6}, {"id": "eg", "n": "Egg", "u": "1 large", "k": 72, "p": 6.3, "c": 0.4, "f": 4.8}, {"id": "dt", "n": "Deli Sun corn tortilla", "u": "60 g", "k": 145, "p": 2.1, "c": 27.6, "f": 1.9}, {"id": "mz", "n": "Domty mozzarella", "u": "25 g", "k": 70, "p": 5.5, "c": 0.6, "f": 5}, {"id": "cd", "n": "Cheddar", "u": "20 g", "k": 80, "p": 5, "c": 0.3, "f": 6.6}, {"id": "pt", "n": "Roasted potatoes", "u": "80 g roasted", "k": 96, "p": 2.5, "c": 21, "f": 0.1}, {"id": "gb", "n": "Ground beef 10% fat", "u": "125 g raw", "k": 220, "p": 25, "c": 0, "f": 12.5}, {"id": "rc", "n": "White rice, cooked", "u": "100 g", "k": 130, "p": 2.7, "c": 28, "f": 0.3}, {"id": "ml", "n": "Lamar full-fat milk", "u": "100 g", "k": 62, "p": 3.2, "c": 4.8, "f": 3.3}, {"id": "ns", "n": "Nespresso + Lamar milk", "u": "100 g milk", "k": 62, "p": 3.2, "c": 4.8, "f": 3.3}, {"id": "so", "n": "Spready To Go Original", "u": "15 g", "k": 57, "p": 7, "c": 5, "f": 1}, {"id": "sc", "n": "Spready To Go Chocolate", "u": "15 g", "k": 61, "p": 5, "c": 5, "f": 2.3}, {"id": "cs", "n": "Balance Corn Shots", "u": "70 g bag", "k": 280, "p": 20.3, "c": 42.8, "f": 3}, {"id": "pc", "n": "Balance Protein Crackers", "u": "70 g bag", "k": 280, "p": 16.3, "c": 38, "f": 8.9}, {"id": "lc", "n": "Lychee Caramel Espresso bar", "u": "1 bar", "k": 240, "p": 20, "c": 21, "f": 9}, {"id": "ld", "n": "Lychee Double Choco Fudge bar", "u": "70 g bar", "k": 250, "p": 20, "c": 32, "f": 4.5}, {"id": "aa", "n": "Abu Auf protein bar (estimate)", "u": "70 g bar", "k": 260, "p": 15, "c": 0, "f": 0}, {"id": "fa", "n": "Fit Kitchen Chicken Fatteh", "u": "1 box", "k": 522, "p": 65, "c": 52, "f": 6}, {"id": "rz", "n": "Fit Kitchen Rizo Crunchy Chicken", "u": "1 bowl", "k": 268, "p": 23, "c": 35, "f": 4}, {"id": "fp", "n": "Fit Ranch Chicken Pizza", "u": "1 pizza", "k": 710, "p": 64.6, "c": 82.7, "f": 13.5}, {"id": "bb", "n": "Brisket Bowl, Large", "u": "1 bowl", "k": 810, "p": 54, "c": 88, "f": 26}, {"id": "bf", "n": "Breadfast Chicken Pesto Focaccia", "u": "1 sandwich", "k": 522, "p": 38, "c": 0, "f": 0}, {"id": "bp", "n": "Breadfast Honey Mustard Panini", "u": "1 sandwich", "k": 522, "p": 37, "c": 0, "f": 0}, {"id": "bt", "n": "Breadfast Tiramisu (estimate)", "u": "1 jar", "k": 400, "p": 20, "c": 35, "f": 20}, {"id": "ry", "n": "Juhayna Rayeb", "u": "440 g bottle", "k": 200, "p": 12, "c": 22, "f": 6.6}], "logs": {}, "plan": {"chest-back": {"name": "Chest + Back", "ex": [["Incline dumbbell press", "3\u00d76\u201310"], ["Pull-ups", "3\u00d76\u201310"], ["Machine chest press", "3\u00d78\u201312"], ["Chest-supported row", "3\u00d78\u201312"], ["Cable fly", "2\u00d712\u201315"], ["Straight-arm pulldown", "2\u00d712\u201315"], ["Lateral raises", "3\u00d712\u201320"]]}, "legs": {"name": "Legs", "ex": [["Squat or hack squat", "4\u00d76\u201310"], ["Romanian deadlift", "3\u00d78\u201310"], ["Leg press", "3\u00d710\u201315"], ["Leg curl", "3\u00d710\u201315"], ["Leg extension", "2\u00d712\u201315"], ["Calf raises", "4\u00d710\u201315"]]}, "shoulders-arms": {"name": "Shoulders + Arms", "ex": [["Dumbbell shoulder press", "3\u00d76\u201310"], ["Lateral raises", "4\u00d712\u201320"], ["Rear delt fly", "3\u00d712\u201315"], ["Incline dumbbell curl", "3\u00d78\u201312"], ["Preacher curl (single arm)", "3\u00d78\u201312"], ["Rope pushdown", "3\u00d710\u201315"], ["Skull crushers", "2\u00d78\u201312"]]}, "chest-back-arms": {"name": "Chest + Back + Arms", "ex": [["Pull-ups", "3\u00d76\u201310"], ["Flat bench or machine press", "3\u00d76\u201310"], ["Seated cable row", "3\u00d710\u201312"], ["Incline machine press", "3\u00d78\u201312"], ["Lateral raises", "3\u00d715\u201320"], ["Preacher curl (single arm)", "2\u00d78\u201312"], ["Rope pushdown", "2\u00d710\u201315"]]}}, "workouts": [], "body": []}</script><script id="appjs">
 {
 const FONTS="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600;700&display=swap";
@@ -469,20 +579,22 @@ function coachCard(){
 }
 function vToday(){
   const S=state.settings,L=state.logs[ui.date]||[],t=tot(L),left=S.kMax-t.k,k=t.k||1;
+  const HUD=(S.skin||"dark")==="hud";
   return `${dnav()}
+  ${HUD?hudCore(t,S):""}
   ${coachCard()}
   ${prepCard()}
   ${aiRv("day")}
   ${questCard()}
   ${bossCard()}
-  <section class="card hero">${ring(t.k,S)}<div>
+  ${HUD?"":`<section class="card hero">${ring(t.k,S)}<div>
     <p class="big">${left>=0?fmt(left)+" kcal left":fmt(-left)+" kcal over"}</p>
     <p class="mut sm">Target ${fmt(S.kMin)}–${fmt(S.kMax)} kcal · ${t.k?r1(t.p/k*100):0} g protein per 100 kcal</p>
     <div class="mac">
       ${macro("Protein",t.p,`${r1(t.p)} / ${S.protein} g ${t.p>=S.protein?"✓":""}`,t.p/S.protein*100,"var(--red)")}
       ${macro("Carbs",t.c,`${fmt(t.c)} g · ${fmt(t.c*4/k*100)}% of kcal`,t.c*4/k*100,"var(--blue)")}
       ${macro("Fat",t.f,`${fmt(t.f)} g · ${fmt(t.f*9/k*100)}% of kcal`,t.f*9/k*100,"var(--yel)")}
-    </div></div></section>
+    </div></div></section>`}
   <div class="grid">
   <section class="card"><div class="exh"><h2 style="margin:0">Add food</h2></div>
     <div class="seg" style="margin:10px 0 12px"><button data-a="addm" data-k="q" class="${ui.addm!=="b"?"on":""}">Quick add</button><button data-a="addm" data-k="b" class="${ui.addm==="b"?"on":""}">Build a meal (grams)</button></div>
@@ -768,7 +880,7 @@ function vCustom(){
 function vTargets(){
   const S=state.settings,mif=10*S.weight+6.25*S.height-5*S.age+5,kat=370+21.6*S.lbm,bmr=(mif+kat)/2,td=bmr*S.act,mid=(S.kMin+S.kMax)/2,def=td-mid;
   const inp=(k,lab,st)=>`<label class="f">${lab}<input type="number" step="${st||1}" data-s="${k}" value="${S[k]}"></label>`;
-  return `${vCustom()}<div class="grid"><details class="card" data-d="Daily targets" ${ui.op["Daily targets"]?"open":""}><summary><h2>Daily targets</h2></summary><div class="two">${inp("kMin","Calories from")}${inp("kMax","Calories to")}${inp("protein","Protein floor (g)")}</div><p class="mut sm">Protein at 2 g per kg: ${fmt(S.weight*2)} g for ${S.weight} kg.</p></details>
+  return `${vSkins()}${vCustom()}<div class="grid"><details class="card" data-d="Daily targets" ${ui.op["Daily targets"]?"open":""}><summary><h2>Daily targets</h2></summary><div class="two">${inp("kMin","Calories from")}${inp("kMax","Calories to")}${inp("protein","Protein floor (g)")}</div><p class="mut sm">Protein at 2 g per kg: ${fmt(S.weight*2)} g for ${S.weight} kg.</p></details>
   <details class="card" data-d="Energy estimate" ${ui.op["Energy estimate"]?"open":""}><summary><h2>Energy estimate</h2></summary><div class="two">${inp("weight","Weight kg",0.1)}${inp("height","Height cm")}${inp("age","Age")}${inp("lbm","Lean mass kg (InBody)",0.1)}</div>
   <label class="f" style="margin-top:8px">Activity<select data-s="act">${[[1.2,"Mostly sitting"],[1.375,"Light: 1–3 workouts a week"],[1.55,"Moderate: 4–5 workouts a week"],[1.725,"Very active"]].map(o=>`<option value="${o[0]}" ${+S.act===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>
   <div class="stats" style="margin-top:12px"><div class="stat"><div class="mut sm">BMR</div><div class="num">${fmt(bmr)}</div><div class="mut sm">Mifflin ${fmt(mif)} · Katch ${fmt(kat)}</div></div><div class="stat"><div class="mut sm">TDEE</div><div class="num">${fmt(td)}</div><div class="mut sm">kcal a day</div></div><div class="stat"><div class="mut sm">Deficit at ${fmt(mid)}</div><div class="num">${fmt(def)}</div><div class="mut sm">≈ ${r1(def*7/7700)} kg a week</div></div></div></details></div>
@@ -1686,17 +1798,34 @@ function drawBars(svg){
   s+=n<=8&&bw>=lw?g.vals.map((v,i)=>`<text x="${l+i*bw+bw/2}" y="${H-6}" font-size="12" fill="var(--mut)" text-anchor="middle">${v[0]}</text>`).join(""):`<text x="${l}" y="${H-6}" font-size="12" fill="var(--mut)">${g.vals[0][0]}</text><text x="${W-r}" y="${H-6}" font-size="12" fill="var(--mut)" text-anchor="end">${g.vals[n-1][0]}</text>`;
   svg.innerHTML=s;
 }
-function render(){
+const SKINS=[["hud","Holo HUD","Sci-fi command center with live rings","sk-hud"],["dark","Dark","The classic look, polished","sk-dark"],["neon","Neon","Purple glow, gamer vibes","sk-neon"],["min","Minimal","Light, clean and calm","sk-min"]];
+function applySkin(){const k=(state.settings&&state.settings.skin)||"dark",r=document.documentElement;if(r.dataset.skin!==k)r.dataset.skin=k;const m=document.querySelector('meta[name=theme-color]');if(m)m.content={hud:"#02070c",neon:"#0b0616",min:"#ffffff",dark:"#121418"}[k]||"#17191d"}
+function setSkin(k){state.settings.skin=k;try{commit()}catch(e){}const f=document.createElement("div");f.className="skfx";f.style.background={hud:"#2ee6ff",neon:"#ff3d9a",min:"#ffffff",dark:"#d7262e"}[k];document.body.appendChild(f);setTimeout(()=>f.remove(),700);ui.hudTyped=null;render()}
+function vSkins(){const k=state.settings.skin||"dark";return `<section class="card"><h2>🎨 Look</h2><p class="mut sm">Pick a style. Your data stays the same, only the look changes. You can also tap 🎨 at the top to cycle.</p><div class="skpick">${SKINS.map(x=>`<button class="skc ${x[3]} ${k===x[0]?"on":""}" data-skin="${x[0]}"><i></i><b>${x[1]}${k===x[0]?" ✓":""}</b><span>${x[2]}</span></button>`).join("")}</div></section>`}
+function hudCore(t,S){const d=ui.date,h=(state.hab||{})[d]||{},hk=(typeof hkD==="function"?hkD(d):{})||{},steps=hk.steps!=null?hk.steps:(h.st||0),wat=(h.w||0)*0.25,R=(()=>{try{return recovery(d)}catch(e){return null}})(),left=S.kMax-t.k;
+  const M=[["kcal","FUEL",t.k,S.kMax,fmt(t.k),`/${fmt(S.kMax)}`,"var(--hud)",104],["p","PROTEIN",t.p,S.protein,fmt(t.p)+"g",`/${S.protein}g`,"var(--red)",88],["st","STEPS",steps,S.steps||7000,fmt(steps),`/${fmt(S.steps||7000)}`,"var(--grn)",72],["w","WATER",wat,S.water||2.5,r1(wat)+"L",`/${S.water||2.5}L`,"#6aa8ff",56]],sel=ui.hsel;
+  const arc=(m)=>{const r=m[7],C=2*Math.PI*r,f=Math.max(0,Math.min(1,m[2]/(m[3]||1)));const dim=sel&&sel!==m[0];return `<g style="color:${m[6]};opacity:${dim?.25:1}"><circle cx="120" cy="120" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="9"/><circle class="arcg" cx="120" cy="120" r="${r}" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 120 120)"/></g>`};
+  let ticks="";for(let i=0;i<60;i++){const a=i/60*2*Math.PI,r1_=114,r2=i%5?118:122;ticks+=`<line x1="${120+r1_*Math.sin(a)}" y1="${120-r1_*Math.cos(a)}" x2="${120+r2*Math.sin(a)}" y2="${120-r2*Math.cos(a)}" stroke="var(--hud)" stroke-opacity="${i%5?.35:.8}" stroke-width="${i%5?1:1.6}"/>`}
+  const s=sel?M.find(m=>m[0]===sel):null,cv=s?[s[4],s[1],Math.round(s[2]/(s[3]||1)*100)+"%"]:[left>=0?fmt(left):"+"+fmt(-left),left>=0?"KCAL LEFT":"KCAL OVER",R?`RECOVERY ${R.sc}`:`${Math.round(t.k/S.kMax*100)}% FUEL`];
+  const rd=m=>`<div class="hr1 ${sel===m[0]?"on":""}" data-hsel="${m[0]}" style="--c:${m[6]}"><small>${m[1]}</small><b>${m[4]}</b><span>${m[5]} · ${Math.round(m[2]/(m[3]||1)*100)}%</span></div>`;
+  const ex=[["c","CARBS",t.c,0,fmt(t.c)+"g",`${t.k?fmt(t.c*4/t.k*100):0}% kcal`,"#6aa8ff"],["f","FAT",t.f,0,fmt(t.f)+"g",`${t.k?fmt(t.f*9/t.k*100):0}% kcal`,"var(--yel)"]].map(m=>`<div class="hr1" style="--c:${m[6]}"><small>${m[1]}</small><b>${m[4]}</b><span>${m[5]}</span></div>`);
+  return `<section class="card hcore"><p class="hsay" id="hsay"></p><div class="hgrid"><div class="hrd">${rd(M[0])}${rd(M[1])}${ex[0]}</div><div class="hcen"><svg class="hring" viewBox="0 0 240 240" role="img" aria-label="Fuel ${fmt(t.k)} of ${fmt(S.kMax)} kcal, protein ${fmt(t.p)} of ${S.protein} g"><g class="spin"><circle cx="120" cy="120" r="128" fill="none" stroke="var(--hud)" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 6"/><path d="M120 -8 A128 128 0 0 1 228 52" fill="none" stroke="var(--hud)" stroke-width="2.5" opacity=".8"/></g><g class="spin2"><circle cx="120" cy="120" r="40" fill="none" stroke="var(--hud)" stroke-opacity=".35" stroke-width="1" stroke-dasharray="12 5"/></g>${ticks}${M.map(arc).join("")}<text x="120" y="118" text-anchor="middle" font-size="30" font-weight="700" fill="var(--ink)">${cv[0]}</text><text x="120" y="136" text-anchor="middle" font-size="9" letter-spacing="2.5" fill="var(--hud)">${cv[1]}</text><text x="120" y="150" text-anchor="middle" font-size="8" letter-spacing="1.5" fill="var(--mut)">${cv[2]}</text></svg></div><div class="hrd">${rd(M[2])}${rd(M[3])}${ex[1]}</div></div></section>`}
+function hudSay(){const el=document.getElementById("hsay");if(!el)return;const S=state.settings,L=state.logs[ui.date]||[],t=tot(L),hr=new Date().getHours(),nm=(S.name||"").split(/['’]s|\s/)[0]||"there",R=(()=>{try{return recovery(ui.date)}catch(e){return null}})(),left=S.kMax-t.k,pl=Math.max(0,S.protein-t.p);
+  const lines=[`${hr<5?"Working late":hr<12?"Good morning":hr<18?"Good afternoon":"Good evening"}, ${nm}.`,R?`Recovery at ${R.sc}. ${R.sc>=70?"You're cleared to push.":R.sc>=50?"Train, but keep a rep in reserve.":"Go easy today."}`:"Systems online.",left>=0?`${fmt(left)} kcal of fuel left${pl>0?`, ${fmt(pl)} g protein to go.`:". Protein target reached."}`:`Fuel ${fmt(-left)} kcal over target.`],txt=lines.join("\n"),key=ui.date+"|"+txt;
+  if(ui.hudTyped===key||matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=txt;return}ui.hudTyped=key;let i=0;clearInterval(window.__hudT);window.__hudT=setInterval(()=>{const e=document.getElementById("hsay");if(!e){clearInterval(window.__hudT);return}i+=2;e.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(window.__hudT)},22)}
+if(!window.__skinOn){window.__skinOn=1;document.addEventListener("click",e=>{const n=e.target.closest("[data-skin-next]"),k=e.target.closest("[data-skin]"),hs=e.target.closest("[data-hsel]");if(n){const i=SKINS.findIndex(x=>x[0]===(state.settings.skin||"dark"));setSkin(SKINS[(i+1)%SKINS.length][0])}else if(k&&k.classList.contains("skc"))setSkin(k.dataset.skin);else if(hs){ui.hsel=ui.hsel===hs.dataset.hsel?null:hs.dataset.hsel;const t=tot(state.logs[ui.date]||[]),c=document.querySelector(".hcore");if(c){const w=document.createElement("div");w.innerHTML=hudCore(t,state.settings);const nw=w.firstElementChild;nw.querySelector("#hsay").textContent=c.querySelector("#hsay").textContent;c.replaceWith(nw)}}})}
+
+function render(){applySkin();
   for(const o of obs)o.disconnect();obs=[];FC={};
   const V={today:vToday,gym:vGym,progress:vProgress,foods:vFoods,stock:vStock,targets:vTargets}[ui.tab]||vToday;
-  document.getElementById("app").innerHTML=`<header><div class="top"><h1>${esc(state.settings.name)}</h1><span class="hr"><button class="lvchip" data-a="goaw" aria-label="Level and achievements">${(()=>{try{const st=lifeStats(),L=levelOf(xpOf(achState(st),st));return `<b>Lv ${L.l}</b><i style="--p:${(L.rest/L.need*100).toFixed(0)}%"></i>`}catch(e){return"Lv"}})()}</button><span class="pill" id="status">${status}</span></span></div></header><main>${V()}</main><nav aria-label="Sections">${Object.entries(TABS).map(([k,v])=>`<a href="#${k}" ${k===ui.tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${v}</a>`).join("")}</nav>`;
+  document.getElementById("app").innerHTML=`<header><div class="top"><h1>${esc(state.settings.name)}</h1><span class="hr"><button class="skbtn" data-skin-next aria-label="Change look" title="Change look">🎨</button><button class="lvchip" data-a="goaw" aria-label="Level and achievements">${(()=>{try{const st=lifeStats(),L=levelOf(xpOf(achState(st),st));return `<b>Lv ${L.l}</b><i style="--p:${(L.rest/L.need*100).toFixed(0)}%"></i>`}catch(e){return"Lv"}})()}</button><span class="pill" id="status">${status}</span></span></div></header><main>${V()}</main><nav aria-label="Sections">${Object.entries(TABS).map(([k,v])=>`<a href="#${k}" ${k===ui.tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${v}</a>`).join("")}</nav>`;
   for(const s of document.querySelectorAll("svg[data-k]")){const ro=new ResizeObserver(()=>drawChart(s));ro.observe(s);obs.push(ro)}
   for(const s of document.querySelectorAll("svg[data-g]")){const ro=new ResizeObserver(()=>drawBars(s));ro.observe(s);obs.push(ro)}
   for(const s of document.querySelectorAll("svg[data-fc]")){const ro=new ResizeObserver(()=>drawFc(s));ro.observe(s);obs.push(ro)}
   const mn=document.querySelector("main");if(ui.enter&&state.settings.anim&&!matchMedia("(prefers-reduced-motion: reduce)").matches){mn.classList.add("enter");for(const el of mn.querySelectorAll(".cu")){const v=+el.dataset.v,dec=+el.dataset.dec,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/700),e=1-Math.pow(1-p,3),x=v*e;el.textContent=dec?r1(x):fmt(x);if(p<1)requestAnimationFrame(step)};el.textContent="0";requestAnimationFrame(step)}}
   try{postFx()}catch(e){}
   try{hydratePh()}catch(e){}
-  ui.enter=0;ui.newSet=null;ui.newE=null;saveUI();;try{labUpdate()}catch(e){console.log(e)}
+  ui.enter=0;ui.newSet=null;ui.newE=null;saveUI();;try{labUpdate()}catch(e){console.log(e)}try{hudSay()}catch(e){}
 }
 const shift=n=>{const d=pd(ui.date);d.setDate(d.getDate()+n);ui.date=ymd(d);render()};
 function addEntry(x,q){const e={id:uid(),n:x.n,k:+x.k||0,p:+x.p||0,c:+x.c||0,f:+x.f||0,q:q||1};if(x.ing)e.ing=x.ing;if(x.sid){const sp=stk().find(z=>z.id===x.sid);if(sp){sp.q=Math.max(0,r1((sp.q||0)-e.q));e.sid=x.sid}}(state.logs[ui.date]=state.logs[ui.date]||[]).push(e);ui.newE=e.id;commit();sfx("add");const G=grade(e.k,e.p);toast(`Added ${esc(x.n)} · ${fmt(e.k*e.q)} kcal${G?` · <b>${G[1]}</b> ${G[3].toLowerCase()}`:""}`,"good",["undo","Undo"])}
@@ -2043,6 +2172,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("inbody1130")){const
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("msp_cave")){for(const W of state.workouts)if(W.ex.some(e=>/machine.*shoulder|shoulder.*machine/i.test(e.n)&&e.sets.length))W.gym="other";state.seeded.push("msp_cave")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("msp_fix2")){for(const W of state.workouts)if(W.d==="2026-11-23"){W.gym="uni";for(const e of W.ex)if(/machine.*shoulder|shoulder.*machine/i.test(e.n))e.gym="other"}state.seeded.push("msp_fix2")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("hammermerge")){for(const W of state.workouts)for(const e of W.ex)if(/^(dumbbell|db) hammer curls?$/i.test(e.n.trim()))e.n="Hammer curl";state.seeded.push("hammermerge")}}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("skin1")){if(!state.settings.skin)state.settings.skin="hud";state.seeded.push("skin1")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("bulkbar1")){if(!state.foods.some(f=>/^Bulk Muscle protein bar/i.test(f.n)))state.foods.unshift({id:uid(),n:"Bulk Muscle protein bar (white choco cheesecake)",u:"1 bar (70 g)",k:291,p:20,c:32.5,f:9});state.seeded.push("bulkbar1");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("hidefly")){state.hiddenLifts=state.hiddenLifts||[];const ks=new Set(["dumbbell fly"]);for(const W of state.workouts)for(const e of W.ex)if(/(dumbbell|db) ?fly/i.test(e.n))ks.add(norm(e.n));for(const k of ks)if(!state.hiddenLifts.includes(k))state.hiddenLifts.push(k);state.seeded.push("hidefly");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("inbody1122")){const o=state.body.find(q=>q.d==="2026-11-22"),x={w:70.5,smm:30.9,bfm:16.4,pbf:23.2};if(o)Object.assign(o,x);else state.body.push({d:"2026-11-22",...x});state.body.sort((a,b)=>a.d.localeCompare(b.d));state.seeded.push("inbody1122");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
@@ -2051,7 +2181,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-01d";
+const BUILD="2026-12-01e";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
