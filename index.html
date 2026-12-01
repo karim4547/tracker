@@ -289,6 +289,9 @@ html[data-skin=hud] .skbtn{border-radius:3px;border-color:var(--hud);color:var(-
 html[data-skin=hud] #sheet .spn{border-radius:6px 6px 0 0;border-top:1px solid var(--hud);background:linear-gradient(180deg,#061a26,#02090f);box-shadow:0 -8px 30px rgb(0 200 255/.2)}
 html[data-skin=hud] .toast{background:#03131d;color:var(--hud);border:1px solid var(--hud);box-shadow:0 0 18px rgb(46 230 255/.4)}
 
+html[data-skin=hud] .pri{letter-spacing:.04em;font-size:13px;white-space:normal;line-height:1.2;padding:6px 10px}
+html[data-skin=hud] button{overflow:hidden;text-overflow:ellipsis}
+html[data-skin=hud] input[type=date],html[data-skin=hud] input[type=time],html[data-skin=hud] select{font-family:Inter,system-ui,sans-serif;font-size:15px}
 /* HUD core (Today) */
 .hcore{padding:14px 12px}
 .hsay{font:13px/1.5 ui-monospace,"SF Mono",Menlo,monospace;color:var(--hud);min-height:4.5em;margin:0 0 6px;white-space:pre-wrap}
@@ -2181,7 +2184,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-01f";
+const BUILD="2026-12-01g";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
