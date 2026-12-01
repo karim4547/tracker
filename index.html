@@ -1266,6 +1266,10 @@ async function gfetch(url,body,ms){const key=GK(),ac=new AbortController(),to=se
   try{const r=await fetch(url,{method:body?"POST":"GET",headers:{"x-goog-api-key":key,...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,signal:ac.signal});
     if(!r.ok){let m="";try{const J=await r.json();m=(J.error&&J.error.message)||""}catch(e){}const er=new Error(r.status===429?"rate":r.status===404?"model":"http");er.st=r.status;er.gm=m;throw er}return await r.json()}
   catch(e){if(e.name==="AbortError"){const er=new Error("timeout");throw er}if(e.message==="Failed to fetch"||e instanceof TypeError){const er=new Error("net");er.gm=String(e.message||e);throw er}throw e}finally{clearTimeout(to)}}
+function jsonLoose(t){t=String(t||"").replace(/^\s*```(json)?/i,"").replace(/```\s*$/,"");const a=t.indexOf("{");if(a<0)throw new Error("No JSON in answer");t=t.slice(a);try{return JSON.parse(t.slice(0,t.lastIndexOf("}")+1))}catch(e){}
+  const scan=u=>{const st=[];let q=false,es=false;for(const c of u){if(q){if(es)es=false;else if(c==="\\")es=true;else if(c==='"')q=false;continue}if(c==='"')q=true;else if(c==="{"||c==="[")st.push(c==="{"?"}":"]");else if(c==="}"||c==="]")st.pop()}return{st,q}};
+  const cuts=[t.length];{let q=false,es=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(es)es=false;else if(c==="\\")es=true;else if(c==='"')q=false;continue}if(c==='"')q=true;else if(c===",")cuts.push(i)}}
+  cuts.sort((x,y)=>y-x);for(const k of cuts.slice(0,400)){let u=t.slice(0,k).replace(/[,:\s]+$/,"");const r=scan(u);if(r.q)continue;u+=r.st.reverse().join("");try{return JSON.parse(u)}catch(e){}}throw new Error("Gemini's answer was cut off. Try again.")}
 async function gemModels(tier){const ck="trk-gem-ml-"+tier;try{const c=JSON.parse(localStorage.getItem(ck)||"null");if(c&&c.t>Date.now()-86400000&&c.m.length)return c.m}catch(e){}
   const J=await gfetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",null,30000),M=(J.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace("models/","")).filter(n=>/^gemini-\d/.test(n)&&!/(embed|tts|image|audio|live|exp|learnlm|nano|robotics|computer|customtools)/.test(n));
   const ver=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0),score=n=>ver(n)*10+(n.includes(tier)?5:0)+(/flash/.test(n)?2:0)-(/lite/.test(n)?6:0)-(/preview/.test(n)?0.5:0)-(/-\d{2,}/.test(n.replace(/gemini-\d+(\.\d+)?/,""))?0.2:0);
@@ -1363,7 +1367,7 @@ Return JSON only: {"headline": short verdict under 12 words, "score": integer 1-
 DATA:
 ${ctx}`;
   const keepE=ui.aiLastErr;
-  try{const t=await gemCall([{text:pr}],1,auto);const r=JSON.parse(t.replace(/^```(json)?|```$/g,"").trim());state.coach=state.coach||{reports:[]};state.coach.rv=state.coach.rv||{};state.coach.rv[kind]={at:Date.now(),h,r};rvBusy=null;commit();if(!auto)sfx&&sfx("win")}
+  try{const t=await gemCall([{text:pr}],1,auto);const r=jsonLoose(t);state.coach=state.coach||{reports:[]};state.coach.rv=state.coach.rv||{};state.coach.rv[kind]={at:Date.now(),h,r};rvBusy=null;commit();if(!auto)sfx&&sfx("win")}
   catch(e){const m=aiErr(e);ui.aiLastErr=keepE;ui.rvErr[kind]=m;rvBusy=null;if(e.message==="busy")setTimeout(()=>{rvTried[kind]=null;render()},180000);render();if(!auto)toast(m,"warn")}}
 function aiRv(kind){const key=GK(),T=RVK[kind][0];
   if(!key)return kind==="week"||kind==="day"?`<section class="card"><h2>🧠 AI review · ${T}</h2><p class="mut sm">Add your free Gemini key in Progress → Photos → AI coach, and every section gets its own AI review.</p></section>`:"";
@@ -1411,7 +1415,7 @@ ${hist?"\nEARLIER IN THIS CHAT:\n"+hist:""}
 
 KARIM: ${q}`;
   const keepE=ui.aiLastErr;
-  try{const t=await gemCall([{text:pr}],1);const r=JSON.parse(t.replace(/^```(json)?|```$/g,"").trim());C.push({r:"a",t:r.reply||"",acts:(r.actions||[]).filter(a=>a&&a.type).slice(0,6).map(a=>({...a,done:0})),d:ui.date});
+  try{const t=await gemCall([{text:pr}],1);const r=jsonLoose(t);C.push({r:"a",t:r.reply||"",acts:(r.actions||[]).filter(a=>a&&a.type).slice(0,6).map(a=>({...a,done:0})),d:ui.date});
     if(r.remember&&String(r.remember).trim()){const N=state.coach.gymNotes||"";state.coach.gymNotes=(N+" • "+String(r.remember).trim()).slice(-600)}
     if(C.length>40)C.splice(0,C.length-40);gaBusy=0;commit()}
   catch(e){ui.aiLastErr=keepE;C.push({r:"a",t:"⚠️ "+aiErr(e),acts:[],d:ui.date});gaBusy=0;commit()}}
@@ -1477,7 +1481,7 @@ Suggest 3 different meal-prep recipes (at least one breakfast) that keep in the 
 IMPORTANT: ingredient names must be copied EXACTLY from this list so the app can calculate macros (grams are raw weight for the whole batch; spices can be any name with small grams):
 ${state.ing.map(x=>x.n).join("; ")}
 Return JSON only: {"recipes":[{"n":"name","serv":5,"tags":"breakfast","items":[{"n":"exact ingredient name","g":500}],"steps":"short numbered steps"}]}`;
-  try{const t=await gemCall([{text:pr}],1),J=JSON.parse(t.replace(/^```(json)?|```$/g,"").trim());ui.stAi=(J.recipes||[]).slice(0,4).map(r=>({...r,id:"",items:(r.items||[]).map(i=>({n:i.n,g:+i.g||0}))}));stAiBusy=0;render()}
+  try{const t=await gemCall([{text:pr}],1),J=jsonLoose(t);ui.stAi=(J.recipes||[]).slice(0,4).map(r=>({...r,id:"",items:(r.items||[]).map(i=>({n:i.n,g:+i.g||0}))}));stAiBusy=0;render()}
   catch(e){stAiBusy=0;render();toast(aiErr(e),"warn")}}
 function vStock(){const sub=ui.ssub||"week",seg=`<div class="seg">${[["week","🗓 This week"],["stock","📦 Stock"],["rec","📖 Recipes"]].map(([k,l])=>`<button data-a="ssub" data-k="${k}" class="${sub===k?"on":""}">${l}</button>`).join("")}</div>`;
   if(sub==="stock"){const L=stk(),lowN=L.filter(s=>!s.prep&&s.low!=null&&s.low!==""&&(s.q||0)<=+s.low).length;
@@ -2184,7 +2188,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-01g";
+const BUILD="2026-12-01h";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
