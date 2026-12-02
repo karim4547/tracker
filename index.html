@@ -632,8 +632,7 @@ function vToday(){
     <p class="mut sm">Target ${fmt(S.kMin)}–${fmt(S.kMax)} kcal · ${t.k?r1(t.p/k*100):0} g protein per 100 kcal</p>
     <div class="mac">
       ${macro("Protein",t.p,`${r1(t.p)} / ${S.protein} g ${t.p>=S.protein?"✓":""}`,t.p/S.protein*100,"var(--red)")}
-      ${macro("Carbs",t.c,`${fmt(t.c)} g · ${fmt(t.c*4/k*100)}% of kcal`,t.c*4/k*100,"var(--blue)")}
-      ${macro("Fat",t.f,`${fmt(t.f)} g · ${fmt(t.f*9/k*100)}% of kcal`,t.f*9/k*100,"var(--yel)")}
+      ${(()=>{const T=mT();return macro("Carbs",t.c,`${fmt(t.c)} / ${T.cLo}–${T.cHi} g${inR(t.c,T.cLo,T.cHi)}`,t.c/T.cHi*100,"var(--blue)")+macro("Fat",t.f,`${fmt(t.f)} / ${T.fLo}–${T.fHi} g${inR(t.f,T.fLo,T.fHi)}`,t.f/T.fHi*100,"var(--yel)")})()}
     </div></div></section>`}
   <div class="grid">
   <section class="card"><div class="exh"><h2 style="margin:0">Add food</h2></div>
@@ -977,7 +976,7 @@ function vCustom(){
 function vTargets(){
   const S=state.settings,mif=10*S.weight+6.25*S.height-5*S.age+5,kat=370+21.6*S.lbm,bmr=(mif+kat)/2,td=bmr*S.act,mid=(S.kMin+S.kMax)/2,def=td-mid;
   const inp=(k,lab,st)=>`<label class="f">${lab}<input type="number" step="${st||1}" data-s="${k}" value="${S[k]}"></label>`;
-  return `${vSkins()}${vCustom()}<div class="grid"><details class="card" data-d="Daily targets" ${ui.op["Daily targets"]?"open":""}><summary><h2>Daily targets</h2></summary><div class="two">${inp("kMin","Calories from")}${inp("kMax","Calories to")}${inp("protein","Protein floor (g)")}</div><p class="mut sm">Protein at 2 g per kg: ${fmt(S.weight*2)} g for ${S.weight} kg.</p></details>
+  return `${vSkins()}${vCustom()}<div class="grid"><details class="card" data-d="Daily targets" ${ui.op["Daily targets"]?"open":""}><summary><h2>Daily targets</h2></summary><div class="two">${inp("kMin","Calories from")}${inp("kMax","Calories to")}${inp("pkg","Protein g per kg",0.1)}</div><div class="two">${inp("fLoK","Fat from (g/kg)",0.05)}${inp("fHiK","Fat to (g/kg)",0.05)}</div>${(()=>{const T=mT();return `<p class="mut sm">At ${r1(T.w)} kg: protein <b>${T.p} g</b> · fat <b>${T.fLo}–${T.fHi} g</b> · carbs <b>${T.cLo}–${T.cHi} g</b> (carbs fill the calories left over). Targets follow your latest weigh-in.</p>`})()}</details>
   <details class="card" data-d="Energy estimate" ${ui.op["Energy estimate"]?"open":""}><summary><h2>Energy estimate</h2></summary><div class="two">${inp("weight","Weight kg",0.1)}${inp("height","Height cm")}${inp("age","Age")}${inp("lbm","Lean mass kg (InBody)",0.1)}</div>
   <label class="f" style="margin-top:8px">Activity<select data-s="act">${[[1.2,"Mostly sitting"],[1.375,"Light: 1–3 workouts a week"],[1.55,"Moderate: 4–5 workouts a week"],[1.725,"Very active"]].map(o=>`<option value="${o[0]}" ${+S.act===o[0]?"selected":""}>${o[1]}</option>`).join("")}</select></label>
   <div class="stats" style="margin-top:12px"><div class="stat"><div class="mut sm">BMR</div><div class="num">${fmt(bmr)}</div><div class="mut sm">Mifflin ${fmt(mif)} · Katch ${fmt(kat)}</div></div><div class="stat"><div class="mut sm">TDEE</div><div class="num">${fmt(td)}</div><div class="mut sm">kcal a day</div></div><div class="stat"><div class="mut sm">Deficit at ${fmt(mid)}</div><div class="num">${fmt(def)}</div><div class="mut sm">≈ ${r1(def*7/7700)} kg a week</div></div></div></details></div>
@@ -999,7 +998,7 @@ function fcScans(){const B=[...state.body].filter(e=>bfmOf(e)!=null).sort((a,b)=
 function fcFactors(S,L,def,td,pAvg,spw,o){o=o||{};const f=[],cl=(x,a,b)=>Math.max(a,Math.min(b,x));
   const sp=o.spw??spw;f.push({k:"train",ic:"🏋️",lab:"Training",val:`${r1(sp)}×/week`,m:cl(sp/3,0,1.1),ok:sp>=3?2:sp>=2?1:0,tip:sp<S.planDays?`Hit all ${S.planDays} planned sessions`:null});
   const st=o.st!==undefined?o.st:fcStrength();if(st)f.push({k:"str",ic:"📈",lab:"Strength trend",val:`${st.v>=0?"+":""}${r1(st.v)}%/week (${st.up}/${st.n} lifts up)`,m:cl(0.9+0.15*st.v,0.6,1.3),ok:st.v>=1?2:st.v>=0?1:0,tip:st.v<1?"Beat last time by a rep on your main lifts":null});
-  const gk=(o.pAvg??pAvg)/L.w;f.push({k:"pro",ic:"🥩",lab:"Protein",val:`${r1(gk)} g/kg`,m:gk>=1.6?Math.min(1.08,1+(gk-1.6)*0.13):Math.max(0.5,0.4+0.6*gk/1.6),ok:gk>=1.6?2:gk>=1.3?1:0,tip:gk<1.6?`Get to ${fmt(L.w*1.8)} g a day`:null});
+  const gk=(o.pAvg??pAvg)/L.w;f.push({k:"pro",ic:"🥩",lab:"Protein",val:`${r1(gk)} g/kg`,m:gk>=1.6?Math.min(1.08,1+(gk-1.6)*0.13):Math.max(0.5,0.4+0.6*gk/1.6),ok:gk>=1.6?2:gk>=1.3?1:0,tip:gk<1.6?`Get to ${fmt(L.w*(state.settings.pkg||2))} g a day`:null});
   const hb=fcHab(),sl=o.sleep??hb.sleep;if(sl!=null)f.push({k:"sleep",ic:"😴",lab:"Sleep",val:`${r1(sl)} h avg`,m:sl>=8?1.05:sl>=7?0.92+0.13*(sl-7):Math.max(0.65,0.92-0.15*(7-sl)),ok:sl>=7.5?2:sl>=6.5?1:0,tip:sl<8?"Sleep 8 h":null});
   const d=o.def??def,pc=td>0?d/td:0;f.push({k:"en",ic:"⚖️",lab:"Energy balance",val:d>=0?`${fmt(d)} kcal deficit (${Math.round(pc*100)}%)`:`${fmt(-d)} kcal surplus`,m:pc<=0?1.2:pc<0.1?1:pc<0.2?0.9:pc<0.3?0.75:0.6,ok:pc<0.25?2:pc<0.35?1:0,fat:1});
   const v=o.vol??fcVol();f.push({k:"vol",ic:"📊",lab:"Weekly sets per muscle",val:`${r1(v)}`,m:v>=10&&v<=22?1:v<10?Math.max(0.6,v/10):0.95,ok:v>=10&&v<=22?2:v>=7?1:0,tip:v<10?"Aim for 10+ hard sets per muscle a week":null});
@@ -1752,6 +1751,8 @@ const STD=[
  [/cable fly|crossover/,"Cable fly (per side)",[.1,.17,.27,.4,.55],"bw"],
  [/fly/,"Chest fly",[.15,.3,.5,.7,.9],"bw"]];
 const bwNow=()=>latest("w")||state.settings.weight||70;
+function mT(){const S=state.settings,w=bwNow(),pk=+S.pkg||2;S.pkg=pk;S.protein=Math.round(pk*w);const fl=+S.fLoK||0.75,fh=+S.fHiK||0.95;S.fLoK=fl;S.fHiK=fh;const fLo=Math.round(fl*w),fHi=Math.round(fh*w),cLo=Math.max(50,Math.round((S.kMin-S.protein*4-fHi*9)/4)),cHi=Math.max(cLo,Math.round((S.kMax-S.protein*4-fLo*9)/4));return{w,p:S.protein,fLo,fHi,cLo,cHi}}
+const inR=(v,lo,hi)=>v>=lo&&v<=hi?" ✓":v>hi?" · over":"";
 function stdOf(n){const s=n.toLowerCase();for(const x of STD)if(x[0].test(s)){if(!x[1])return null;if(x[3]==="bw"&&isUni(n)&&!/per hand/.test(x[1]))return{name:x[1]+(/leg|squat|lunge|step|pistol|calf|deadlift|rdl/i.test(n+x[1])?" (per leg)":" (per arm)"),lv:x[2].map(v=>v/2),kind:x[3]};return{name:x[1],lv:x[2],kind:x[3]}}return null}
 function rate(n,sets){const S=stdOf(n);if(!S||!sets.length)return null;if(S.kind==="bw"&&sets.every(q=>!q[0]))return null;const bw=bwNow();
   const val=S.kind==="reps"?Math.max(...sets.filter(s=>!s[0]).map(s=>s[1]),0)||Math.max(...sets.map(s=>s[1]+Math.round(s[0]/bw*30))):Math.max(...sets.map(s=>e1(s[0],s[1])))/bw;
@@ -1904,7 +1905,7 @@ function applySkin(){const k=(state.settings&&state.settings.skin)||"dark",r=doc
 function setSkin(k){state.settings.skin=k;try{commit()}catch(e){}const f=document.createElement("div");f.className="skfx";f.style.background={hud:"#2ee6ff",neon:"#ff3d9a",min:"#ffffff",dark:"#d7262e"}[k];document.body.appendChild(f);setTimeout(()=>f.remove(),700);ui.hudTyped=null;render()}
 function vSkins(){const k=state.settings.skin||"dark";return `<section class="card"><h2>🎨 Look</h2><p class="mut sm">Pick a style. Your data stays the same, only the look changes. You can also tap 🎨 at the top to cycle.</p><div class="skpick">${SKINS.map(x=>`<button class="skc ${x[3]} ${k===x[0]?"on":""}" data-skin="${x[0]}"><i></i><b>${x[1]}${k===x[0]?" ✓":""}</b><span>${x[2]}</span></button>`).join("")}</div></section>`}
 function hudCore(t,S){const d=ui.date,h=(state.hab||{})[d]||{},hk=(typeof hkD==="function"?hkD(d):{})||{},steps=hk.steps!=null?hk.steps:(h.st||0),wat=(h.w||0)*0.25,R=(()=>{try{return recovery(d)}catch(e){return null}})(),left=S.kMax-t.k;
-  const fT=Math.round(S.kMax*0.27/9),cT=Math.max(50,Math.round((S.kMax-S.protein*4-fT*9)/4)),M=[["kcal","FUEL",t.k,S.kMax,fmt(t.k),`/${fmt(S.kMax)}`,"var(--hud)",106],["p","PROTEIN",t.p,S.protein,fmt(t.p)+"g",`/${S.protein}g`,"var(--red)",94],["c","CARBS",t.c,cT,fmt(t.c)+"g",`/~${cT}g`,"#6aa8ff",82],["f","FAT",t.f,fT,fmt(t.f)+"g",`/~${fT}g`,"var(--yel)",70],["st","STEPS",steps,S.steps||7000,fmt(steps),`/${fmt(S.steps||7000)}`,"var(--grn)",58],["w","WATER",wat,S.water||2.5,r1(wat)+"L",`/${S.water||2.5}L`,"#b48cff",46]],sel=ui.hsel;
+  const TT=mT(),fT=TT.fHi,cT=TT.cHi,M=[["kcal","FUEL",t.k,S.kMax,fmt(t.k),`/${fmt(S.kMax)}`,"var(--hud)",106],["p","PROTEIN",t.p,S.protein,fmt(t.p)+"g",`/${S.protein}g`,"var(--red)",94],["c","CARBS",t.c,cT,fmt(t.c)+"g",`/${TT.cLo}–${cT}g`,"#6aa8ff",82],["f","FAT",t.f,fT,fmt(t.f)+"g",`/${TT.fLo}–${fT}g`,"var(--yel)",70],["st","STEPS",steps,S.steps||7000,fmt(steps),`/${fmt(S.steps||7000)}`,"var(--grn)",58],["w","WATER",wat,S.water||2.5,r1(wat)+"L",`/${S.water||2.5}L`,"#b48cff",46]],sel=ui.hsel;
   const arc=(m)=>{const r=m[7],C=2*Math.PI*r,f=Math.max(0,Math.min(1,m[2]/(m[3]||1)));const dim=sel&&sel!==m[0];return `<g style="color:${m[6]};opacity:${dim?.25:1}"><circle cx="120" cy="120" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".13" stroke-width="7.5"/><circle class="arcg" cx="120" cy="120" r="${r}" fill="none" stroke="currentColor" stroke-width="7.5" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 120 120)"/></g>`};
   let ticks="";for(let i=0;i<60;i++){const a=i/60*2*Math.PI,r1_=114,r2=i%5?118:122;ticks+=`<line x1="${120+r1_*Math.sin(a)}" y1="${120-r1_*Math.cos(a)}" x2="${120+r2*Math.sin(a)}" y2="${120-r2*Math.cos(a)}" stroke="var(--hud)" stroke-opacity="${i%5?.35:.8}" stroke-width="${i%5?1:1.6}"/>`}
   const s=sel?M.find(m=>m[0]===sel):null,cv=s?[s[4],s[1],Math.round(s[2]/(s[3]||1)*100)+"%"]:[left>=0?fmt(left):"+"+fmt(-left),left>=0?"KCAL LEFT":"KCAL OVER",R?`RECOVERY ${R.sc}`:`${Math.round(t.k/S.kMax*100)}% FUEL`];
@@ -1916,7 +1917,7 @@ function hudSay(){const el=document.getElementById("hsay");if(!el)return;const S
   if(ui.hudTyped===key||matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=txt;return}ui.hudTyped=key;let i=0;clearInterval(window.__hudT);window.__hudT=setInterval(()=>{const e=document.getElementById("hsay");if(!e){clearInterval(window.__hudT);return}i+=2;e.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(window.__hudT)},22)}
 if(!window.__skinOn){window.__skinOn=1;document.addEventListener("click",e=>{const n=e.target.closest("[data-skin-next]"),k=e.target.closest("[data-skin]"),hs=e.target.closest("[data-hsel]");if(n){const i=SKINS.findIndex(x=>x[0]===(state.settings.skin||"dark"));setSkin(SKINS[(i+1)%SKINS.length][0])}else if(k&&k.classList.contains("skc"))setSkin(k.dataset.skin);else if(hs){ui.hsel=ui.hsel===hs.dataset.hsel?null:hs.dataset.hsel;const t=tot(state.logs[ui.date]||[]),c=document.querySelector(".hcore");if(c){const w=document.createElement("div");w.innerHTML=hudCore(t,state.settings);const nw=w.firstElementChild;nw.querySelector("#hsay").textContent=c.querySelector("#hsay").textContent;c.replaceWith(nw)}}})}
 
-function render(){applySkin();
+function render(){applySkin();try{mT()}catch(e){}
   for(const o of obs)o.disconnect();obs=[];FC={};
   const V={today:vToday,gym:vGym,progress:vProgress,foods:vFoods,stock:vStock,targets:vTargets}[ui.tab]||vToday;
   document.getElementById("app").innerHTML=`<header><div class="top"><h1>${esc(state.settings.name)}</h1><span class="hr"><button class="skbtn" data-skin-next aria-label="Change look" title="Change look">🎨</button><button class="lvchip" data-a="goaw" aria-label="Level and achievements">${(()=>{try{const st=lifeStats(),L=levelOf(xpOf(achState(st),st));return `<b>Lv ${L.l}</b><i style="--p:${(L.rest/L.need*100).toFixed(0)}%"></i>`}catch(e){return"Lv"}})()}</button><span class="pill" id="status">${status}</span></span></div></header><main>${V()}</main><nav aria-label="Sections">${Object.entries(TABS).map(([k,v])=>`<a href="#${k}" ${k===ui.tab?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>${v}</a>`).join("")}</nav>`;
@@ -2287,7 +2288,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-01k";
+const BUILD="2026-12-02a";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
