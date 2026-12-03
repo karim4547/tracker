@@ -2288,6 +2288,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("batter1203")){const
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("batter1203b")){const e=(state.logs["2026-12-03"]||[]).find(x=>/^Batter tastes/.test(x.n));if(e){e.n="Cheesecake batter tastes, before eggs (~40 g)";e.k=50;e.p=3;e.c=6;e.f=1.5}state.seeded.push("batter1203b")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("cctaste1203")){const d="2026-12-03";(state.logs[d]=state.logs[d]||[]).push({id:uid(),n:"Cheesecake taste, knuckle-size (~10 g)",k:16,p:1,c:1.5,f:0.7,q:1});state.seeded.push("cctaste1203")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("desserts1203")){state.foods=state.foods||[];state.foods.unshift({id:"pbrw",n:"Protein brownie (1 of 9)",u:"1 square",k:174,p:6.7,c:17,f:9.5},{id:"pchk",n:"Protein cheesecake (1 of 8)",u:"1 slice",k:245,p:12.5,c:22,f:12});state.seeded.push("desserts1203")}}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("brw2")){state.foods=state.foods||[];const e=state.foods.find(x=>x.id==="pbrw");if(e)Object.assign(e,{n:"Protein brownie (50 g)",u:"1 square",k:163,p:6.3,c:16,f:9});if(!state.foods.some(x=>x.id==="pbrwL"))state.foods.unshift({id:"pbrwL",n:"Protein brownie, big (60 g)",u:"1 square",k:196,p:7.6,c:19.5,f:10.7});state.seeded.push("brw2")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("bulkbar1")){if(!state.foods.some(f=>/^Bulk Muscle protein bar/i.test(f.n)))state.foods.unshift({id:uid(),n:"Bulk Muscle protein bar (white choco cheesecake)",u:"1 bar (70 g)",k:291,p:20,c:32.5,f:9});state.seeded.push("bulkbar1");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("hidefly")){state.hiddenLifts=state.hiddenLifts||[];const ks=new Set(["dumbbell fly"]);for(const W of state.workouts)for(const e of W.ex)if(/(dumbbell|db) ?fly/i.test(e.n))ks.add(norm(e.n));for(const k of ks)if(!state.hiddenLifts.includes(k))state.hiddenLifts.push(k);state.seeded.push("hidefly");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("inbody1122")){const o=state.body.find(q=>q.d==="2026-11-22"),x={w:70.5,smm:30.9,bfm:16.4,pbf:23.2};if(o)Object.assign(o,x);else state.body.push({d:"2026-11-22",...x});state.body.sort((a,b)=>a.d.localeCompare(b.d));state.seeded.push("inbody1122");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
@@ -2296,7 +2297,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-03e";
+const BUILD="2026-12-03f";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
