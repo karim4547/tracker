@@ -2286,6 +2286,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("salmonskin")){const
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("hipro1203")){const d="2026-12-03";(state.logs[d]=state.logs[d]||[]).push({id:uid(),n:"HiPRO plain 133 g",k:78,p:12,c:6.5,f:0.5,q:1});state.seeded.push("hipro1203")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("batter1203")){const d="2026-12-03";(state.logs[d]=state.logs[d]||[]).push({id:uid(),n:"Batter tastes (brownie ~15 g + cheesecake ~25 g)",k:70,p:3,c:8,f:3,q:1});state.seeded.push("batter1203")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("batter1203b")){const e=(state.logs["2026-12-03"]||[]).find(x=>/^Batter tastes/.test(x.n));if(e){e.n="Cheesecake batter tastes, before eggs (~40 g)";e.k=50;e.p=3;e.c=6;e.f=1.5}state.seeded.push("batter1203b")}}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("cctaste1203")){const d="2026-12-03";(state.logs[d]=state.logs[d]||[]).push({id:uid(),n:"Cheesecake taste, knuckle-size (~10 g)",k:16,p:1,c:1.5,f:0.7,q:1});state.seeded.push("cctaste1203")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("bulkbar1")){if(!state.foods.some(f=>/^Bulk Muscle protein bar/i.test(f.n)))state.foods.unshift({id:uid(),n:"Bulk Muscle protein bar (white choco cheesecake)",u:"1 bar (70 g)",k:291,p:20,c:32.5,f:9});state.seeded.push("bulkbar1");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("hidefly")){state.hiddenLifts=state.hiddenLifts||[];const ks=new Set(["dumbbell fly"]);for(const W of state.workouts)for(const e of W.ex)if(/(dumbbell|db) ?fly/i.test(e.n))ks.add(norm(e.n));for(const k of ks)if(!state.hiddenLifts.includes(k))state.hiddenLifts.push(k);state.seeded.push("hidefly");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("inbody1122")){const o=state.body.find(q=>q.d==="2026-11-22"),x={w:70.5,smm:30.9,bfm:16.4,pbf:23.2};if(o)Object.assign(o,x);else state.body.push({d:"2026-11-22",...x});state.body.sort((a,b)=>a.d.localeCompare(b.d));state.seeded.push("inbody1122");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
@@ -2294,7 +2295,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-03c";
+const BUILD="2026-12-03d";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
