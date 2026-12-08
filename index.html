@@ -723,9 +723,9 @@ function lastFor(n,d){const W=state.workouts.filter(w=>w.d<d).sort((a,b)=>b.d.lo
 const setsTxt=S=>S.map(s=>`${s[2]?s[2]+" ":""}${s[0]?s[0]:"BW"}×${s[1]}`).join(", ");
 const e1=(w,r)=>w>0?w*(1+r/30):0;
 function rangeOf(tg){const S=state.settings,s=String(tg||"");let m=s.match(/(\d+)\s*[×x]\s*(\d+)\s*[–-]\s*(\d+)/);if(m)return{n:+m[1],lo:+m[2],hi:+m[3]};m=s.match(/(\d+)\s*[×x]\s*(\d+)/);if(m)return{n:+m[1],lo:+m[2],hi:+m[2]+2};m=s.match(/(\d+)\s*[–-]\s*(\d+)/);if(m)return{n:3,lo:+m[1],hi:+m[2]};return{n:3,lo:S.rLo,hi:S.rHi}}
-const GYMS={uni:"🏫 Uni gym",other:"🪨 The Cave"};
+const GYMS={uni:"🏫 Uni gym",other:"🪨 The Cave",friend:"🤝 Friend's gym"};
 const isDB=n=>/dumbbell|\bdb\b|hammer|lateral|incline curl|arnold|kickback|goblet/i.test(n)&&!/cable|machine|smith|band/i.test(n);
-function dbs(){const S=state.settings;return String(S.gym==="other"?S.dbO:S.dbU).split(/[,\s]+/).map(Number).filter(x=>x>0).sort((a,b)=>a-b)}
+function dbs(){const S=state.settings;return String(S.gym==="other"?S.dbO:S.gym==="friend"?(S.dbF||Array.from({length:20},(_,i)=>(i+1)*2.5).join(",")):S.dbU).split(/[,\s]+/).map(Number).filter(x=>x>0).sort((a,b)=>a-b)}
 function dbNext(w,dir){const L=dbs();if(!L.length)return Math.max(0,w+dir*state.settings.incD);return dir>0?(L.find(x=>x>w+0.01)??L[L.length-1]):([...L].reverse().find(x=>x<w-0.01)??L[0])}
 function dbNear(w){const L=dbs();if(!L.length||L.some(x=>Math.abs(x-w)<0.01))return w;return L.reduce((a,x)=>Math.abs(x-w)<Math.abs(a-w)-0.01?x:a,L[0])}
 function incOf(n){const S=state.settings;n=n.toLowerCase();if(/dumbbell|\bdb\b|hammer|lateral|incline curl|arnold|kickback|goblet/.test(n))return S.incD;if(/cable|machine|chest-?supported row|t-?bar|pulldown|pushdown|push-down|pec deck|leg press|leg ext|leg curl|smith|face pull|rope/.test(n))return S.incM;return S.incB}
@@ -1475,7 +1475,7 @@ function aiRv(kind){const key=GK(),T=RVK[kind][0];
    <details style="margin-top:8px"><summary class="sm">Wins and fixes</summary>${li("✅ Going well",r.wins)}${li("⚠️ Fix",r.fixes)}</details>
    <div class="exh" style="margin-top:10px"><span class="mut sm">Updated ${new Date(R.at).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"})}${R.h!==h?" · new data since":""}</span><button class="ghost" data-a="rvgo" data-k="${kind}" ${busy?"disabled":""} style="min-height:34px;padding:4px 12px">↻ Refresh</button></div>`
   :busy?"":`<button class="pri wide" style="margin-top:8px" data-a="rvgo" data-k="${kind}">Analyze</button>`}</section>`}
-const GYMEQ={uni:"Uni gym (GUC): free weights, benches, barbells, dumbbells in 2 kg steps, common machines. NO pec deck / fly machine, NO cable crossover or cable fly station, NO leg curl machine (lying or seated) — but standing single-leg curls work on the leg extension machine, NO hip abduction or adduction machine. Dumbbells: 2, 4, 6, 8 kg, then steps of 4 (12, 16, 20…).",other:"The Cave gym: full equipment incl. cable stations, cable crossover and pec deck / fly machine. Dumbbells in 2.5 kg steps but there is no 27.5 kg pair (25 then 30)."};
+const GYMEQ={friend:"Friend's gym: equipment not known yet — assume a normal commercial gym (dumbbells in 2.5 kg steps, common machines, cables). Weights on machines here are not comparable to the other gyms.",uni:"Uni gym (GUC): free weights, benches, barbells, dumbbells in 2 kg steps, common machines. NO pec deck / fly machine, NO cable crossover or cable fly station, NO leg curl machine (lying or seated) — but standing single-leg curls work on the leg extension machine, NO hip abduction or adduction machine. Dumbbells: 2, 4, 6, 8 kg, then steps of 4 (12, 16, 20…).",other:"The Cave gym: full equipment incl. cable stations, cable crossover and pec deck / fly machine. Dumbbells in 2.5 kg steps but there is no 27.5 kg pair (25 then 30)."};
 let gaBusy=0;
 function gaCtx(){const S=state.settings,g=S.gym||"uni",key=sessKey(),P=state.plan[key]||{name:key,ex:[]},SK=((state.skip||{})[ui.date])||[],W=curW(),o=[];
   o.push(`DATE: ${ui.date} (${pd(ui.date).toDateString()}). Session: ${key==="custom"?((curW()||{}).name||"Custom session")+" (custom workout set by his in-person coach; respect the coach's choices, only adjust if Karim asks)":P.name}. Gym today: ${GYMS[g]}. ${GYMEQ[g]} Dumbbells available here (kg): ${dbs().join(", ")||"unknown"}.`);
@@ -2321,7 +2321,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-07e";
+const BUILD="2026-12-08a";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
