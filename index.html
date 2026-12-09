@@ -1739,6 +1739,7 @@ const STD=[
  [/(dumbbell|db).*row|one.?arm.*row/,"Dumbbell row (per hand)",[.2,.35,.55,.8,1.05],"bw"],
  [/barbell row|bent.*row|pendlay/,"Barbell row",[.5,.75,1,1.5,1.75],"bw"],
  [/chest-?supported row|t-?bar|iso.?lateral row|hammer.*row/,"Chest-supported / plate-loaded row (plates only)",[.6,1,1.5,2.1,2.8],"bw"],[/cable row|seated row|machine row/,"Seated / machine row",[.5,.75,1,1.4,1.75],"bw"],
+ [/^(?!.*(single|one.?arm))(?=.*machine)(?=.*preacher)/,"Machine preacher curl (both arms, stack)",[.2,.3,.42,.58,.75],"bw"],[/^(?=.*(single|one.?arm))(?=.*machine)(?=.*preacher)/,"Machine preacher curl (one arm, per hand)",[.1,.16,.23,.32,.42],"bw"],
  [/(incline|spider|concentration|preacher).*curl/,"Strict curl: incline / preacher / spider (per hand)",[.07,.12,.18,.27,.36],"bw"],[/(dumbbell|db|hammer).*curl/,"Dumbbell curl (per hand)",[.1,.18,.28,.42,.55],"bw"],
  [/curl/,"Barbell / cable curl",[.2,.4,.6,.85,1.1],"bw"],
  [/pushdown|push-down|tricep.*(ext|press)/,"Triceps pushdown",[.2,.35,.55,.75,1],"bw"],
@@ -2327,7 +2328,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-09f";
+const BUILD="2026-12-09g";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
