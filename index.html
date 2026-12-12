@@ -45,7 +45,7 @@ textarea{min-height:110px;font-size:13px}
 .f5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.f5 .w{grid-column:1/-1}
 details summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
 .ex{border-top:1px solid var(--line);padding:14px 0}.ex:first-of-type{border-top:0}
-.exh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.exh b{font-size:17px}
+.exh{display:flex;justify-content:space-between;gap:8px 10px;align-items:center;flex-wrap:wrap}.exh>b{flex:1 1 100%;min-width:0;overflow-wrap:anywhere}.exh>span{flex-wrap:wrap!important;flex:1 1 auto!important;justify-content:flex-start}.exh b{font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{display:inline-flex;align-items:center;gap:2px;background:var(--soft);border-radius:8px;padding:2px 2px 2px 10px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip button{min-height:34px;padding:0 9px;background:none;border:0;color:var(--mut)}
@@ -2330,7 +2330,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-11a";
+const BUILD="2026-12-12a";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
