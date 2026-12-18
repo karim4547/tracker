@@ -1012,6 +1012,8 @@ function scat(P,col){if(!P.length)return"";const xs=P.map(p=>p[0]),ys=P.map(p=>p
   return `<svg class="isc2" viewBox="0 0 200 80" preserveAspectRatio="none">${P.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2" fill="${col}" opacity=".85"/>`).join("")}${r?`<line x1="${X(xl)}" y1="${Y(r.m*xl+r.c)}" x2="${X(xh)}" y2="${Y(r.m*xh+r.c)}" stroke="${col}" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`:""}</svg>`}
 
 
+/* Cap day rolls over at 5 am, so late-night meals count for the day before */
+function heroToday(){const d=new Date();if(d.getHours()<5)d.setDate(d.getDate()-1);return ymd(d)}
 /* ===== Hero Program ===== */
 const HRK=[["Recruit",0],["Private",15],["Corporal",40],["Sergeant",80],["Lieutenant",140],["Captain",220],["Major",330],["Colonel",470]];
 const HPH=[["Cut","Strip the fat and reveal the muscle you already have"],["Lean bulk","Add size where it counts: shoulders, upper chest, lats"],["Hero cut","Get photo-lean and sharp"]];
@@ -1025,9 +1027,9 @@ function heroDay(d){const S=state.settings,L=state.logs[d]||[],t=tot(L),H=(state
     {id:"t",ic:rest?"🛌":"🏋️",n:rest?"Rest day: recover":"Train",ok:rest||W,v:rest?"Planned rest":W?"Done":"Not yet"},
     {id:"s",ic:"👟",n:"8,000 steps",ok:steps>=8000,v:steps?fmt(steps):"–"},
     {id:"z",ic:"😴",n:"7 h sleep",ok:sl>=7,v:sl?r1(sl)+" h":"–"}]}
-function heroPts(){const td=ymd(new Date()),ds=Object.keys(state.logs).filter(d=>d<=td&&(state.logs[d]||[]).length).sort();let pts=0,perfect=0;
+function heroPts(){const td=heroToday(),ds=Object.keys(state.logs).filter(d=>d<=td&&(state.logs[d]||[]).length).sort();let pts=0,perfect=0;
   for(const d of ds){const n=heroDay(d).filter(m=>m.ok).length;pts+=n+(n===5?3:0);if(n===5)perfect++}
-  let st=0;const c=new Date();c.setHours(0,0,0,0);if(heroDay(ymd(c)).filter(m=>m.ok).length<4)c.setDate(c.getDate()-1);
+  let st=0;const c=pd(heroToday());if(heroDay(ymd(c)).filter(m=>m.ok).length<4)c.setDate(c.getDate()-1);
   for(let i=0;i<400;i++){if(heroDay(ymd(c)).filter(m=>m.ok).length>=4){st++;c.setDate(c.getDate()-1)}else break}
   let r=0;for(let i=0;i<HRK.length;i++)if(pts>=HRK[i][1])r=i;const nx=HRK[r+1];
   return{pts,r,rank:HRK[r][0],next:nx?nx[0]:null,need:nx?nx[1]-pts:0,pct:nx?(pts-HRK[r][1])/(nx[1]-HRK[r][1]):1,streak:st,perfect}}
@@ -1042,10 +1044,10 @@ function heroBlue(){const cut=ymd(new Date(Date.now()-7*DAY)),C=HBP.map(()=>0);f
 const chev=(n,cls)=>`<svg class="chev ${cls||""}" viewBox="0 0 40 ${12+n*9}" aria-hidden="true">${Array.from({length:Math.max(1,n)},(_,i)=>`<path d="M4 ${6+i*9} L20 ${14+i*9} L36 ${6+i*9}" style="--i:${i}"/>`).join("")}</svg>`;
 function heroStrip(){if(!on("hero"))return"";const M=heroDay(ui.date),n=M.filter(m=>m.ok).length,R=heroPts();
   return `<section class="card hstrip" data-a="gohero" role="button" aria-label="Road to Captain America"><div class="hsic">${chev(Math.min(4,R.r+1))}</div><div class="grow"><div class="hsk">ROAD TO CAPTAIN AMERICA · ${esc(R.rank.toUpperCase())}</div><div class="hsdots">${M.map(m=>`<span class="${m.ok?"on":""}" title="${esc(m.n)}">${m.ic}</span>`).join("")}</div></div><div class="hsn"><b>${n}</b><span>/5</span></div></section>`}
-function vHero(){const S=state.settings,td=ymd(new Date()),M=heroDay(td),done=M.filter(m=>m.ok).length,R=heroPts(),Bd=heroBody(),ph=+S.heroPh||1,C=heroBlue();
+function vHero(){const S=state.settings,td=heroToday(),M=heroDay(td),done=M.filter(m=>m.ok).length,R=heroPts(),Bd=heroBody(),ph=+S.heroPh||1,C=heroBlue();
   const sh=latest("sh"),wa=latest("waist"),ratio=sh&&wa?Math.round(sh/wa*100)/100:null;
   const ring=(p,col)=>{const r=52,c=2*Math.PI*r;return `<svg class="hrg" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${r}" class="hrb"/><circle cx="60" cy="60" r="${r}" class="hrf" style="--c:${c};--o:${c*(1-p)};stroke:${col}"/></svg>`};
-  const hist=[];for(let i=13;i>=0;i--){const d=ymd(new Date(Date.now()-i*DAY)),n=heroDay(d).filter(m=>m.ok).length;hist.push(`<span class="hgd l${n}" style="--i:${13-i}" title="${short(d)}: ${n}/5"></span>`)}
+  const hist=[],h0=pd(heroToday()).getTime();for(let i=13;i>=0;i--){const d=ymd(new Date(h0-i*DAY+12*36e5)),n=heroDay(d).filter(m=>m.ok).length;hist.push(`<span class="hgd l${n}" style="--i:${13-i}" title="${short(d)}: ${n}/5"></span>`)}
   const brief=Bd?(ph===1?(Bd.toGo>0.2?`~${Bd.toGo} kg of fat to go → ${Bd.gw} kg at ${Bd.goal}% body fat. At ${Bd.pace} kg/week${Bd.est?" (estimated)":""} that's around <b>${Bd.eta.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</b>.`:`You've hit ${Bd.goal}% body fat. Time to move to the lean bulk.`):ph===2?`Lean bulk: aim for +0.25 kg a week and keep your waist steady.${Bd.dsm!=null?` Muscle since your first scan: <b>${Bd.dsm>0?"+":""}${Bd.dsm} kg</b>.`:""}`:`Final cut: same rules as phase 1, aim for ~10–12% body fat.`):`Log a body scan (weight + body fat %) under Progress → Body to unlock your phase tracker.`;
   return `<section class="card herohd"><div class="hsweep"></div><div class="hhrow"><div class="hemb">${chev(Math.min(4,R.r+1),"big")}</div><div class="grow"><div class="hsk">ROAD TO CAPTAIN AMERICA</div><b class="hrank">${esc(R.rank)}</b><div class="hsub">${R.next?`${R.need} pts to ${esc(R.next)}`:"Top rank reached"} · ${R.pts} pts</div><div class="hxp"><i style="width:${(R.pct*100).toFixed(1)}%"></i></div></div></div>
   <div class="hstats"><div><b class="cu" data-v="${R.streak}" data-dec="0">${R.streak}</b><span>day streak</span></div><div><b class="cu" data-v="${R.perfect}" data-dec="0">${R.perfect}</b><span>perfect days</span></div><div><b>${done}/5</b><span>today</span></div></div><div class="hbrief"><span class="hbi">📡</span><div><div class="hsk2">COMMAND</div>${heroBrief()}</div></div><div class="hmot">“${HMOT[Math.floor(Date.now()/DAY)%HMOT.length]}”</div></section>
@@ -1062,7 +1064,7 @@ function vHero(){const S=state.settings,td=ymd(new Date()),M=heroDay(td),done=M.
   ${vHeroThen()}
   <section class="card"><h2>Physique blueprint</h2><p class="mut sm">Hard sets in the last 7 days for the muscles that build the Captain America look.</p>${HBP.map((m,i)=>{const v=C[i],p=Math.min(1,v/m[3]),st=v>=m[2]?"ok":v>=m[2]*0.6?"mid":"low";return `<div class="hbp ${st}" style="--i:${i}"><div class="hbt"><b>${m[0]}</b><span class="mut sm">${m[4]}</span><span class="hbv">${v} / ${m[2]}–${m[3]}</span></div><div class="hbar"><i style="--w:${(p*100).toFixed(0)}%"></i><s style="left:${(m[2]/m[3]*100).toFixed(0)}%"></s></div></div>`}).join("")}</section>
   <section class="card"><h2>Cap ratio</h2>${ratio?`<div class="hratio"><b class="cu" data-v="${ratio}" data-dec="1">${ratio}</b><div class="grow"><div class="mut sm">Shoulders ${sh} cm ÷ waist ${wa} cm · goal 1.6</div><div class="hbar"><i style="--w:${Math.min(100,(ratio/1.6*100)).toFixed(0)}%"></i></div></div></div><p class="mut sm">Widen the shoulders (side delts, lats) and tighten the waist (the cut). Both move this number.</p>`:`<p class="mut sm">Add your shoulder and waist measurements under Progress → Shape to track the V-taper. The Captain America look sits around 1.6.</p><button data-a="sub" data-k="shape">Add measurements</button>`}</section>`}
-function heroHist(){const td=ymd(new Date()),ds=Object.keys(state.logs).filter(d=>d<=td&&(state.logs[d]||[]).length).sort();if(!ds.length)return null;
+function heroHist(){const td=heroToday(),ds=Object.keys(state.logs).filter(d=>d<=td&&(state.logs[d]||[]).length).sort();if(!ds.length)return null;
   const out=[];let pts=0,r=0;const pr=[];const d0=pd(ds[0]);for(const c=new Date(d0);ymd(c)<=td;c.setDate(c.getDate()+1)){const d=ymd(c),has=(state.logs[d]||[]).length>0,M=has?heroDay(d):null,n=M?M.filter(m=>m.ok).length:0;pts+=has?n+(n===5?3:0):0;let nr=r;for(let i=0;i<HRK.length;i++)if(pts>=HRK[i][1])nr=i;if(nr>r)pr.push([d,HRK[nr][0]]);r=nr;out.push({d,n,pts,M,has})}return{out,pr}}
 function vHeroHist(){const H=heroHist();if(!H)return"";const O=H.out,W=320,Hh=150,mx=Math.max(...O.map(o=>o.pts),HRK[1][1]),nx=O.length-1||1,X=i=>8+i/nx*(W-16),Y=v=>Hh-14-v/mx*(Hh-30);
   const line=O.map((o,i)=>`${X(i).toFixed(1)},${Y(o.pts).toFixed(1)}`).join(" "),area=`8,${Hh-14} ${line} ${X(O.length-1).toFixed(1)},${Hh-14}`;
@@ -1104,10 +1106,10 @@ function heroGear(){const R=heroPts(),lg=heroLong(),pr=prList().length,days=Obje
 function vHeroGear(){const G=heroGear(),n=G.filter(g=>g[4]).length;return `<section class="card"><h2>Gear locker · ${n}/${G.length}</h2><p class="mut sm">Unlock your kit by keeping the missions going.</p><div class="gear">${G.map((g,i)=>`<button class="gi ${g[4]?"got":""}" data-a="gearinfo" data-k="${g[0]}" style="--i:${i}"><span class="gie">${g[4]?g[1]:"🔒"}</span><b>${g[2]}</b><span class="mut sm">${g[4]?"Unlocked":g[3]}</span>${g[4]?"":`<div class="gpb"><i style="width:${Math.round(Math.min(1,g[5])*100)}%"></i></div>`}</button>`).join("")}</div></section>`}
 function vHeroThen(){const B=[...state.body].sort((a,b)=>a.d.localeCompare(b.d)),fi=k=>B.find(e=>e[k]!=null),la=k=>[...B].reverse().find(e=>e[k]!=null);const rows=[["Weight","w","kg",-1],["Body fat","pbf","%",-1],["Muscle","smm","kg",1],["Fat mass","bfm","kg",-1]].map(([n,k,u,g])=>{const a=fi(k),b=la(k);if(!a||!b||a===b)return"";const d=r1(b[k]-a[k]),good=d===0?"":(d>0)===(g>0)?"ok":"bad";return `<div class="tnr"><span>${n}</span><b>${a[k]}${u}</b><span class="tna">→</span><b>${b[k]}${u}</b><span class="${good}">${d>0?"+":""}${d}</span></div>`}).join("");
   if(!rows)return"";const a=B[0];return `<section class="card"><h2>Day 1 vs now</h2><p class="mut sm">From your first scan on ${short(a.d)} to your latest.</p><div class="tn">${rows}</div></section>`}
-function heroBrief(){const M=heroDay(ymd(new Date())),S=state.settings,t=tot(state.logs[ymd(new Date())]||[]),h=new Date().getHours(),miss=M.filter(m=>!m.ok);
+function heroBrief(){const M=heroDay(heroToday()),S=state.settings,t=tot(state.logs[heroToday()]||[]),h=new Date().getHours(),miss=M.filter(m=>!m.ok);
   if(!miss.length)return"All objectives complete. Outstanding work, soldier. Rest up.";
   const m=miss[0];return m.id==="p"?`Priority objective: ${Math.max(0,S.protein-Math.round(t.p))} g of protein still needed${h>=18?" before lights-out":" today"}.`:m.id==="k"?(t.k>S.kMax?"Calories are over range. Hold the line for the rest of the day.":`Fuel status: ${fmt(t.k)} kcal. Get into your ${fmt(S.kMin)}–${fmt(S.kMax)} range.`):m.id==="t"?"Training objective open. Get to the gym and complete today's session.":m.id==="s"?"Movement objective: get your steps up to 8,000. A 20-minute walk does it.":"Recovery objective: get 7 hours of sleep tonight. Phone down early."}
-function heroFx(){if(!(ui.tab==="today"||(ui.tab==="progress"&&ui.sub==="hero")))return;const td=ymd(new Date()),M=heroDay(td),ids=M.filter(m=>m.ok).map(m=>m.id),R=heroPts();
+function heroFx(){if(!(ui.tab==="today"||(ui.tab==="progress"&&ui.sub==="hero")))return;const td=heroToday(),M=heroDay(td),ids=M.filter(m=>m.ok).map(m=>m.id),R=heroPts();
   ui.fx=ui.fx||{};const k="h"+td,prev=ui.fx[k];
   if(prev){const nw=ids.filter(x=>!prev.includes(x));if(nw.length){if(ids.length===5){setTimeout(()=>{confetti();sfx("win");toast("🎖️ Perfect day! All 5 Cap missions done (+8 pts)","gold")},500)}else{const m=M.find(x=>x.id===nw[0]);setTimeout(()=>toast(`🎖️ Mission complete: ${m.n} · ${ids.length}/5`,"good"),500)}}}
   ui.fx[k]=ids;
@@ -2557,7 +2559,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-18f";
+const BUILD="2026-12-18g";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
