@@ -688,7 +688,7 @@ function questsFor(d){
   const S=state.settings,L=state.logs[d]||[],t=tot(L),h=(state.hab||{})[d]||{},W=state.workouts.find(w=>w.d===d),sets=W?W.ex.reduce((a,e)=>a+scnt(e),0):0,train=!!state.plan[dayKey(d)];
   const beat=W?W.ex.some(e=>{const l=histOf(e.n,d)[0];return l&&e.sets.some((s,j)=>{const q=l.sets[j];return q&&(s[0]>q[0]||(s[0]===q[0]&&s[1]>q[1]))})}):false;
   const P=[
-   ["p","🥩",`Hit ${S.protein} g protein`,Math.min(1,t.p/S.protein),`${fmt(t.p)}/${S.protein} g`],
+   ["p","🥩",`Hit ${S.protein} g protein`,(t.p>=pGoal(S)?1:Math.min(.99,t.p/S.protein)),`${fmt(t.p)}/${S.protein} g`],
    ["k","🎯",`Land in ${fmt(S.kMin)}–${fmt(S.kMax)} kcal`,t.k>=S.kMin&&t.k<=S.kMax?1:Math.min(.95,t.k/S.kMin),`${fmt(t.k)} kcal`],
    ["w","💧",`Drink ${S.water} L of water`,Math.min(1,(h.w||0)*0.25/S.water),`${r1((h.w||0)*0.25)}/${S.water} L`],
    ["s","😴",`Sleep ${S.sleep} h`,Math.min(1,(h.s||0)/S.sleep),`${h.s||0}/${S.sleep} h`],
@@ -2557,7 +2557,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-18e";
+const BUILD="2026-12-18f";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
