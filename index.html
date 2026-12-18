@@ -1032,7 +1032,7 @@ function pGoal(S){return (+S.protein||0)-3}
 function heroDay(d){const S=state.settings,L=state.logs[d]||[],t=tot(L),H=(state.hab||{})[d]||{},K=(state.hk||{})[d]||{};
   const W=state.workouts.some(w=>w.d===d&&w.ex.some(e=>e.sets.length)),rest=dayKey(d)==="rest",steps=K.steps||H.st||0,sl=(K.sleep>0?K.sleep:H.s)||0;
   return[{id:"p",ic:"🥩",n:"Protein target",ok:t.p>=pGoal(S),v:`${Math.round(t.p)} / ${S.protein} g`},
-    {id:"k",ic:"🎯",n:"Calories in range",ok:L.length>0&&t.k>=S.kMin*0.85&&t.k<=S.kMax,v:`${fmt(t.k)} kcal`},
+    {id:"k",ic:"🎯",n:"Calories in range",ok:L.length>0&&t.k>=S.kMin*0.85&&t.k<=(+S.kMax||0)+50,v:`${fmt(t.k)} kcal`},
     {id:"t",ic:rest?"🛌":"🏋️",n:rest?"Rest day: recover":"Train",ok:rest||W,v:rest?"Planned rest":W?"Done":"Not yet"},
     {id:"s",ic:"👟",n:"8,000 steps",ok:steps>=8000,v:steps?fmt(steps):"–"},
     {id:"z",ic:"😴",n:"7 h sleep",ok:sl>=7,v:sl?r1(sl)+" h":"–"}]}
@@ -2589,7 +2589,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-18m";
+const BUILD="2026-12-18n";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
