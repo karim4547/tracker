@@ -383,6 +383,8 @@ body.anim #app.enter2 .gi{animation:pop .4s calc(.15s + var(--i)*.05s) cubic-bez
 .hlr.done{opacity:.6}.hlr.done .hln2{background:#1d9448;color:#fff;border-color:#1d9448}.hlr.cur{border-color:#e0a200;background:color-mix(in srgb,#e0a200 14%,var(--card))}.hlr.cur .hln2{background:#e0a200;color:#151515;border-color:#e0a200}
 .hlr.fin{background:linear-gradient(120deg,#0f1b33,#3a1420);color:#fff;border:0}.hlr.fin .mut{color:#ffd34d;opacity:.9}
 body.anim #app.enter2 .hlr{animation:up .4s calc(.1s + var(--i)*.05s) cubic-bezier(.2,.8,.2,1) both}
+.hlr{grid-template-columns:30px 1fr auto!important;align-items:start!important}.hlr>div b{display:block}.hmg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}.hmc{display:flex;flex-direction:column;font-size:12px;line-height:1.25}.hmc i{font-style:normal;opacity:.65;font-size:10.5px;letter-spacing:.04em}.hmc b{font-size:13.5px}.hmc s{text-decoration:none;font-weight:800;font-size:12px}.hmc s.ok{color:#1d9448}.hmc s.bad{color:#e0393e}.hmt{font-size:11.5px;margin-top:4px}
+.hlr.nxt{border-color:color-mix(in srgb,#2f6fe4 55%,transparent)}.hlr.fin .hmc i{opacity:.8}
 /* Hero Program */
 .hstrip{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;background:linear-gradient(120deg,#0f1b33,#1c2f57 55%,#3a1420)!important;color:#fff;border:0;position:relative;overflow:hidden}
 body.anim .hstrip::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.14) 50%,transparent 65%);transform:translateX(-100%);animation:hsw 5s 1s ease-in-out infinite;pointer-events:none}
@@ -1117,7 +1119,23 @@ function vHeroThen(){const B=[...state.body].sort((a,b)=>a.d.localeCompare(b.d))
 function heroBrief(){const M=heroDay(heroToday()),S=state.settings,t=tot(state.logs[heroToday()]||[]),h=new Date().getHours(),miss=M.filter(m=>!m.ok);
   if(!miss.length)return"All objectives complete. Outstanding work, soldier. Rest up.";
   const m=miss[0];return m.id==="p"?`Priority objective: ${Math.max(0,S.protein-Math.round(t.p))} g of protein still needed${h>=18?" before lights-out":" today"}.`:m.id==="k"?(t.k>S.kMax?"Calories are over range. Hold the line for the rest of the day.":`Fuel status: ${fmt(t.k)} kcal. Get into your ${fmt(S.kMin)}–${fmt(S.kMax)} range.`):m.id==="t"?"Training objective open. Get to the gym and complete today's session.":m.id==="s"?"Movement objective: get your steps up to 8,000. A 20-minute walk does it.":"Recovery objective: get 7 hours of sleep tonight. Phone down early."}
-function vHeroLadder(){const R=heroPts();return `<section class="card"><h2>Rank ladder</h2><p class="mut sm">The final rank needs ${fmt(HRK[HCAP][1])} points <b>and</b> your body-fat goal (${+state.settings.heroBf||13}%). Points prove the habits, the scan proves the body.</p><div class="hlad">${HRK.map((k,i)=>`<div class="hlr ${i<R.r?"done":i===R.r?"cur":""} ${i===HCAP?"fin":""}" style="--i:${i}"><span class="hln2">${i<=R.r?"✓":i===HCAP?"🏁":i+1}</span><b>${esc(k[0])}</b><span class="mut sm">${fmt(k[1])} pts${i===HCAP?" + body-fat goal":""}</span></div>`).join("")}</div></section>`}
+function heroMs(){const S=state.settings,goal=+S.heroBf||13,B=[...state.body].sort((a,b)=>a.d.localeCompare(b.d)),b0=B.find(e=>e.w&&e.pbf!=null);if(!b0)return null;
+  const H=heroHist(),O=H?H.out:[],ptsAt=d=>{let v=0;for(const o of O){if(o.d>d)break;v=o.pts}return v},p0=ptsAt(b0.d),P1=HRK[HCAP][1];
+  const sm0=b0.smm!=null?b0.smm:(B.find(e=>e.smm!=null)||{}).smm,lbm0=b0.w*(1-b0.pbf/100),lbm1=lbm0+3,w1=lbm1/(1-goal/100);
+  const m0=B.find(e=>e.waist!=null),s0=B.find(e=>e.sh!=null),wa0=m0?m0.waist:null,sh0=s0?s0.sh:null,sh1=sh0!=null?sh0+3:null,wa1=sh1!=null?Math.min(wa0||999,sh1/1.6):(wa0!=null?wa0-6:null);
+  const tgt=k=>{const f=Math.max(0,Math.min(1,(k-p0)/(P1-p0||1))),L=(a,b)=>a+(b-a)*f,w=L(b0.w,w1),pbf=L(b0.pbf,goal);return{f,w:r1(w),pbf:r1(pbf),smm:sm0!=null?r1(L(sm0,sm0+2)):null,fm:r1(w*pbf/100),wa:wa0!=null?r1(L(wa0,wa1)):null,sh:sh0!=null?r1(L(sh0,sh1)):null}};
+  const nowPts=O.length?O[O.length-1].pts:0,cut=O.slice(-28),rate=cut.length>1?(cut[cut.length-1].pts-cut[0].pts)/(cut.length-1):0;
+  const actual=d=>{const e=[...B].reverse().find(x=>x.d<=d&&x.w);if(!e)return null;const m=[...B].reverse().find(x=>x.d<=d&&x.waist!=null),sm=[...B].reverse().find(x=>x.d<=d&&x.smm!=null);return{d:e.d,w:e.w,pbf:e.pbf,smm:sm?sm.smm:null,wa:m?m.waist:null}};
+  const pr={};if(H)for(const x of H.pr)pr[x[1]]=x[0];
+  return{b0,p0,tgt,rate,nowPts,actual,pr,goal}}
+function vHeroLadder(){const R=heroPts(),M=heroMs(),now=heroToday();
+  const row=(k,i)=>{const done=i<=R.r,cur=i===R.r+1;let body="";if(M){const T=M.tgt(k[1]);if(k[1]<=M.p0&&i!==HCAP)body=`<div class="hmt mut">Reached before your first scan</div>`;else{
+      const A=done?M.actual(M.pr[k[0]]||now):null,cmp=(a,t,lowGood)=>a==null||t==null?"":(lowGood?a<=t+.05:a>=t-.05)?"ok":"bad";
+      const cell=(lab,t,u,a,lowGood)=>t==null?"":`<span class="hmc"><i>${lab}</i><b>${t}${u}</b>${A&&a!=null?`<s class="${cmp(a,t,lowGood)}">${a}${u}</s>`:""}</span>`;
+      const eta=!done&&M.rate>0?new Date(Date.now()+(k[1]-M.nowPts)/M.rate*DAY):null;
+      body=`<div class="hmg">${cell("Weight",T.w,"",A&&A.w,true)}${cell("Body fat",T.pbf,"%",A&&A.pbf,true)}${T.smm!=null?cell("Muscle",T.smm,"",A&&A.smm,false):""}${T.wa!=null?cell("Waist",T.wa,"",A&&A.wa,true):""}</div>${eta?`<div class="hmt mut">At your current pace: around ${eta.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</div>`:done&&A?`<div class="hmt mut">Your actual numbers from ${short(A.d)} shown below each target</div>`:""}`}}
+    return `<div class="hlr ${i<R.r?"done":i===R.r?"cur":""} ${cur?"nxt":""} ${i===HCAP?"fin":""}" style="--i:${i}"><span class="hln2">${i<=R.r?"✓":i===HCAP?"🏁":i+1}</span><div><b>${esc(k[0])}</b>${body}</div><span class="mut sm">${fmt(k[1])} pts${i===HCAP?" + body-fat goal":""}</span></div>`};
+  return `<section class="card"><h2>Rank ladder & body milestones</h2><p class="mut sm">Where your body should be at each rank, on a straight line from your first scan${M?` (${short(M.b0.d)}: ${M.b0.w} kg, ${M.b0.pbf}%)`:""} to Captain America: ${+state.settings.heroBf||13}% body fat with about +2 kg of muscle. Weight and waist in kg and cm. Green = on track, red = behind.</p>${M?"":`<p class="mut sm">Log a body scan (weight + body fat %) to unlock the body milestones.</p>`}<div class="hlad">${HRK.map(row).join("")}</div></section>`}
 function heroFx(){if(!(ui.tab==="today"||(ui.tab==="progress"&&ui.sub==="hero")))return;const td=heroToday(),M=heroDay(td),ids=M.filter(m=>m.ok).map(m=>m.id),R=heroPts();
   ui.fx=ui.fx||{};const k="h"+td,prev=ui.fx[k];
   if(prev){const nw=ids.filter(x=>!prev.includes(x));if(nw.length){if(ids.length===5){setTimeout(()=>{confetti();sfx("win");toast("🎖️ Perfect day! All 5 Cap missions done (+8 pts)","gold")},500)}else{const m=M.find(x=>x.id===nw[0]);setTimeout(()=>toast(`🎖️ Mission complete: ${m.n} · ${ids.length}/5`,"good"),500)}}}
@@ -2568,7 +2586,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-18h";
+const BUILD="2026-12-18i";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
