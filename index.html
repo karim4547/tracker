@@ -735,7 +735,7 @@ function vToday(){
     <p class="big">${left>=0?fmt(left)+" kcal left":fmt(-left)+" kcal over"}</p>
     <p class="mut sm">Target ${fmt(S.kMin)}–${fmt(S.kMax)} kcal · ${t.k?r1(t.p/k*100):0} g protein per 100 kcal</p>
     <div class="mac">
-      ${macro("Protein",t.p,`${r1(t.p)} / ${S.protein}–${S.pHi||S.protein} g${t.p>=S.protein?" ✓":""}`,t.p/(S.pHi||S.protein)*100,"var(--red)")}
+      ${macro("Protein",t.p,`${r1(t.p)} / ${S.protein}–${S.pHi||S.protein} g${t.p>=pGoal(S)?" ✓":""}`,t.p/(S.pHi||S.protein)*100,"var(--red)")}
       ${(()=>{const T=mT();return macro("Carbs",t.c,`${fmt(t.c)} / ${T.cLo}–${T.cHi} g${inR(t.c,T.cLo,T.cHi)}`,t.c/T.cHi*100,"var(--blue)")+macro("Fat",t.f,`${fmt(t.f)} / ${T.fLo}–${T.fHi} g${inR(t.f,T.fLo,T.fHi)}`,t.f/T.fHi*100,"var(--yel)")})()}
     </div></div></section>`}
   <div class="grid">
@@ -992,7 +992,7 @@ function vInsights(){const S=state.settings,A=insData(),L7=A.slice(-7),P7=A.slic
   const rhythm=`<div class="iwd">${WD.map((n,i)=>`<div class="iwdc ${i===hiI?"hi":""} ${i===loI?"lo":""}"><span class="sm">${wa[i]!=null?fmt(wa[i]):"–"}</span><i style="height:${wa[i]!=null?Math.max(4,wa[i]/mxk*110):4}px"></i><b>${n}</b><span class="mut sm">${wpa[i]!=null?fmt(wpa[i])+"g":""}</span></div>`).join("")}</div><p class="sm">${hiI>=0&&loI>=0&&hiI!==loI?`You eat most on <b>${WD[hiI]}</b> (${fmt(wa[hiI])} kcal) and least on <b>${WD[loI]}</b> (${fmt(wa[loI])} kcal). Plan your bigger meals around ${["Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays","Sundays"][hiI]}.`:"Log a few more days to see your weekly rhythm."}</p>`;
   // stats
   const days=Object.keys(state.logs).filter(d=>state.logs[d].length).sort();let streak=0;{const d=new Date();for(let i=0;i<400;i++){const x=ymd(new Date(d.getTime()-i*DAY));if((state.logs[x]||[]).length)streak++;else if(i>0)break}}
-  const tots=days.map(d=>tot(state.logs[d])),pHit=tots.filter(t=>t.p>=S.protein).length,kIn=tots.filter(t=>t.k>=S.kMin-100&&t.k<=S.kMax+100).length;
+  const tots=days.map(d=>tot(state.logs[d])),pHit=tots.filter(t=>t.p>=pGoal(S)).length,kIn=tots.filter(t=>t.k>=S.kMin-100&&t.k<=S.kMax+100).length;
   const Ws=state.workouts.filter(w=>w.ex.some(e=>e.sets.length)),sets=Ws.reduce((a,w)=>a+w.ex.reduce((b,e)=>b+e.sets.length,0),0),vol=Ws.reduce((a,w)=>a+w.ex.reduce((b,e)=>b+e.sets.reduce((c,q)=>c+(q[0]||0)*(q[1]||0),0),0),0);
   const best=LD.filter(x=>x.r).sort((a,b)=>b.r.overall-a.r.overall)[0],HK=Object.entries(state.hk||{}),bs=HK.reduce((a,[d,h])=>h.steps>(a[1]||0)?[d,h.steps]:a,[null,0]),bsl=HK.reduce((a,[d,h])=>h.sleep>(a[1]||0)?[d,h.sleep]:a,[null,0]);
   const SG=[["Days logged",days.length,""],["Logging streak",streak," days"],["Protein target hit",days.length?Math.round(pHit/days.length*100):0,"%"],["Calories in range",days.length?Math.round(kIn/days.length*100):0,"%"],["Workouts",Ws.length,""],["Sets done",sets,""],["Total lifted",Math.round(vol/1000),"t"],["Best lift",best?best.n:"–",""],["Avg steps (28d)",Math.round(k(A,"steps")||0),""],["Best step day",bs[1],bs[0]?" · "+short(bs[0]):""],["Avg sleep (28d)",+(k(A,"sleep")||0).toFixed(1)," h"],["Longest sleep",+(bsl[1]||0).toFixed(1),bsl[0]?" h · "+short(bsl[0]):""]];
@@ -1016,9 +1016,11 @@ function scat(P,col){if(!P.length)return"";const xs=P.map(p=>p[0]),ys=P.map(p=>p
 const HRK=[["Recruit",0],["Private",15],["Corporal",40],["Sergeant",80],["Lieutenant",140],["Captain",220],["Major",330],["Colonel",470]];
 const HPH=[["Cut","Strip the fat and reveal the muscle you already have"],["Lean bulk","Add size where it counts: shoulders, upper chest, lats"],["Hero cut","Get photo-lean and sharp"]];
 const HBP=[["Side delts",n=>/lateral|upright|y-?raise|lu raise/.test(n),12,20,"Width"],["Upper chest",n=>/incline/.test(n),8,14,"Fullness"],["Lats",n=>/pull-?up|chin|pulldown|pullover|straight-?arm/.test(n),10,16,"V-taper"],["Arms",n=>musc(n)==="Arms"||/curl/.test(n),12,20,"Sleeves"],["Legs",n=>musc(n)==="Legs",12,20,"Balance"]];
+/* protein goal counts as hit within 3 g (food logs are estimates) */
+function pGoal(S){return (+S.protein||0)-3}
 function heroDay(d){const S=state.settings,L=state.logs[d]||[],t=tot(L),H=(state.hab||{})[d]||{},K=(state.hk||{})[d]||{};
   const W=state.workouts.some(w=>w.d===d&&w.ex.some(e=>e.sets.length)),rest=dayKey(d)==="rest",steps=K.steps||H.st||0,sl=(K.sleep>0?K.sleep:H.s)||0;
-  return[{id:"p",ic:"🥩",n:"Protein target",ok:t.p>=S.protein,v:`${Math.round(t.p)} / ${S.protein} g`},
+  return[{id:"p",ic:"🥩",n:"Protein target",ok:t.p>=pGoal(S),v:`${Math.round(t.p)} / ${S.protein} g`},
     {id:"k",ic:"🎯",n:"Calories in range",ok:L.length>0&&t.k>=S.kMin*0.85&&t.k<=S.kMax,v:`${fmt(t.k)} kcal`},
     {id:"t",ic:rest?"🛌":"🏋️",n:rest?"Rest day: recover":"Train",ok:rest||W,v:rest?"Planned rest":W?"Done":"Not yet"},
     {id:"s",ic:"👟",n:"8,000 steps",ok:steps>=8000,v:steps?fmt(steps):"–"},
@@ -1077,7 +1079,7 @@ function heroAvg(days,f){const td=new Date();td.setHours(0,0,0,0);const v=[];for
 function heroPower(){const S=state.settings,cl=x=>Math.max(0,Math.min(100,Math.round(x)));
   let str=0;try{const R=liftData().filter(x=>x.r);str=R.length?R.reduce((a,x)=>a+x.r.overall,0)/R.length*100:0}catch(e){}
   const steps=heroAvg(7,d=>((state.hk||{})[d]||{}).steps||((state.hab||{})[d]||{}).st),sl=heroAvg(7,d=>{const K=(state.hk||{})[d];return K&&K.sleep>0?K.sleep:((state.hab||{})[d]||{}).s});
-  const td=new Date();td.setHours(0,0,0,0);let logd=0,prot=0;for(let i=1;i<=14;i++){const L=state.logs[ymd(new Date(td-i*DAY))]||[];if(L.length){logd++;if(i<=7&&tot(L).p>=S.protein)prot++}}
+  const td=new Date();td.setHours(0,0,0,0);let logd=0,prot=0;for(let i=1;i<=14;i++){const L=state.logs[ymd(new Date(td-i*DAY))]||[];if(L.length){logd++;if(i<=7&&tot(L).p>=pGoal(S))prot++}}
   const wk=sessIn(14),plan=(+S.planDays||4)*2;
   return[["STRENGTH","💪",cl(str)],["STAMINA","⚡",cl((steps||0)/12000*100)],["RECOVERY","🛡️",cl(sl?(sl-5)/3*100:0)],["DISCIPLINE","🎯",cl(logd/14*100)],["FUEL","🥩",cl(prot/7*100)],["GRIT","🔥",cl(wk/plan*100)]]}
 function heroClass(p){return p>=85?"Super Soldier":p>=70?"Elite Operative":p>=55?"Field Agent":p>=40?"Trainee":"Recruit"}
@@ -1378,7 +1380,7 @@ function bossWeek(ws){const S=state.settings,key=ymd(ws),b=BOSSES[hashS("boss"+k
   for(let i=0;i<7;i++){const x=new Date(ws);x.setDate(x.getDate()+i);const d=ymd(x);if(d>td)break;
     const L=state.logs[d]||[],t=tot(L),h=(state.hab||{})[d]||{},W=state.workouts.find(w=>w.d===d&&w.ex.some(e=>e.sets.length)),Q=questsFor(d),qc=Q.filter(q=>q.done).length,add=(ic,txt,dmg)=>hits.push({d,ic,txt,dmg});
     if(W){const n=W.ex.reduce((a,e)=>a+scnt(e),0);add("🏋️",`Workout · ${n} sets`,100+2*n)}
-    if(L.length&&t.p>=S.protein)add("🥩","Protein goal",40);
+    if(L.length&&t.p>=pGoal(S))add("🥩","Protein goal",40);
     if(L.length&&t.k>=S.kMin&&t.k<=S.kMax)add("🎯","Calories on target",40);
     if(stepsOf(d)>=S.steps)add("👟","Step goal",60);
     if(h.s&&h.s>=S.sleep)add("😴",`Slept ${h.s} h`,30);
@@ -1388,7 +1390,7 @@ let bossMemo={};
 function bossesBeaten(){if(bossMemo.ts===state.ts)return bossMemo.v;const ds=[...Object.keys(state.logs),...state.workouts.map(w=>w.d)].sort();const v=[];if(ds.length){const w=wkStart(pd(ds[0])),now=wkStart(new Date());let n=0;while(w<=now&&n<40){const B=bossWeek(w);if(B.dead)v.push(B);w.setDate(w.getDate()+7);n++}}bossMemo={ts:state.ts,v};return v}
 function bossCard(){const ws=wkStart(pd(ui.date)),B=bossWeek(ws),pct=B.hp/BHP*100,td=ymd(new Date()),cur=ymd(wkStart(new Date()))===B.key,left=cur?6-Math.round((pd(td)-ws)/DAY):0,S=state.settings;
   const today=ui.date,L=state.logs[today]||[],t=tot(L),W=state.workouts.some(w=>w.d===today&&w.ex.some(e=>e.sets.length)),plan=state.plan[dayKey(today)],h=(state.hab||{})[today]||{};
-  const ch=[plan?[W,"🏋️ Train","100+"]:null,[L.length&&t.p>=S.protein,"🥩 Protein","40"],[L.length&&t.k>=S.kMin&&t.k<=S.kMax,"🎯 Calories","40"],[stepsOf(today)>=S.steps,"👟 Steps","60"],[h.s>=S.sleep,"😴 Sleep","30"],[questsFor(today).every(q=>q.done),"⭐ All quests","125"]].filter(Boolean);
+  const ch=[plan?[W,"🏋️ Train","100+"]:null,[L.length&&t.p>=pGoal(S),"🥩 Protein","40"],[L.length&&t.k>=S.kMin&&t.k<=S.kMax,"🎯 Calories","40"],[stepsOf(today)>=S.steps,"👟 Steps","60"],[h.s>=S.sleep,"😴 Sleep","30"],[questsFor(today).every(q=>q.done),"⭐ All quests","125"]].filter(Boolean);
   const mood=B.dead?"":pct>70?"is laughing at you.":pct>35?"is getting nervous.":"is on its last legs. Finish it!";
   return `<section class="card boss ${B.dead?"dead":""}" data-bk="${B.key}" data-hp="${B.hp}"><div class="exh"><h2 style="margin:0">⚔️ Weekly boss</h2><span class="tag">${B.dead?"Defeated":cur?(left?left+" day"+(left>1?"s":"")+" left":"Last day!"):"Past week"}</span></div>
   <div class="bossrow"><div class="bav"><span class="bem">${B.b[0]}</span></div><div class="grow"><b>${B.b[1]}</b> ${B.dead?"":`<span class="mut sm">${mood}</span>`}<div class="mut sm">${B.b[2]}</div>
@@ -1406,7 +1408,7 @@ function prList(){const best={},out=[];for(const W of [...state.workouts].sort((
 function streak(test){const d=new Date();d.setHours(0,0,0,0);if(!test(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(test(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
 function mring(pct,col,big,lab){const R=34,C=2*Math.PI*R,p=Math.max(0,Math.min(1,pct));return `<div class="mr"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="${R}" fill="none" stroke="var(--soft)" stroke-width="9"/><circle class="arc" cx="42" cy="42" r="${R}" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/><text x="42" y="47" text-anchor="middle" font-size="17" font-weight="700" fill="var(--ink)">${big}</text></svg><span class="sm">${lab}</span></div>`}
 const cu=(v,dec)=>`<span class="cu" data-v="${v}" data-dec="${dec||0}">${dec?r1(v):fmt(v)}</span>`;
-function dayScore(d){const S=state.settings,L=state.logs[d]||[];let s=0;if(L.length){s++;const t=tot(L);if(t.p>=S.protein)s++;if(t.k>=S.kMin&&t.k<=S.kMax)s++}if(state.workouts.some(w=>w.d===d&&w.ex.some(e=>e.sets.length)))s++;return s}
+function dayScore(d){const S=state.settings,L=state.logs[d]||[];let s=0;if(L.length){s++;const t=tot(L);if(t.p>=pGoal(S))s++;if(t.k>=S.kMin&&t.k<=S.kMax)s++}if(state.workouts.some(w=>w.d===d&&w.ex.some(e=>e.sets.length)))s++;return s}
 function heatmap(){const td=new Date();td.setHours(0,0,0,0);const end=wkStart(td);end.setDate(end.getDate()+6);const start=new Date(end);start.setDate(start.getDate()-7*12+1);
   const cols=[];let cur=new Date(start);for(let w=0;w<12;w++){const c=[];for(let k=0;k<7;k++){const d=ymd(cur);c.push(cur>td?null:[d,dayScore(d)]);cur.setDate(cur.getDate()+1)}cols.push(c)}
   const C=["var(--soft)","#7a2a2e","#a8323a","#d7262e","#ff5a3c"];
@@ -1444,7 +1446,7 @@ function weekData(off){
   const S=state.settings,td=new Date();td.setHours(0,0,0,0);const a=wkStart(td);a.setDate(a.getDate()-7*off);const days=[];for(let i=0;i<7;i++){const d=new Date(a);d.setDate(d.getDate()+i);const f0=[...Object.keys(state.logs).filter(x=>state.logs[x].length),...state.workouts.map(w=>w.d)].sort()[0];if(d<=td&&(!f0||ymd(d)>=f0))days.push(ymd(d))}if(!days.length)days.push(ymd(td>a?a:td));
   const T=days.map(d=>(state.logs[d]||[]).length?tot(state.logs[d]):null),lg=T.filter(Boolean),W=state.workouts.filter(w=>days.includes(w.d)&&w.ex.some(e=>e.sets.length));
   const sets=W.reduce((x,w)=>x+w.ex.reduce((y,e)=>y+e.sets.length,0),0),vol=W.reduce((x,w)=>x+w.ex.reduce((y,e)=>y+e.sets.reduce((z,t)=>z+t[0]*t[1],0),0),0);
-  const PR=prList().filter(p=>days.includes(p.d)),pD=lg.filter(t=>t.p>=S.protein).length,kD=lg.filter(t=>t.k>=S.kMin&&t.k<=S.kMax).length;
+  const PR=prList().filter(p=>days.includes(p.d)),pD=lg.filter(t=>t.p>=pGoal(S)).length,kD=lg.filter(t=>t.k>=S.kMin&&t.k<=S.kMax).length;
   const avg=k=>lg.length?lg.reduce((x,t)=>x+t[k],0)/lg.length:0;
   const best=days.map((d,i)=>[d,T[i]]).filter(x=>x[1]).sort((x,y)=>y[1].p-x[1].p)[0];
   const H=days.map(d=>(state.hab||{})[d]).filter(Boolean),hav=k=>{const v=H.filter(h=>h[k]);return v.length?v.reduce((x,h)=>x+h[k],0)/v.length:0};
@@ -1477,7 +1479,7 @@ const OW={level:"Level & XP",wrap:"Week in review",week:"This week",coach:"Coach
 function vOverview(){
   const S=state.settings,td=new Date();td.setHours(0,0,0,0);const ws=wkStart(td),el=Math.round((td-ws)/DAY)+1;
   const wd=[];for(let i=0;i<el;i++){const d=new Date(ws);d.setDate(d.getDate()+i);wd.push(ymd(d))}
-  const T=wd.map(d=>(state.logs[d]||[]).length?tot(state.logs[d]):null),inR=T.filter(t=>t&&t.k>=S.kMin&&t.k<=S.kMax).length,pH=T.filter(t=>t&&t.p>=S.protein).length;
+  const T=wd.map(d=>(state.logs[d]||[]).length?tot(state.logs[d]):null),inR=T.filter(t=>t&&t.k>=S.kMin&&t.k<=S.kMax).length,pH=T.filter(t=>t&&t.p>=pGoal(S)).length;
   const wkDone=state.workouts.filter(w=>w.d>=ymd(ws)&&w.ex.some(e=>e.sets.length)).length;
   const st=lifeStats(),A=achState(st),PR=prList();
   const W={
@@ -1487,7 +1489,7 @@ function vOverview(){
    level:()=>{const L=levelOf(xpOf(A,st));return `<section class="card lvlc" data-a="goaw" role="button"><div class="lvb">${L.l}</div><div class="grow"><div class="mut sm">Level ${L.l} · ${A.filter(a=>a.tier>=0).length}/${A.length} achievements</div><b class="big2">${L.title}</b><div class="bar xp"><i style="width:${L.rest/L.need*100}%"></i></div><div class="mut sm">${fmt(L.need-L.rest)} XP to level ${L.l+1}</div></div></section>`},
    week:()=>`<section class="card"><h2>This week</h2><div class="rings">${mring(el?inR/el:0,"var(--grn)",`${inR}/${el}`,"Calorie days")}${mring(el?pH/el:0,"var(--red)",`${pH}/${el}`,"Protein days")}${mring(wkDone/S.planDays,"var(--blue)",`${wkDone}/${S.planDays}`,"Workouts")}</div></section>`,
    coach:()=>{const avg=avgIntake(),tips=[];const dleft=7-el;
-     if(avg.n&&avg.p<S.protein)tips.push(`🥩 Protein is averaging ${fmt(avg.p)} g, ${fmt(S.protein-avg.p)} g short. One HiPRO or 100 g chicken closes it.`);
+     if(avg.n&&avg.p<pGoal(S))tips.push(`🥩 Protein is averaging ${fmt(avg.p)} g, ${fmt(S.protein-avg.p)} g short. One HiPRO or 100 g chicken closes it.`);
      if(avg.n&&avg.k>S.kMax+50)tips.push(`🍽️ Calories average ${fmt(avg.k)}, above ${fmt(S.kMax)}. Fat loss slows.`);
      if(avg.n&&avg.k<S.kMin-250)tips.push(`⚡ Averaging ${fmt(avg.k)} kcal, quite low. Too steep a cut costs muscle; eat closer to ${fmt(S.kMin)}.`);
      tips.push(wkDone>=S.planDays?`💪 Training goal for the week is done.`:S.planDays-wkDone>dleft?`📅 ${S.planDays} workouts aren't possible this week anymore. Get in what you can.`:`📅 ${S.planDays-wkDone} workout${S.planDays-wkDone>1?"s":""} left, ${dleft} day${dleft!==1?"s":""} to go.`);
@@ -1495,7 +1497,7 @@ function vOverview(){
      const hs=Object.entries(state.hab||{}).filter(([d])=>d>=ymd(new Date(Date.now()-7*DAY))).map(x=>x[1]).filter(h=>h.s);if(hs.length){const a=hs.reduce((p,h)=>p+h.s,0)/hs.length;if(a<7)tips.push(`😴 Sleep averages ${r1(a)} h. Under 7 h makes it harder to keep muscle on a cut.`)}
      const near=[...A].filter(a=>a.nx&&a.pct>=0.6).sort((a,b)=>b.pct-a.pct)[0];if(near)tips.push(`${near.ic} Close to <b>${near.name} ${TIER[near.tier+1][0]}</b>: ${r1(near.v)}/${near.nx}.`);
      return `<section class="card"><h2>Coach says</h2>${tips.map(t=>`<div class="tip">${t}</div>`).join("")}</section>`},
-   streaks:()=>{const ls=streak(d=>(state.logs[d]||[]).length>0),ps=streak(d=>{const L=state.logs[d]||[];return L.length&&tot(L).p>=S.protein});const pr30=PR.filter(p=>p.d>=ymd(new Date(Date.now()-30*DAY))).length;
+   streaks:()=>{const ls=streak(d=>(state.logs[d]||[]).length>0),ps=streak(d=>{const L=state.logs[d]||[];return L.length&&tot(L).p>=pGoal(S)});const pr30=PR.filter(p=>p.d>=ymd(new Date(Date.now()-30*DAY))).length;
      return `<section class="card"><h2>Streaks</h2><div class="stats"><div class="stat"><div class="mut sm">Logging</div><div class="num">🔥 ${cu(ls)}</div><div class="mut sm">best ${st.logStreak}</div></div><div class="stat"><div class="mut sm">Protein ${S.protein} g+</div><div class="num">🥩 ${cu(ps)}</div><div class="mut sm">best ${st.pStreak}</div></div><div class="stat"><div class="mut sm">Weeks on plan</div><div class="num">🏋️ ${cu(st.wkPlan)}</div></div><div class="stat"><div class="mut sm">Records, 30 days</div><div class="num">🏆 ${cu(pr30)}</div></div></div></section>`},
    strength:()=>{const R=liftData().filter(x=>x.r);if(!R.length)return"";const avg=R.reduce((a,x)=>a+x.r.overall,0)/R.length,sc=Math.round(avg*100);const top=[...R].sort((a,b)=>b.r.overall-a.r.overall).slice(0,3);
      return `<section class="card" data-a="sub" data-k="lifts" role="button"><div class="exh"><h2 style="margin:0">Strength score</h2><b class="big2">${cu(sc)}</b></div><div class="bar" style="margin:10px 0"><i style="width:${sc}%;background:linear-gradient(90deg,#e0a200,#d7262e)"></i></div>${top.map(x=>`<div class="row"><span class="grow">${esc(x.n)}</span><span class="lvl" style="--c:${LV[x.r.lvl][1]}">${LV[x.r.lvl][0]}</span></div>`).join("")}<p class="mut sm">Tap for every lift's rating →</p></section>`},
@@ -1995,7 +1997,7 @@ function lifeStats(){
   let sets=0,vol=0;for(const w of W)for(const e of w.ex)for(const t of e.sets){sets++;vol+=t[0]*t[1]}
   let wk=0;const byW={};for(const w of W){const k=ymd(wkStart(pd(w.d)));byW[k]=(byW[k]||0)+1}for(const k in byW)if(byW[k]>=S.planDays)wk++;
   const L=liftData();
-  return{workouts:W.length,sets,vol,logDays:days.length,logStreak:longest(days,()=>1),pStreak:longest(days,d=>tot(state.logs[d]).p>=S.protein),kDays:days.filter(d=>{const k=tot(state.logs[d]).k;return k>=S.kMin&&k<=S.kMax}).length,
+  return{workouts:W.length,sets,vol,logDays:days.length,logStreak:longest(days,()=>1),pStreak:longest(days,d=>tot(state.logs[d]).p>=pGoal(S)),kDays:days.filter(d=>{const k=tot(state.logs[d]).k;return k>=S.kMin&&k<=S.kMax}).length,
     prs:prList().length,wkPlan:wk,meals:state.foods.filter(f=>f.ing).length,scans:B.filter(e=>e.smm!=null).length,
     fatLost:fb.length>1?Math.max(0,r1(Math.max(...fb.slice(0,1))-fb[fb.length-1])):0,musGain:first("smm")!=null?Math.max(0,r1(latest("smm")-first("smm"))):0,waist:first("waist")!=null?Math.max(0,r1(first("waist")-latest("waist"))):0,
     water:hd.filter(d=>(hab[d].w||0)*0.25>=S.water).length,sleep:hd.filter(d=>(hab[d].s||0)>=S.sleep).length,steps:hd.filter(d=>(hab[d].st||0)>=S.steps).length,
@@ -2079,14 +2081,14 @@ function vStats(part){
   const T=days.map(d=>{const L=state.logs[d]||[];return L.length?tot(L):null});
   const lab=d=>pd(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"});
   G.nk={unit:"kcal",band:[S.kMin,S.kMax],vals:days.map((d,i)=>[lab(d),T[i]?Math.round(T[i].k):null,T[i]?(T[i].k>S.kMax?"var(--red)":T[i].k>=S.kMin?"var(--grn)":"var(--blue)"):null])};
-  G.np={unit:"g",line:S.protein,vals:days.map((d,i)=>[lab(d),T[i]?Math.round(T[i].p):null,T[i]?(T[i].p>=S.protein?"var(--red)":"#c98a8d"):null])};
+  G.np={unit:"g",line:S.protein,vals:days.map((d,i)=>[lab(d),T[i]?Math.round(T[i].p):null,T[i]?(T[i].p>=pGoal(S)?"var(--red)":"#c98a8d"):null])};
   const w0=wkStart(td),fw=state.workouts.map(w=>w.d).sort()[0],wspan=fw?Math.max(4,Math.min(S.rw,Math.round((w0-wkStart(pd(fw)))/(7*DAY))+1)):4;const wk=[];for(let i=wspan-1;i>=0;i--){const a=new Date(w0);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);wk.push([ymd(a),ymd(b)])}
   const Wk=wk.map(([a,b])=>state.workouts.filter(w=>w.d>=a&&w.d<b&&w.ex.some(e=>e.sets.length)));
   G.ts={unit:"",line:S.planDays,vals:wk.map((w,i)=>[lab(w[0]),Wk[i].length,Wk[i].length>=S.planDays?"var(--grn)":"var(--blue)"])};
   G.tv={unit:"sets",vals:wk.map((w,i)=>[lab(w[0]),Wk[i].reduce((a,x)=>a+x.ex.reduce((b,e)=>b+scnt(e),0),0),"var(--blue)"])};
   const cut=ymd(new Date(Date.now()-7*DAY)),mu={Chest:0,Back:0,Shoulders:0,Arms:0,Legs:0};
   for(const w of state.workouts)if(w.d>cut)for(const e of w.ex){if(isTimed(e.n,e.tg))continue;const m=musc(e.n);if(m in mu)mu[m]+=scnt(e)}
-  const logged=T.filter(Boolean).slice(-7),avg=k=>logged.length?logged.reduce((a,t)=>a+t[k],0)/logged.length:0,hit=logged.filter(t=>t.p>=S.protein).length,inb=logged.filter(t=>t.k>=S.kMin&&t.k<=S.kMax).length;
+  const logged=T.filter(Boolean).slice(-7),avg=k=>logged.length?logged.reduce((a,t)=>a+t[k],0)/logged.length:0,hit=logged.filter(t=>t.p>=pGoal(S)).length,inb=logged.filter(t=>t.k>=S.kMin&&t.k<=S.kMax).length;
   const card=(k,body)=>on(k)?`<section class="card"><h2>${CH[k]}</h2>${body}</section>`:"";
   const fig=k=>`<div class="fig"><svg data-g="${k}" role="img" aria-label="${CH[k]}"></svg></div>`;
   const stat=(a,b,c)=>`<div class="stat"><div class="mut sm">${a}</div><div class="num">${b}</div>${c?`<div class="mut sm">${c}</div>`:""}</div>`;
@@ -2555,7 +2557,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-18d";
+const BUILD="2026-12-18e";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
