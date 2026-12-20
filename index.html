@@ -772,7 +772,7 @@ const ALT=[["Leg extensions",/leg ext|sissy/i,["Leg extension","Single-leg exten
 ["Chest · press",/bench|chest press|push-?up/i,["Barbell bench press","Dumbbell bench press","Machine chest press","Smith machine bench press","Weighted push-ups"]],
 ["Biceps",/curl/i,["Barbell curl","EZ-bar curl","Dumbbell curl","Incline dumbbell curl","Cable curl","Preacher curl","Hammer curl"]],
 ["Lats · vertical pull",/pulldown|pull-?up|chin|pullover/i,["Lat pulldown","Close-grip lat pulldown","Single-arm lat pulldown","Pull-ups","Assisted pull-ups","Straight-arm pulldown"]],
-["Back · rows",/row/i,["Chest-supported row","Seated cable row","One-arm dumbbell row","Barbell row","T-bar row","Machine row","Inverted row"]],
+["Back · rows",/row/i,["Chest-supported row","Seated cable row","One-arm dumbbell row","Half-kneeling 1-arm cable row","Barbell row","T-bar row","Machine row","Inverted row"]],
 ["Quads · lunges",/lunge|split squat|step-?up/i,["Bulgarian split squat","Walking lunges","Reverse lunges","Step-ups"]],
 ["Quads · squat",/squat|leg press|hack/i,["Back squat","Hack squat","Leg press","Smith machine squat","Goblet squat","Pendulum squat"]],
 ["Hamstrings · hinge",/deadlift|\brdl\b|good ?morning|back ext/i,["Romanian deadlift","Smith machine Romanian deadlift","Dumbbell RDL","Stiff-leg deadlift","Smith machine stiff-leg deadlift","Good morning","45° back extension"]],
@@ -790,7 +790,7 @@ const LIB={"🦵 Legs":[["Quads",[["Back squat","4×6–10"],["Front squat","4×
   ["Upper chest",[["Incline dumbbell press","3×8–12"],["Incline barbell press","3×6–10"],["Incline machine press","3×8–12"],["Incline Smith press","3×8–12"],["Low-to-high cable fly","3×12–15"]]],
   ["Fly",[["Cable fly","3×12–15"],["Pec deck","3×12–15"],["High-to-low cable fly","3×12–15"],["Dumbbell squeeze press","3×10–12"],["Deficit push-ups","3×10–15"],["Plate squeeze press","3×12–15"]]]],
 "🔙 Back":[["Lats",[["Lat pulldown","3×8–12"],["Close-grip lat pulldown","3×8–12"],["Single-arm lat pulldown","3×10–12"],["Pull-ups","3×6–10"],["Chin-ups","3×6–10"],["Assisted pull-ups","3×8–12"],["Straight-arm pulldown","3×12–15"],["Dumbbell pullover","3×10–12"]]],
-  ["Rows",[["Chest-supported row","3×8–12"],["Seated cable row","3×10–12"],["One-arm dumbbell row","3×8–12"],["Barbell row","3×6–10"],["T-bar row","3×8–10"],["Machine row","3×10–12"],["Inverted row","3×8–12"],["Meadows row","3×8–12"]]],
+  ["Rows",[["Chest-supported row","3×8–12"],["Seated cable row","3×10–12"],["One-arm dumbbell row","3×8–12"],["Half-kneeling 1-arm cable row","2×10–12"],["Barbell row","3×6–10"],["T-bar row","3×8–10"],["Machine row","3×10–12"],["Inverted row","3×8–12"],["Meadows row","3×8–12"]]],
   ["Lower back & traps",[["Deadlift","3×3–6"],["Rack pull","3×5–8"],["Back extension","3×12–15"],["Barbell shrug","3×10–15"],["Dumbbell shrug","3×10–15"],["Cable shrug","3×12–15"]]]],
 "🏔 Shoulders":[["Press",[["Seated dumbbell shoulder press","3×8–12"],["Machine shoulder press","3×8–12"],["Barbell overhead press","3×6–10"],["Arnold press","3×8–12"],["Smith machine shoulder press","3×8–12"]]],
   ["Side delts",[["Dumbbell lateral raise","4×12–15"],["Cable lateral raise","3×12–15"],["Machine lateral raise","3×12–15"],["Lean-away lateral raise","3×12–15"],["Upright row","3×10–12"]]],
@@ -2594,7 +2594,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-20d";
+const BUILD="2026-12-20e";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
