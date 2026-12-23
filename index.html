@@ -592,7 +592,7 @@ function smSave(){const S=smS(),t=smTot(),nm=(S.name||"").trim();if(!nm){toast("
   const mix=S.rows.filter(r=>ingOf(r.id)&&parseFloat(r.a)).map(r=>[ingOf(r.id).n,r1(amtG(ingOf(r.id),parseFloat(r.a),r.u)),parseFloat(r.a),r.u]),m=100/t.g,x={n:nm,cat:"Sauces",kind:S.kind,k:r1(t.k*m),p:r1(t.p*m),c:r1(t.c*m),f:r1(t.f*m),tb:15,mix,bg:r1(t.g)};
   const o=S.eid&&ingOf(S.eid);if(o)Object.assign(o,x);else state.ing.push({id:uid(),...x});ui.sm=null;commit();toast(`✓ ${esc(nm)} saved. Find it in + Add-on and in Build a meal → + Sauce`,"good")}
 function smEdit(id){const x=ingOf(id);if(!x||!x.mix)return;ui.sm={eid:x.id,name:x.n,kind:x.kind||"Sauce",rows:x.mix.map(([n,g,a,u])=>{const i=state.ing.find(q=>q.n===n);return{id:i?i.id:"",a:a??g,u:u||"g"}})};ui.fsub="sauce";render();window.scrollTo(0,0)}
-const AOQ=["Cocoa powder (unsweetened)","Honey","Ketchup","Mayonnaise","Tahini","Garlic sauce (toum)","Hot sauce (Tabasco-style)","Sriracha","BBQ sauce","Olive oil","Butter","Ranch dressing","Soy sauce"];
+const AOQ=["Cocoa powder (unsweetened)","Cocoa powder (sweetened)","Honey","Ketchup","Mayonnaise","Tahini","Garlic sauce (toum)","Hot sauce (Tabasco-style)","Sriracha","BBQ sauce","Olive oil","Butter","Ranch dressing","Soy sauce"];
 const aoGrams=(x,amt,u)=>u==="g"?amt:u==="tsp"?amt*(x.tb||15)/3:amt*(x.tb||15);
 function aoTot(){const A=ui.ao,x=A&&ingOf(A.sel);if(!x)return null;const g=aoGrams(x,+A.amt||0,A.u);return{g,k:x.k*g/100,p:x.p*g/100,c:x.c*g/100,f:x.f*g/100}}
 function aoBody(){const A=ui.ao,e=(state.logs[ui.date]||[]).find(q=>q.id===A.id);if(!e)return"<p class='mut'>That entry is gone.</p>";
@@ -2723,6 +2723,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222b")){const A=s
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222c")){const d="2026-12-22";state.logs[d]=state.logs[d]||[];const N="Egyptian green salad ~400 g (incl. ~1 tsp oil)",o=state.logs[d].find(e=>/^Egyptian green salad/.test(e.n));if(o)Object.assign(o,{n:N,k:115,p:3,c:14,f:5});state.logs[d].push({id:uid(),n:N,k:115,p:3,c:14,f:5,q:1});state.seeded.push("l1222c")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222d")){(state.logs["2026-12-22"]||[]).forEach(e=>{if(/^Egyptian green salad/.test(e.n))Object.assign(e,{n:"Egyptian green salad ~400 g (lemon & vinegar, no oil)",k:80,p:3,c:14,f:1})});state.seeded.push("l1222d")}}catch(e){}
 try{ingUpgrade3()}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("ingcoc2")){if(!state.ing.some(x=>/^cocoa powder \(sweetened/i.test(x.n)))state.ing.push({id:uid(),cat:"Spreads & sweeteners",n:"Cocoa powder (sweetened)",k:380,p:4,c:81,f:3.5,tb:8});state.seeded.push("ingcoc2")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("bulkbar1")){if(!state.foods.some(f=>/^Bulk Muscle protein bar/i.test(f.n)))state.foods.unshift({id:uid(),n:"Bulk Muscle protein bar (white choco cheesecake)",u:"1 bar (70 g)",k:291,p:20,c:32.5,f:9});state.seeded.push("bulkbar1");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("hidefly")){state.hiddenLifts=state.hiddenLifts||[];const ks=new Set(["dumbbell fly"]);for(const W of state.workouts)for(const e of W.ex)if(/(dumbbell|db) ?fly/i.test(e.n))ks.add(norm(e.n));for(const k of ks)if(!state.hiddenLifts.includes(k))state.hiddenLifts.push(k);state.seeded.push("hidefly");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("inbody1122")){const o=state.body.find(q=>q.d==="2026-11-22"),x={w:70.5,smm:30.9,bfm:16.4,pbf:23.2};if(o)Object.assign(o,x);else state.body.push({d:"2026-11-22",...x});state.body.sort((a,b)=>a.d.localeCompare(b.d));state.seeded.push("inbody1122");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
@@ -2731,7 +2732,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-23a";
+const BUILD="2026-12-23b";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
