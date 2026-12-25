@@ -2727,6 +2727,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222b")){const A=s
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222c")){const d="2026-12-22";state.logs[d]=state.logs[d]||[];const N="Egyptian green salad ~400 g (incl. ~1 tsp oil)",o=state.logs[d].find(e=>/^Egyptian green salad/.test(e.n));if(o)Object.assign(o,{n:N,k:115,p:3,c:14,f:5});state.logs[d].push({id:uid(),n:N,k:115,p:3,c:14,f:5,q:1});state.seeded.push("l1222c")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222d")){(state.logs["2026-12-22"]||[]).forEach(e=>{if(/^Egyptian green salad/.test(e.n))Object.assign(e,{n:"Egyptian green salad ~400 g (lemon & vinegar, no oil)",k:80,p:3,c:14,f:1})});state.seeded.push("l1222d")}}catch(e){}
 try{ingUpgrade3()}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1225a")){const d="2026-12-25";state.logs[d]=state.logs[d]||[];const F={n:"Chicken bechamel penne (130 g chicken, 60 g dry pasta, light bechamel, Kiri)",k:700,p:49,c:67,f:24};if(!state.foods.some(f=>f.id==="chbch"))state.foods.unshift({id:"chbch",u:"plate",...F});state.logs[d].push({id:uid(),...F,q:1});state.seeded.push("l1225a")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1224g")){(state.logs["2026-12-24"]||[]).forEach(e=>{if(e.n==="Fit Kitchen Fit Ranch Chicken Pizza")Object.assign(e,{n:"Fit Kitchen Fit Ranch Chicken Pizza (label 710 + cheese/ranch buffer)",k:800,p:62,c:83,f:24})});state.seeded.push("l1224g")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1224f")){(state.logs["2026-12-24"]||[]).forEach(e=>{if(e.n==="Pasta Red Sauce (delivery)")e.q=1;if(/^Extra oil in the pasta sauce/.test(e.n))Object.assign(e,{n:"Extra oil in the pasta sauce (~1 tsp, est.)",k:40,f:4.5})});state.seeded.push("l1224f")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1224e")){const d="2026-12-24";state.logs[d]=state.logs[d]||[];state.logs[d].push({id:uid(),n:"Extra oil in the pasta sauce (~1 tbsp, est.)",k:120,p:0,c:0,f:13.5,q:1});state.seeded.push("l1224e")}}catch(e){}
@@ -2743,7 +2744,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-24g";
+const BUILD="2026-12-25a";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
