@@ -561,8 +561,57 @@ html[data-skin=cap] nav{background:rgb(8 16 31/.92);border-top:1px solid #e2b74a
 .cmtag{margin-top:8px;background:#ffd34d;color:#151515;border:2px solid #151515;padding:5px 8px;font-weight:700;font-style:italic;font-size:13px}
 .cmsw2{margin-top:8px;text-align:right;font-family:Bangers,Impact,sans-serif;font-size:15px;letter-spacing:.06em;color:#ffd34d;text-shadow:2px 2px 0 #151515}
 .cmdots{display:flex;justify-content:center;gap:6px;margin-top:10px}.cmdots i{width:8px;height:8px;border-radius:99px;background:#15151540;border:1.5px solid #151515;transition:width .3s var(--spring)}.cmdots i.on{width:22px;background:#c8102e}
+
+/* ===== Active nav highlight for Super-Soldier skin ===== */
+html[data-skin=cap] nav a[aria-current=page]{color:#e2b74a;background:rgb(226 183 74/.12)}
+html[data-skin=cap] nav a[aria-current=page] svg{color:#e2b74a;filter:drop-shadow(0 0 8px #e2b74a88)}
+
+/* ===== Comic card dark-mode frame ===== */
+html[data-skin=cap] .comic,html[data-skin=dark] .comic{border:4px solid #d6283a!important;box-shadow:0 0 0 3px #0b1426,0 14px 36px rgb(0 0 0/.55)!important}
+
+/* ===== InBody map sci-fi glow + imbalance alert ===== */
+.ibz{filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 45%,transparent))}
+.ibimb{margin:8px 0 2px;padding:8px 10px;border-radius:10px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,#e0a200 16%,var(--soft));border:1px solid #e0a20066;color:#ffd34d}
+.ibimb.ok{background:color-mix(in srgb,#1d9448 14%,var(--soft));border-color:#1d944866;color:#4ade80}
+
+/* ===== Full-screen Rank-Up Splash ===== */
+#rksplash{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 35%,rgb(214 40 58/.28),rgb(6 10 22/.95) 68%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity .35s var(--spring)}
+#rksplash.show{opacity:1}
+.rkcard{position:relative;width:min(100%,380px);border-radius:24px;overflow:hidden;border:2px solid #e2b74a;background:#0b1426;color:#fff;text-align:center;box-shadow:0 0 60px #e2b74a44,0 24px 60px #000c;transform:scale(.88) translateY(20px);transition:transform .45s var(--spring)}
+#rksplash.show .rkcard{transform:none}
+.rkart{position:relative;height:210px;background:radial-gradient(circle at 50% 40%,#2f6fe4,#0b1426 75%);display:grid;place-items:center;overflow:hidden}
+.rkart img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.rkart::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1426,transparent 65%)}
+.rkbody{padding:6px 20px 22px;position:relative}
+.rkkick{font-family:"Chakra Petch",sans-serif;font-size:12px;letter-spacing:.2em;color:#e2b74a;font-weight:700}
+.rktitle{font-family:Bangers,Impact,sans-serif;font-size:44px;line-height:1;letter-spacing:.04em;margin:6px 0 8px;background:linear-gradient(90deg,#ffd34d,#fff,#e0393e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rkstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.rkstats div{background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.12);border-radius:12px;padding:8px 6px}
+.rkstats b{display:block;font:700 22px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.rkstats span{font-size:11px;opacity:.75}
+.rlbi{color:var(--mut)}.rlbi svg{overflow:visible}
 </style></head><body><div id="app"></div><script type="application/json" id="state">{"v": 1, "ts": 1, "settings": {"gBf": 17, "kMin": 1800, "kMax": 1900, "protein": 140, "weight": 70, "height": 167, "age": 21, "lbm": 55, "act": 1.375}, "foods": [{"id": "hp", "n": "HiPRO Plain", "u": "200 g cup", "k": 118, "p": 18, "c": 9.7, "f": 0.8}, {"id": "hb", "n": "HiPRO Mixed Berries", "u": "200 g cup", "k": 127, "p": 17.9, "c": 11.8, "f": 0.9}, {"id": "mo", "n": "Mocha overnight oats", "u": "1 box", "k": 360, "p": 29.4, "c": 40.4, "f": 8.3}, {"id": "sw", "n": "Chicken shawarma wrap", "u": "1 wrap", "k": 421, "p": 41.9, "c": 32.5, "f": 11.5}, {"id": "ch", "n": "Chicken breast, cooked", "u": "100 g", "k": 165, "p": 31, "c": 0, "f": 3.6}, {"id": "eg", "n": "Egg", "u": "1 large", "k": 72, "p": 6.3, "c": 0.4, "f": 4.8}, {"id": "dt", "n": "Deli Sun corn tortilla", "u": "60 g", "k": 145, "p": 2.1, "c": 27.6, "f": 1.9}, {"id": "mz", "n": "Domty mozzarella", "u": "25 g", "k": 70, "p": 5.5, "c": 0.6, "f": 5}, {"id": "cd", "n": "Cheddar", "u": "20 g", "k": 80, "p": 5, "c": 0.3, "f": 6.6}, {"id": "pt", "n": "Roasted potatoes", "u": "80 g roasted", "k": 96, "p": 2.5, "c": 21, "f": 0.1}, {"id": "gb", "n": "Ground beef 10% fat", "u": "125 g raw", "k": 220, "p": 25, "c": 0, "f": 12.5}, {"id": "rc", "n": "White rice, cooked", "u": "100 g", "k": 130, "p": 2.7, "c": 28, "f": 0.3}, {"id": "ml", "n": "Lamar full-fat milk", "u": "100 g", "k": 62, "p": 3.2, "c": 4.8, "f": 3.3}, {"id": "ns", "n": "Nespresso + Lamar milk", "u": "100 g milk", "k": 62, "p": 3.2, "c": 4.8, "f": 3.3}, {"id": "so", "n": "Spready To Go Original", "u": "15 g", "k": 57, "p": 7, "c": 5, "f": 1}, {"id": "sc", "n": "Spready To Go Chocolate", "u": "15 g", "k": 61, "p": 5, "c": 5, "f": 2.3}, {"id": "cs", "n": "Balance Corn Shots", "u": "70 g bag", "k": 280, "p": 20.3, "c": 42.8, "f": 3}, {"id": "pc", "n": "Balance Protein Crackers", "u": "70 g bag", "k": 280, "p": 16.3, "c": 38, "f": 8.9}, {"id": "lc", "n": "Lychee Caramel Espresso bar", "u": "1 bar", "k": 240, "p": 20, "c": 21, "f": 9}, {"id": "ld", "n": "Lychee Double Choco Fudge bar", "u": "70 g bar", "k": 250, "p": 20, "c": 32, "f": 4.5}, {"id": "aa", "n": "Abu Auf protein bar (estimate)", "u": "70 g bar", "k": 260, "p": 15, "c": 0, "f": 0}, {"id": "fa", "n": "Fit Kitchen Chicken Fatteh", "u": "1 box", "k": 522, "p": 65, "c": 52, "f": 6}, {"id": "rz", "n": "Fit Kitchen Rizo Crunchy Chicken", "u": "1 bowl", "k": 268, "p": 23, "c": 35, "f": 4}, {"id": "fp", "n": "Fit Ranch Chicken Pizza", "u": "1 pizza", "k": 710, "p": 64.6, "c": 82.7, "f": 13.5}, {"id": "bb", "n": "Brisket Bowl, Large", "u": "1 bowl", "k": 810, "p": 54, "c": 88, "f": 26}, {"id": "bf", "n": "Breadfast Chicken Pesto Focaccia", "u": "1 sandwich", "k": 522, "p": 38, "c": 0, "f": 0}, {"id": "bp", "n": "Breadfast Honey Mustard Panini", "u": "1 sandwich", "k": 522, "p": 37, "c": 0, "f": 0}, {"id": "bt", "n": "Breadfast Tiramisu (estimate)", "u": "1 jar", "k": 400, "p": 20, "c": 35, "f": 20}, {"id": "ry", "n": "Juhayna Rayeb", "u": "440 g bottle", "k": 200, "p": 12, "c": 22, "f": 6.6}], "logs": {}, "plan": {"chest-back": {"name": "Chest + Back", "ex": [["Incline dumbbell press", "3\u00d76\u201310"], ["Pull-ups", "3\u00d76\u201310"], ["Machine chest press", "3\u00d78\u201312"], ["Chest-supported row", "3\u00d78\u201312"], ["Cable fly", "2\u00d712\u201315"], ["Straight-arm pulldown", "2\u00d712\u201315"], ["Lateral raises", "3\u00d712\u201320"]]}, "legs": {"name": "Legs", "ex": [["Squat or hack squat", "4\u00d76\u201310"], ["Romanian deadlift", "3\u00d78\u201310"], ["Leg press", "3\u00d710\u201315"], ["Leg curl", "3\u00d710\u201315"], ["Leg extension", "2\u00d712\u201315"], ["Calf raises", "4\u00d710\u201315"]]}, "shoulders-arms": {"name": "Shoulders + Arms", "ex": [["Dumbbell shoulder press", "3\u00d76\u201310"], ["Lateral raises", "4\u00d712\u201320"], ["Rear delt fly", "3\u00d712\u201315"], ["Incline dumbbell curl", "3\u00d78\u201312"], ["Preacher curl (single arm)", "3\u00d78\u201312"], ["Rope pushdown", "3\u00d710\u201315"], ["Skull crushers", "2\u00d78\u201312"]]}, "chest-back-arms": {"name": "Chest + Back + Arms", "ex": [["Pull-ups", "3\u00d76\u201310"], ["Flat bench or machine press", "3\u00d76\u201310"], ["Seated cable row", "3\u00d710\u201312"], ["Incline machine press", "3\u00d78\u201312"], ["Lateral raises", "3\u00d715\u201320"], ["Preacher curl (single arm)", "2\u00d78\u201312"], ["Rope pushdown", "2\u00d710\u201315"]]}}, "workouts": [], "body": []}</script><script id="appjs">
 {
+const ICP={target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+protein:'<path d="M14.6 3.4a5.6 5.6 0 0 1 5.9 6.4c-.5 3-3.3 5.1-6.3 4.8l-3.7 3.7"/><path d="M10.5 18.3 8.7 20.1a2 2 0 1 1-2.6 2 2 2 0 1 1-2.2-2.5 2 2 0 0 1 1.9-.8l1.8-1.8"/><path d="M14.2 14.6c-3-.2-5.3-2.9-4.9-6a5.6 5.6 0 0 1 5.3-5.2"/>',
+dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+bed:'<path d="M3 19V6M3 14h18v5"/><path d="M21 14v-1.5a3 3 0 0 0-3-3h-6.5V14"/><circle cx="7" cy="11" r="1.8"/>',
+steps:'<path d="M8 3.5c1.6 0 2.5 2 2.5 4.4S9.6 12 8 12 5.5 10.4 5.5 8 6.4 3.5 8 3.5z"/><path d="M5.8 14.5h4.4l-.5 2.4a2.2 2.2 0 0 1-3.4 0z"/><path d="M16 7.5c1.6 0 2.5 2 2.5 4.4S17.6 16 16 16s-2.5-1.6-2.5-4 .9-4.5 2.5-4.5z"/><path d="M13.8 18.5h4.4l-.5 1.9a2.2 2.2 0 0 1-3.4 0z"/>',
+moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/>',
+boots:'<path d="M7 3h5v9l6.2 2.1A2.7 2.7 0 0 1 20 16.7V19H4v-3l3-4z"/><path d="M4 19v1.5h16V19M12 7H7"/>',
+gloves:'<path d="M8 21v-4.5L5 13V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M8 11V5a1.5 1.5 0 0 1 3 0v6M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V14l-2 3v4"/>',
+tags:'<path d="M8.5 3h5l4 4v8.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><circle cx="12" cy="7" r="1.1"/><path d="M9.5 11h5M9.5 14h3.5M12 17.5V21"/>',
+jacket:'<path d="M8 3 4 5.5V21h5v-9l3-2 3 2v9h5V5.5L16 3l-4 4z"/><path d="M12 7v14"/>',
+helmet:'<path d="M3.5 15a8.5 8.5 0 0 1 17 0z"/><path d="M2 15h20v2.5H2z"/><path d="M12 6.5V10"/>',
+medal:'<path d="M7 3h4l1 4 1-4h4l-3 7.5"/><path d="m10 10.5-3-7.5"/><circle cx="12" cy="15.5" r="5"/><path d="m12 13 .8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>',
+will:'<path d="M9.5 14.5 7 17a3.5 3.5 0 0 1-5-5l2.5-2.5a3.5 3.5 0 0 1 5 0"/><path d="M14.5 9.5 17 7a3.5 3.5 0 0 1 5 5l-2.5 2.5a3.5 3.5 0 0 1-5 0"/><path d="m9 15 6-6"/>',
+crest:'<path d="M12 21 5 16.5V6l7-3 7 3v10.5z"/><path d="m8.5 9.5 3.5 2.5 3.5-2.5M8.5 13l3.5 2.5 3.5-2.5"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+radar:'<circle cx="12" cy="12" r="8.5"/><path d="M12 12 18 6M12 3.5V12"/><circle cx="12" cy="12" r="4.5"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',flame:'<path d="M12 2c1 4-2 6-2 10a4 4 0 0 0 8 0c0-3-1.5-5-3-7 0 2-1 3-2 3 0-2-.5-4-1-6z"/><path d="M8 14a4 4 0 0 0 8 0"/>',spider:'<circle cx="12" cy="11" r="2.5"/><path d="M12 13.5v4M9.5 10 5 7M14.5 10 19 7M9.5 12 4 12M14.5 12 20 12M9.5 14 5.5 17.5M14.5 14 18.5 17.5"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>'};
+const ico=(k,cls)=>`<svg class="ico ${cls||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[k]||ICP.star}</svg>`;
+const mIco=m=>ico({p:"protein",k:"target",t:/^Rest/.test(m.n)?"bed":"dumbbell",s:"steps",z:"moon"}[m.id]||"star");
+
 const FONTS="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@600;700&family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;700&display=swap";
 const TABS={today:"Today",gym:"Gym",progress:"Progress",foods:"Foods",targets:"Settings"};
 const ICON={stock:'<path d="M4 9h16l-1.5 10.5a1.5 1.5 0 0 1-1.5 1.3H7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 9l3.5-5 3.5 5M9.5 13v4M14.5 13v4"/>',today:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/>',gym:'<path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/>',progress:'<path d="M4 4v16h16M8 15l4-4 3 3 5-6"/>',foods:'<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM9 7.5c0-2 2-2 2-4M14 7.5c0-2 2-2 2-4"/>',targets:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'};
@@ -1088,7 +1137,7 @@ function vGym(){
   ${aiRv("train")}
   <section class="card"><h2>History</h2>${hist.length?hist.map(w=>`<details><summary>${nice(w.d)} · ${esc((state.plan[w.s]||{name:w.s==="custom"?(w.name||"Custom"):w.s}).name)}</summary>${w.ex.map(e=>`<div class="row"><span class="grow">${esc(e.n)}</span><span class="r mut sm">${e.sets.length?setsTxt(e.sets):esc(e.note||"")}</span></div>`).join("")}</details>`).join(""):`<p class="mut">Past sessions show up here.</p>`}</section>`;
 }
-const SUBS={hero:"🦸 Cap",insights:"🔮 Insights",overview:"Overview",photos:"Photos",watch:"Watch",lifts:"Strength",awards:"Awards",training:"Training",forecast:"Forecast",body:"Body",shape:"Shape",food:"Food",habits:"Habits"};
+const SUBS={hero:`${ico("shield")} Cap`,insights:"🔮 Insights",overview:"Overview",photos:"Photos",watch:"Watch",lifts:"Strength",awards:"Awards",training:"Training",forecast:"Forecast",body:"Body",shape:"Shape",food:"Food",habits:"Habits"};
 /* ===== INSIGHTS ENGINE ===== */
 const insDays=n=>{const o=[],d=new Date();for(let i=n;i>=1;i--){const x=new Date(d);x.setDate(d.getDate()-i);o.push(ymd(x))}return o};
 const avgA=a=>{const v=a.filter(x=>x!=null&&isFinite(x));return v.length?v.reduce((p,c)=>p+c,0)/v.length:null};
@@ -1174,25 +1223,6 @@ const HPH=[["Cut","Strip the fat and reveal the muscle you already have"],["Lean
 const HBP=[["Side delts",n=>/lateral|upright|y-?raise|lu raise/.test(n),12,20,"Width"],["Upper chest",n=>/incline/.test(n),8,14,"Fullness"],["Lats",n=>/pull-?up|chin|pulldown|pullover|straight-?arm/.test(n),10,16,"V-taper"],["Arms",n=>musc(n)==="Arms"||/curl/.test(n),12,20,"Sleeves"],["Legs",n=>musc(n)==="Legs",12,20,"Balance"]];
 /* protein goal counts as hit within 3 g (food logs are estimates) */
 function pGoal(S){return (+S.protein||0)-3}
-const ICP={target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
-protein:'<path d="M14.6 3.4a5.6 5.6 0 0 1 5.9 6.4c-.5 3-3.3 5.1-6.3 4.8l-3.7 3.7"/><path d="M10.5 18.3 8.7 20.1a2 2 0 1 1-2.6 2 2 2 0 1 1-2.2-2.5 2 2 0 0 1 1.9-.8l1.8-1.8"/><path d="M14.2 14.6c-3-.2-5.3-2.9-4.9-6a5.6 5.6 0 0 1 5.3-5.2"/>',
-dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
-bed:'<path d="M3 19V6M3 14h18v5"/><path d="M21 14v-1.5a3 3 0 0 0-3-3h-6.5V14"/><circle cx="7" cy="11" r="1.8"/>',
-steps:'<path d="M8 3.5c1.6 0 2.5 2 2.5 4.4S9.6 12 8 12 5.5 10.4 5.5 8 6.4 3.5 8 3.5z"/><path d="M5.8 14.5h4.4l-.5 2.4a2.2 2.2 0 0 1-3.4 0z"/><path d="M16 7.5c1.6 0 2.5 2 2.5 4.4S17.6 16 16 16s-2.5-1.6-2.5-4 .9-4.5 2.5-4.5z"/><path d="M13.8 18.5h4.4l-.5 1.9a2.2 2.2 0 0 1-3.4 0z"/>',
-moon:'<path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/>',
-boots:'<path d="M7 3h5v9l6.2 2.1A2.7 2.7 0 0 1 20 16.7V19H4v-3l3-4z"/><path d="M4 19v1.5h16V19M12 7H7"/>',
-gloves:'<path d="M8 21v-4.5L5 13V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M8 11V5a1.5 1.5 0 0 1 3 0v6M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V14l-2 3v4"/>',
-tags:'<path d="M8.5 3h5l4 4v8.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><circle cx="12" cy="7" r="1.1"/><path d="M9.5 11h5M9.5 14h3.5M12 17.5V21"/>',
-jacket:'<path d="M8 3 4 5.5V21h5v-9l3-2 3 2v9h5V5.5L16 3l-4 4z"/><path d="M12 7v14"/>',
-helmet:'<path d="M3.5 15a8.5 8.5 0 0 1 17 0z"/><path d="M2 15h20v2.5H2z"/><path d="M12 6.5V10"/>',
-medal:'<path d="M7 3h4l1 4 1-4h4l-3 7.5"/><path d="m10 10.5-3-7.5"/><circle cx="12" cy="15.5" r="5"/><path d="m12 13 .8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/>',
-will:'<path d="M9.5 14.5 7 17a3.5 3.5 0 0 1-5-5l2.5-2.5a3.5 3.5 0 0 1 5 0"/><path d="M14.5 9.5 17 7a3.5 3.5 0 0 1 5 5l-2.5 2.5a3.5 3.5 0 0 1-5 0"/><path d="m9 15 6-6"/>',
-crest:'<path d="M12 21 5 16.5V6l7-3 7 3v10.5z"/><path d="m8.5 9.5 3.5 2.5 3.5-2.5M8.5 13l3.5 2.5 3.5-2.5"/>',
-star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-lock:'<rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
-radar:'<circle cx="12" cy="12" r="8.5"/><path d="M12 12 18 6M12 3.5V12"/><circle cx="12" cy="12" r="4.5"/>'};
-const ico=(k,cls)=>`<svg class="ico ${cls||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[k]||ICP.star}</svg>`;
-const mIco=m=>ico({p:"protein",k:"target",t:/^Rest/.test(m.n)?"bed":"dumbbell",s:"steps",z:"moon"}[m.id]||"star");
 function heroDay(d){const S=state.settings,L=state.logs[d]||[],t=tot(L),H=(state.hab||{})[d]||{},K=(state.hk||{})[d]||{};
   const W=state.workouts.some(w=>w.d===d&&w.ex.some(e=>e.sets.length)),rest=dayKey(d)==="rest",steps=K.steps||H.st||0,sl=(K.sleep>0?K.sleep:H.s)||0;
   return[{id:"p",ic:"🥩",n:"Protein target",ok:t.p>=pGoal(S),v:`${Math.round(t.p)} / ${S.protein} g`},
@@ -1259,11 +1289,11 @@ function heroPower(){const S=state.settings,cl=x=>Math.max(0,Math.min(100,Math.r
   const steps=heroAvg(7,d=>((state.hk||{})[d]||{}).steps||((state.hab||{})[d]||{}).st),sl=heroAvg(7,d=>{const K=(state.hk||{})[d];return K&&K.sleep>0?K.sleep:((state.hab||{})[d]||{}).s});
   const td=new Date();td.setHours(0,0,0,0);let logd=0,prot=0;for(let i=1;i<=14;i++){const L=state.logs[ymd(new Date(td-i*DAY))]||[];if(L.length){logd++;if(i<=7&&tot(L).p>=pGoal(S))prot++}}
   const wk=sessIn(14),plan=(+S.planDays||4)*2;
-  return[["STRENGTH","💪",cl(str)],["STAMINA","⚡",cl((steps||0)/12000*100)],["RECOVERY","🛡️",cl(sl?(sl-5)/3*100:0)],["DISCIPLINE","🎯",cl(logd/14*100)],["FUEL","🥩",cl(prot/7*100)],["GRIT","🔥",cl(wk/plan*100)]]}
+  return[["STRENGTH",ico("dumbbell"),cl(str)],["STAMINA",ico("bolt"),cl((steps||0)/12000*100)],["RECOVERY",ico("shield"),cl(sl?(sl-5)/3*100:0)],["DISCIPLINE",ico("target"),cl(logd/14*100)],["FUEL",ico("protein"),cl(prot/7*100)],["GRIT",ico("flame"),cl(wk/plan*100)]]}
 function heroClass(p){return p>=85?"Super Soldier":p>=70?"Elite Operative":p>=55?"Field Agent":p>=40?"Trainee":"Recruit"}
 function vHeroPower(){const P=heroPower(),pl=Math.round(P.reduce((a,x)=>a+x[2],0)/P.length),cx=110,cy=105,R=78,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return[(cx+Math.cos(a)*R*v).toFixed(1),(cy+Math.sin(a)*R*v).toFixed(1)]};
   const grid=[.25,.5,.75,1].map(v=>`<polygon points="${P.map((_,i)=>pt(i,v).join(",")).join(" ")}" class="rgd"/>`).join(""),ax=P.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${pt(i,1)[0]}" y2="${pt(i,1)[1]}" class="rgd"/>`).join("");
-  const poly=P.map((x,i)=>pt(i,Math.max(.06,x[2]/100)).join(",")).join(" "),lab=P.map((x,i)=>{const[a,b]=pt(i,1.24);return `<text x="${a}" y="${b}" text-anchor="middle" dominant-baseline="middle" class="rlb">${x[1]}</text>`}).join("");
+  const poly=P.map((x,i)=>pt(i,Math.max(.06,x[2]/100)).join(",")).join(" "),lab=P.map((x,i)=>{const[a,b]=pt(i,1.24);return `<g transform="translate(${a-8} ${b-8})" class="rlbi">${x[1].replace('<svg class="ico ','<svg width="16" height="16" class="ico ')}</g>`}).join("");
   return `<section class="card hpow"><div class="hpowh"><div><div class="hsk2">HERO FILE · POWER LEVEL</div><b class="hpl cu" data-v="${pl}" data-dec="0">${pl}</b><div class="hclass">${heroClass(pl)}</div></div><svg class="hrad" viewBox="0 0 220 210" aria-hidden="true">${grid}${ax}<polygon points="${poly}" class="rpoly"/>${lab}</svg></div>
   <div class="hpstats">${P.map((x,i)=>`<div class="hps" style="--i:${i}"><span>${x[1]} ${x[0]}</span><b>${x[2]}</b><div class="hpb"><i style="--w:${x[2]}%"></i></div></div>`).join("")}</div>
   <p class="mut sm" style="margin-top:8px">Strength from your lifts vs standards · stamina from steps · recovery from sleep · discipline from logging (14 days) · fuel from protein days · grit from sessions vs plan.</p></section>`}
@@ -1305,7 +1335,7 @@ function heroBench(){const B=[...state.body].sort((a,b)=>a.d.localeCompare(b.d))
   const slope=(A,k)=>{const C=A.filter(e=>pd(L.d)-pd(e.d)<=120*DAY);if(C.length<3)return null;const x=C.map(e=>(pd(e.d)-pd(C[0].d))/(7*DAY)),y=C.map(e=>e[k]),n=x.length,mx=x.reduce((a,b)=>a+b)/n,my=y.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)**2}return sxx?sxy/sxx:null};
   let fr=slope(P,"pbf"),mr=slope(Mm,"smm");const fe=!(fr!=null&&fr<-.05),me=!(mr!=null&&mr>.02);if(fe)fr=-.35;if(me)mr=.08;fr=Math.max(fr,-.8);mr=Math.min(mr,.25);
   return{L,Lm,Lr,st,sm0,r0,fr,mr,fe,me}}
-const HBM={sp:{n:"Spider-Man",ic:"🕷️",pbf:()=>HSPB,smm:()=>HSPM,ratio:1.5},cap:{n:"Captain America",ic:"⭐",pbf:()=>+state.settings.heroBf||11,smm:()=>HCPM,ratio:1.6}};
+const HBM={sp:{n:"Spider-Man",ic:ico("spider"),pbf:()=>HSPB,smm:()=>HSPM,ratio:1.5},cap:{n:"Captain America",ic:ico("shield"),pbf:()=>+state.settings.heroBf||11,smm:()=>HCPM,ratio:1.6}};
 function vHeroBench(){const X=heroBench(),k=ui.hbm||"sp",H=HBM[k];
   const tabs=`<div class="seg2" style="margin:8px 0 12px">${Object.entries(HBM).map(([q,h])=>`<button data-a="hbm" data-k="${q}" class="${k===q?"on":""}" style="--c:var(--red)">${h.ic} ${h.n}</button>`).join("")}</div>`;
   if(!X)return`<section class="card hbench"><h2>You vs. the heroes</h2>${tabs}<p class="mut sm">Log a body scan with body fat % to see how close you are.</p></section>`;
@@ -1326,13 +1356,34 @@ function vHeroLadder(){const R=heroPts(),M=heroMs(),now=heroToday(),HG_=heroGate
       const cell=(lab,t,u,a,lowGood)=>t==null?"":`<span class="hmc"><i>${lab}</i><b>${t}${u}</b>${A&&a!=null?`<s class="${cmp(a,t,lowGood)}">${a}${u}</s>`:""}</span>`;
       const eta=!done&&M.rate>0?new Date(Date.now()+(k[1]-M.nowPts)/M.rate*DAY):null;
       body=`<div class="hmg">${cell("Weight",T.w,"",A&&A.w,true)}${cell("Body fat",T.pbf,"%",A&&A.pbf,true)}${T.smm!=null?cell("Muscle",T.smm,"",A&&A.smm,false):""}${T.wa!=null?cell("Waist",T.wa,"",A&&A.wa,true):""}</div>${eta?`<div class="hmt mut">At your current pace: around ${eta.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</div>`:done&&A?`<div class="hmt mut">${isCur?`Your latest scan (${short(A.d)}) shown below each target`:`Your numbers when you reached this rank (${short(A.d)})`}</div>`:""}`}}
-    return `<div class="hlr ${i<R.r?"done":i===R.r?"cur":""} ${cur?"nxt":""} ${i===HCAP?"fin":""}" style="--i:${i}">${i===R.r?'<i class="shn"></i>':""}<span class="hln2">${i<=R.r?"✓":i===HCAP?"🏁":i===HCAP-1?"🕷️":i+1}</span><div><b>${esc(k[0])}</b>${HG_[i]?`<div class="hmt hreq">Also needs${HG_[i].lab.replace(/^ \+/,"")}${HG_[i].ok?" ✓":""}</div>`:""}${body}</div><span class="mut sm">${fmt(k[1])} pts</span></div>`};
+    return `<div class="hlr ${i<R.r?"done":i===R.r?"cur":""} ${cur?"nxt":""} ${i===HCAP?"fin":""}" style="--i:${i}">${i===R.r?'<i class="shn"></i>':""}<span class="hln2">${i<=R.r?"✓":i===HCAP?ico("flag"):i===HCAP-1?ico("spider"):i+1}</span><div><b>${esc(k[0])}</b>${HG_[i]?`<div class="hmt hreq">Also needs${HG_[i].lab.replace(/^ \+/,"")}${HG_[i].ok?" ✓":""}</div>`:""}${body}</div><span class="mut sm">${fmt(k[1])} pts</span></div>`};
   return `<section class="card"><h2>Rank ladder & body milestones</h2><p class="mut sm">Where your body should be at each rank, on a straight line from your scan when the points started${M?` (${short(M.b0.d)}: ${M.b0.w} kg, ${M.b0.pbf}%)`:""} to Captain America: ${+state.settings.heroBf||11}% body fat with ${HCPM} kg of muscle (Spider-Man first: ${HSPB}% and ${HSPM} kg). Weight and waist in kg and cm. Green = on track, red = behind.</p>${M?"":`<p class="mut sm">Log a body scan (weight + body fat %) to unlock the body milestones.</p>`}<div class="hlad">${HRK.map(row).join("")}</div></section>`}
+
+function rankSplash(R){
+  if(document.getElementById("rksplash"))return;
+  const L=heroLast(),o=document.createElement("div");
+  o.id="rksplash";o.onclick=e=>{if(e.target===o)o.remove()};
+  o.innerHTML=`<div class="rkcard">
+    <div class="rkart">${artImg(HART[R.r],"")}${chev(Math.min(4,R.r+1),"big")}</div>
+    <div class="rkbody">
+      <div class="rkkick">NEW RANK UNLOCKED</div>
+      <div class="rktitle">${esc(R.rank)}</div>
+      <div class="rkstats">
+        <div><b>${L.pbf!=null?L.pbf+"%":"–"}</b><span>Body fat</span></div>
+        <div><b>${L.smm!=null?L.smm+" kg":"–"}</b><span>Muscle</span></div>
+        <div><b>${R.streak}</b><span>Day streak</span></div>
+      </div>
+      <button class="pri wide" onclick="document.getElementById('rksplash').remove()">Let's Go</button>
+    </div>
+  </div>`;
+  document.body.appendChild(o);
+  requestAnimationFrame(()=>o.classList.add("show"));
+}
 function heroFx(){if(!(ui.tab==="today"||(ui.tab==="progress"&&ui.sub==="hero")))return;const td=heroToday(),M=heroDay(td),ids=M.filter(m=>m.ok).map(m=>m.id),R=heroPts();
   ui.fx=ui.fx||{};const k="h"+td,prev=ui.fx[k];
   if(prev){const nw=ids.filter(x=>!prev.includes(x));if(nw.length){if(ids.length===5){setTimeout(()=>{confetti();sfx("win");toast("🎖️ Perfect day! All 5 Cap missions done (+8 pts)","gold")},500)}else{const m=M.find(x=>x.id===nw[0]);setTimeout(()=>toast(`🎖️ Mission complete: ${m.n} · ${ids.length}/5`,"good"),500)}}}
   ui.fx[k]=ids;
-  if(state.heroRk!=null&&R.r>state.heroRk){setTimeout(()=>{confetti();sfx("win");toast(`⭐ Promoted to ${R.rank}!`,"gold")},900)}
+  if(state.heroRk!=null&&R.r>state.heroRk){setTimeout(()=>{confetti();sfx("win");rankSplash(R)},900)}
   state.heroRk=R.r;try{const G=heroGear().filter(g=>g[4]).map(g=>g[0]),pv=state.heroGear;if(pv){const nw=G.filter(x=>!pv.includes(x));if(nw.length){const g=heroGear().find(x=>x[0]===nw[0]);setTimeout(()=>{confetti();sfx("quest");toast(`${g[1]} Gear unlocked: ${g[2]}!`,"gold")},1300)}}state.heroGear=G}catch(e){}}
 /* ===== Motion layer ===== */
 let fxPt={x:innerWidth/2,y:innerHeight/2},fxHit=null;
@@ -1359,7 +1410,7 @@ function vProgress(){
 const dsec=(k,title,body,open)=>`<details class="card" data-d="${k}" ${(ui.op&&ui.op[k]!=null?ui.op[k]:open)?"open":""}><summary><h2>${title}</h2></summary>${body}</details>`;
 function ibMap(sl,sf,P){const md=ui.ibm==="fat"&&sf?"fat":"mus",D=md==="fat"?sf:sl,Pd=P&&(md==="fat"?P.segf:P.segl);
   const cm=v=>v<90?"#d6283a":v<100?"#e0a200":v<=110?"#1d9448":"#2f6fe4",cf=v=>v<=100?"#1d9448":v<=160?"#e0a200":v<=250?"#e8572a":"#d6283a",c=k=>D[k]?(md==="fat"?cf:cm)(D[k][1]):"#555";
-  const S=(k,d)=>`<path d="${d}" fill="${c(k)}" class="ibz" style="--d:${["ra","la","tr","rl","ll"].indexOf(k)*60}ms"/>`;
+  const S=(k,d)=>`<path d="${d}" fill="${c(k)}" class="ibz" style="color:${c(k)};--d:${["ra","la","tr","rl","ll"].indexOf(k)*60}ms"/>`;
   const dl=k=>{if(!Pd||!Pd[k]||!D[k])return"";const x=Math.round((D[k][0]-Pd[k][0])*100)/100;if(!x)return"";const good=md==="fat"?x<0:x>0;return`<tspan fill="${good?"#2fbf71":"#ff6b6b"}" dx="3">${x>0?"+":""}${x}</tspan>`};
   const lab=(k,x,y,a)=>D[k]?`<text x="${x}" y="${y}" text-anchor="${a}" class="ibl"><tspan font-weight="700">${D[k][1]}%</tspan></text><text x="${x}" y="${y+13}" text-anchor="${a}" class="ibl2">${D[k][0]} kg${dl(k)}</text>`:"";
   const svg=`<svg viewBox="0 0 300 230" class="ibmap" role="img" aria-label="Segmental ${md==="fat"?"fat":"muscle"} map">
@@ -1371,7 +1422,12 @@ function ibMap(sl,sf,P){const md=ui.ibm==="fat"&&sf?"fat":"mus",D=md==="fat"?sf:
    ${lab("rl",128,180,"end")}${lab("ll",172,180,"start")}
    <text x="20" y="20" class="ibl2">RIGHT</text><text x="280" y="20" text-anchor="end" class="ibl2">LEFT</text></svg>`;
   const leg=md==="fat"?[["#1d9448","≤100%"],["#e0a200","100–160%"],["#e8572a","160–250%"],["#d6283a","over 250%"]]:[["#d6283a","under 90%"],["#e0a200","90–100%"],["#1d9448","100–110%"],["#2f6fe4","over 110%"]];
-  return`<div class="ibmw"><div class="fchd"><b>${md==="fat"?"Fat":"Muscle"} by body part</b><span class="seg2"><button data-a="ibm" data-k="mus" class="${md==="mus"?"on":""}" style="--c:var(--red)">Muscle</button>${sf?`<button data-a="ibm" data-k="fat" class="${md==="fat"?"on":""}" style="--c:var(--red)">Fat</button>`:""}</span></div>${svg}<div class="iblg">${leg.map(([q,t])=>`<span><i style="background:${q}"></i>${t}</span>`).join("")}</div><p class="mut sm">% of the ideal for your height. Small numbers: kg, with the change since the compared scan${md==="fat"?" (green = less fat)":" (green = more muscle)"}.</p></div>`}
+  const imPct=(a,b)=>a&&b?Math.abs(a-b)/Math.max(a,b)*100:0;
+  const iA=sl.la&&sl.ra?imPct(sl.la[0],sl.ra[0]):0;
+  const iL=sl.ll&&sl.rl?imPct(sl.ll[0],sl.rl[0]):0;
+  const maxIm=Math.max(iA,iL);
+  const imbHtml=maxIm>0?`<div class="ibimb ${maxIm<=5?"ok":""}">${maxIm<=5?"✓":ico("bolt")}<span>${maxIm<=5?`Left &amp; right balanced (within ${r1(maxIm)}%)`:`${iL>iA?"Legs":"Arms"} imbalance: ${r1(maxIm)}% difference — start single-${iL>iA?"leg":"arm"} sets on your weaker side.`}</span></div>`:"";
+  return`<div class="ibmw"><div class="fchd"><b>${md==="fat"?"Fat":"Muscle"} by body part</b><span class="seg2"><button data-a="ibm" data-k="mus" class="${md==="mus"?"on":""}" style="--c:var(--red)">Muscle</button>${sf?`<button data-a="ibm" data-k="fat" class="${md==="fat"?"on":""}" style="--c:var(--red)">Fat</button>`:""}</span></div>${svg}${imbHtml}<div class="iblg">${leg.map(([q,t])=>`<span><i style="background:${q}"></i>${t}</span>`).join("")}</div><p class="mut sm">% of the ideal for your height. Small numbers: kg, with the change since the compared scan${md==="fat"?" (green = less fat)":" (green = more muscle)"}.</p></div>`}
 function vInbody(){const S=state.settings,A=[...state.body].filter(e=>e.w&&e.pbf!=null&&e.smm!=null).sort((a,b)=>a.d.localeCompare(b.d));if(A.length<2)return`<section class="card"><h2>🔬 InBody analyzer</h2><p class="mut sm">Log at least two InBody scans (weight, muscle and body fat %) to see what improved.</p></section>`;
   const L=A[A.length-1],mode=ui.ibc||"prev",st=heroStartE(A),w4=[...A].reverse().find(e=>pd(L.d)-pd(e.d)>=25*DAY)||A[0],P=mode==="start"?st:mode==="4w"?w4:A[A.length-2],Pb=P===L?A[A.length-2]:P;
   const wk=Math.max(0.5,(pd(L.d)-pd(Pb.d))/(7*DAY)),fat=e=>bfmOf(e)??e.w*e.pbf/100,dW=L.w-Pb.w,dF=fat(L)-fat(Pb),dM=L.smm-Pb.smm,dP=L.pbf-Pb.pbf,dL=(L.w-fat(L))-(Pb.w-fat(Pb)),sg=(v,u)=>(v>0?"+":v<0?"−":"±")+Math.abs(r1(v))+u;
@@ -1387,7 +1443,7 @@ function vInbody(){const S=state.settings,A=[...state.body].filter(e=>e.w&&e.pbf
   if(L.pbf>20)work.push(`Body fat is ${L.pbf}%. About <b>${r1(toGo)} kg</b> more fat to lose to reach ${goal}%.`);else if(L.pbf<=goal)good.push(`You're at your ${goal}% body fat goal!`);else good.push(`Under 20% body fat. ${r1(toGo)} kg of fat to your ${goal}% goal.`);
   if(L.vfl!=null){if(L.vfl<=9)good.push(`Visceral fat level ${L.vfl}: healthy (under 10).`);else work.push(`Visceral fat level ${L.vfl} is high (10+). This fat around your organs drops with steady cutting and walking.`)}
   if(L.whr!=null){if(L.whr>0.9)work.push(`Waist-hip ratio ${L.whr} is above 0.90. It drops as belly fat goes.`);else if(L.whr>=0.88)work.push(`Waist-hip ratio ${L.whr} is borderline (healthy is under 0.90). It improves as belly fat comes off.`);else good.push(`Waist-hip ratio ${L.whr}: healthy.`)}
-  const sl=L.segl,sf=L.segf;if(sl){const arm=(sl.la[1]+sl.ra[1])/2,leg=(sl.ll[1]+sl.rl[1])/2;if(arm-leg>=5)work.push(`Legs are behind your upper body (legs ${r1(leg)}% vs arms ${r1(arm)}% of ideal muscle). Don't skip leg days.`);else good.push("Muscle is evenly spread between upper and lower body.");const im=(a,b)=>Math.abs(a-b)/Math.max(a,b)*100;const iL=im(sl.ll[0],sl.rl[0]),iA=im(sl.la[0],sl.ra[0]);if(Math.max(iL,iA)>5)work.push(`${iL>iA?"Legs":"Arms"}: one side is ${r1(Math.max(iL,iA))}% weaker. Add single-${iL>iA?"leg":"arm"} work starting with the weaker side.`);else good.push(`Left and right sides are balanced (within ${r1(Math.max(iL,iA))}%).`)}
+  const sl=L.segl,sf=L.segf;if(sl){const arm=(sl.la[1]+sl.ra[1])/2,leg=(sl.ll[1]+sl.rl[1])/2;if(arm-leg>=5)work.push(`Legs are behind your upper body (legs ${r1(leg)}% vs arms ${r1(arm)}% of ideal muscle). Don't skip leg days.`);else good.push("Muscle is evenly spread between upper and lower body.");const im=(a,b)=>Math.abs(a-b)/Math.max(a,b)*100;const iL=im(sl.ll[0],sl.rl[0]),iA=im(sl.la[0],sl.ra[0]);}
   if(sf&&sf.tr[1]>150)work.push(`Most of your remaining fat is on your belly (trunk fat ${sf.tr[1]}% of ideal vs about ${Math.round((sf.la[1]+sf.ll[1])/2)}% on arms and legs). Belly fat comes off last. Keep going.`);
   const Pv=Pb;if(L.score!=null&&Pv.score!=null&&L.score!==Pv.score)(L.score>Pv.score?good:work).push(`InBody score ${Pv.score} → <b>${L.score}</b>.`);
   const seg=sl?ibMap(sl,sf,Pb)+`<details class="ibseg"><summary><b>Segmental breakdown</b> <span class="mut sm">muscle and fat by body part</span></summary><div class="ibbody">${[["Left arm","la"],["Right arm","ra"],["Trunk","tr"],["Left leg","ll"],["Right leg","rl"]].map(([n,k])=>{const m=sl[k],f=sf&&sf[k];return `<div class="ibsg"><b>${n}</b><span>💪 ${m[0]} kg <i class="${m[1]<90?"bad":m[1]>110?"ok":""}">${m[1]}%</i></span>${f?`<span>🟡 ${f[0]} kg <i class="${f[1]>160?"bad":""}">${f[1]}%</i></span>`:""}</div>`}).join("")}</div><p class="mut sm">% = compared to the ideal for your height. Muscle 90–110% is normal; fat over 160% is marked as "over".</p></details>`:"";
@@ -2896,7 +2952,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-27e";
+const BUILD="2026-12-27f";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
