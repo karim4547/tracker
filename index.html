@@ -3218,6 +3218,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222b")){const A=s
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222c")){const d="2026-12-22";state.logs[d]=state.logs[d]||[];const N="Egyptian green salad ~400 g (incl. ~1 tsp oil)",o=state.logs[d].find(e=>/^Egyptian green salad/.test(e.n));if(o)Object.assign(o,{n:N,k:115,p:3,c:14,f:5});state.logs[d].push({id:uid(),n:N,k:115,p:3,c:14,f:5,q:1});state.seeded.push("l1222c")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222d")){(state.logs["2026-12-22"]||[]).forEach(e=>{if(/^Egyptian green salad/.test(e.n))Object.assign(e,{n:"Egyptian green salad ~400 g (lemon & vinegar, no oil)",k:80,p:3,c:14,f:1})});state.seeded.push("l1222d")}}catch(e){}
 try{ingUpgrade3()}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1227a")){const d="2026-12-27";state.logs[d]=state.logs[d]||[];state.logs[d].push({id:uid(),n:"Sizzler grilled fillet 300 g raw, Fresh Mushroom sauce, baked potato, sautéed vegetables",k:1350,p:75,c:85,f:75,q:1});state.seeded.push("l1227a")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("rkth1")){state.settings.rkTheme=1;state.seeded.push("rkth1");setTimeout(()=>{try{if(state.settings.skin!==rkSkin()){setSkin(rkSkin());toast(`Theme now follows your rank: ${RKSKN[rkSkin()]}`,"good")}}catch(e){}},600)}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1226c")){const o=(state.logs["2026-12-26"]||[]).find(e=>/^Fasolia \(green beans/.test(e.n));if(o)Object.assign(o,{n:"Fasolia (green beans in tomato sauce) ~150 g + 50 g extra sauce",k:140,p:3,c:13,f:9});state.seeded.push("l1226c")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1226b")){const d="2026-12-26";state.logs[d]=state.logs[d]||[];[["Rice with vermicelli 250 g + 5 g ghee",370,7,70,6],["Stewed beef 180 g (cooked)",370,54,0,16],["Fasolia (green beans in tomato sauce) ~150 g",100,2.5,10,6]].forEach(x=>state.logs[d].push({id:uid(),n:x[0],k:x[1],p:x[2],c:x[3],f:x[4],q:1}));state.seeded.push("l1226b")}}catch(e){}
@@ -3244,7 +3245,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-28c";
+const BUILD="2026-12-28d";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
