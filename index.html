@@ -1051,12 +1051,18 @@ function ciCard(){if(!ciDue())return"";const D=weekData(0),S=state.settings,B=[.
   ${prev?`<p class="mut sm">Last week: ${prev.w} kg${prev.waist?` · ${prev.waist} cm waist`:""} (${short(prev.d)})</p>`:""}
   <ul class="cil">${lines.map(l=>`<li>${l}</li>`).join("")}</ul>
   <div class="two"><button class="pri" data-a="cisave">Save check-in</button><button data-a="ciphoto">${ico("camera")} Photos</button></div></section>`}
+function msrCard(){if(ui.date!==ymd(new Date()))return"";const sn=+state.settings.msrSnz||0;if(sn&&Date.now()<sn)return"";const B=[...state.body].filter(e=>e.sh&&e.waist).sort((a,b)=>a.d.localeCompare(b.d)),L=B[B.length-1],d=L?Math.round((pd(ymd(new Date()))-pd(L.d))/DAY):null;if(d!=null&&d<30)return"";
+  return`<section class="card msrc"><div class="hh"><span class="bi" style="--c:#2fbf71">${ico("ruler")}</span><div class="grow"><b>${L?"Monthly measurements":"Measure your V-taper"}</b><div class="mut sm">${L?`Last done ${d} days ago (shoulders ${L.sh} cm, waist ${L.waist} cm).`:"Shoulders and waist unlock the V-taper check for every hero."}</div></div></div>
+  <div class="two" style="margin-top:10px"><label class="f">Shoulders (cm)<input type="number" step="0.5" inputmode="decimal" id="msh" placeholder="around, widest"></label><label class="f">Waist (cm)<input type="number" step="0.5" inputmode="decimal" id="mwa" placeholder="at the navel"></label></div>
+  <p class="mut sm" style="margin:6px 0 10px">Relaxed, morning. Shoulders: tape all the way around at the widest point. Waist: around at belly-button height.</p>
+  <div class="two"><button class="pri" data-a="msrsave">Save</button><button class="ghost" data-a="msrsnz">Later</button></div></section>`}
 function vToday(){
   const S=state.settings,L=state.logs[ui.date]||[],t=tot(L),left=S.kMax-t.k,k=t.k||1;
   const HUD=(S.skin||"dark")==="hud";
   return `${dnav()}
   ${heroStrip()}
   ${ciCard()}
+  ${msrCard()}
   ${bakCard()}
   ${HUD?hudCore(t,S):""}
   ${coachCard()}
@@ -2936,6 +2942,8 @@ document.addEventListener("click",e=>{
   else if(a==="delf"){state.foods=state.foods.filter(x=>x.id!==b.dataset.id);commit()}
   else if(a==="editf"){const x=state.foods.find(f=>f.id===b.dataset.id),f=document.getElementById("ff");if(x&&f){const dd=f.closest("details");if(dd)dd.open=true;for(const k of["id","n","u","k","p","c","f"])f.elements[k].value=x[k]??"";f.scrollIntoView({behavior:"smooth"});f.elements.n.focus()}}
   else if(a==="baknow"){bakNow()}
+  else if(a==="msrsnz"){state.settings.msrSnz=Date.now()+3*DAY;commit()}
+  else if(a==="msrsave"){const sh=parseFloat((document.getElementById("msh")||{}).value),wa=parseFloat((document.getElementById("mwa")||{}).value),td=ymd(new Date());if(!(sh>60&&sh<200)||!(wa>40&&wa<200)){toast("Enter both shoulders and waist in cm","warn");return}let e=state.body.find(x=>x.d===td);if(!e){e={d:td};state.body.push(e);state.body.sort((a,b)=>a.d.localeCompare(b.d))}e.sh=sh;e.waist=wa;commit();toast(`Saved · V-taper ${(sh/wa).toFixed(2)}`,"good")}
   else if(a==="cmai"){comicAI()}
   else if(a==="ydtog"){ui.ydOpen=!ui.ydOpen;render()}
   else if(a==="ydall"){ydAdd(null)}
@@ -3231,7 +3239,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-28a";
+const BUILD="2026-12-28b";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
