@@ -1525,6 +1525,11 @@ function heroBench(){const B=[...state.body].sort((a,b)=>a.d.localeCompare(b.d))
   let fr=slope(P,"pbf"),mr=slope(Mm,"smm");const fe=!(fr!=null&&fr<-.05),me=!(mr!=null&&mr>.02);if(fe)fr=-.35;if(me)mr=.08;fr=Math.max(fr,-.8);mr=Math.min(mr,.25);
   return{L,Lm,Lr,st,sm0,r0,fr,mr,fe,me}}
 const HBM=[
+ ["banner","Bruce Banner","flask",20,30.6,1.30,15],
+ ["wong","Wong","book",19,30.8,1.32,20],
+ ["loki","Loki","sparkle",18,31,1.34,25],
+ ["moon","Moon Knight","moon",17,31,1.36,28],
+ ["shang","Shang-Chi","swords",16,31,1.38,32],
  ["strange","Doctor Strange","wand",15,31,1.40,35],
  ["ant","Ant-Man","ant",14,31.5,1.42,40],
  ["hawk","Hawkeye","aim",13.5,32,1.45,45],
@@ -3201,7 +3206,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-27v";
+const BUILD="2026-12-27w";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
