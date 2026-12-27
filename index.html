@@ -1525,18 +1525,18 @@ function heroBench(){const B=[...state.body].sort((a,b)=>a.d.localeCompare(b.d))
   let fr=slope(P,"pbf"),mr=slope(Mm,"smm");const fe=!(fr!=null&&fr<-.05),me=!(mr!=null&&mr>.02);if(fe)fr=-.35;if(me)mr=.08;fr=Math.max(fr,-.8);mr=Math.min(mr,.25);
   return{L,Lm,Lr,st,sm0,r0,fr,mr,fe,me}}
 const HBM=[
- ["banner","Bruce Banner","flask",20,30.6,1.30,15],
- ["wong","Wong","book",19,30.8,1.32,20],
- ["loki","Loki","sparkle",18,31,1.34,25],
- ["moon","Moon Knight","moon",17,31,1.36,28],
- ["shang","Shang-Chi","swords",16,31,1.38,32],
- ["strange","Doctor Strange","wand",15,31,1.40,35],
- ["ant","Ant-Man","ant",14,31.5,1.42,40],
- ["hawk","Hawkeye","aim",13.5,32,1.45,45],
- ["star","Star-Lord","rocket",13,32.5,1.47,48],
+ ["wong","Wong","book",24,29.5,1.25,10],
+ ["banner","Bruce Banner","flask",20,30.5,1.30,15],
+ ["strange","Doctor Strange","wand",15,31,1.38,30],
+ ["hawk","Hawkeye","aim",14,32,1.42,40],
+ ["loki","Loki","sparkle",13,31,1.40,32],
+ ["moon","Moon Knight","moon",12.5,32,1.45,45],
+ ["ant","Ant-Man","ant",12,32.5,1.47,48],
  ["sp","Spider-Man","spider",()=>HSPB,()=>HSPM,1.50,55],
- ["falcon","Falcon","bird",11.5,33.5,1.55,60],
- ["panther","Black Panther","paw",11.5,34,1.57,65],
+ ["star","Star-Lord","rocket",11.5,33,1.50,55],
+ ["shang","Shang-Chi","swords",11,32.5,1.52,60],
+ ["falcon","Falcon","bird",11,33.5,1.55,62],
+ ["panther","Black Panther","paw",11,34,1.57,65],
  ["cap","Captain America","shield",()=>+state.settings.heroBf||11,()=>HCPM,1.60,75]].map(h=>({k:h[0],n:h[1],ic:h[2],pbf:typeof h[3]==="function"?h[3]:()=>h[3],smm:typeof h[4]==="function"?h[4]:()=>h[4],ratio:h[5],str:h[6]}));
 function heroStr(){try{const P=heroPower();return(P.find(x=>x[0]==="STRENGTH")||[])[2]??null}catch(e){return null}}
 function heroMatch(H,X,st){const c=v=>Math.max(0,Math.min(1,v)),M=[];const tp=H.pbf(),tm=H.smm();
@@ -1554,7 +1554,7 @@ function vHeroBench(){const X=heroBench();
   const tp=H.pbf(),tm=H.smm(),fw=X.L.pbf<=tp?0:(X.L.pbf-tp)/-X.fr,mw=X.Lm?(X.Lm.smm>=tm?0:(tm-X.Lm.smm)/X.mr):null,tot=Math.max(fw,mw||0),eta=tot>0?new Date(Date.now()+tot*7*DAY):null;
   const ratio=X.Lr?r2(X.Lr.sh/X.Lr.waist):null,ra0=X.r0?r2(X.r0.sh/X.r0.waist):null;
   const roster=R.map((r,i)=>`<button class="hro ${r.beat?"beat":""} ${i===nb?"next":""} ${r.H.k===H.k?"on":""}" data-a="hbm" data-k="${r.H.k}" style="--i:${i}"><span class="hroi">${ico(r.H.ic)}</span><span class="hron"><b>${esc(r.H.n)}</b><span class="hrob"><i style="width:${r.pct}%"></i></span></span><span class="hrop">${r.beat?ico("check"):r.pct+"%"}</span></button>`).join("");
-  return`<section class="card hbench"><h2>You vs. the heroes</h2><p class="mut sm">Physique benchmarks set by the app (not the actors' real stats), from easiest to hardest. Beat body fat, muscle, strength and V-taper to clear a hero.</p>
+  return`<section class="card hbench"><h2>You vs. the heroes</h2><p class="mut sm">Rough estimates of each hero's on-screen MCU physique (the actors' real numbers aren't public), easiest to hardest. Beat body fat, muscle, strength and V-taper to clear a hero.</p>
   <div class="hrsum"><b>${beaten}</b><span>of ${R.length} heroes cleared</span>${nb>=0?`<span class="mut sm">Next up: ${esc(R[nb].H.n)} · ${R[nb].pct}% there</span>`:`<span class="mut sm">Every hero cleared</span>`}</div>
   <div class="hros">${roster}</div>
   <div class="hbhd"><span class="hbic">${ico(H.ic)}</span><div class="grow"><div class="hsk">${sel.beat?"CLEARED":"BENCHMARK"} · ${esc(H.n.toUpperCase())}</div><b class="hbeta">${sel.beat?"You match this hero":tot<=0?"Body targets reached":`About ${Math.ceil(tot)} weeks away`}</b><div class="mut sm">${sel.beat?"Every target met. On to the next one.":eta?`Body targets around ${eta.toLocaleDateString("en-GB",{month:"short",year:"numeric"})} at your current pace`:"Body targets reached; finish strength and V-taper"}</div></div><span class="hbm">${sel.pct}<small>%</small></span></div>
@@ -3206,7 +3206,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-27w";
+const BUILD="2026-12-27x";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
