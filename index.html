@@ -3218,6 +3218,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222b")){const A=s
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222c")){const d="2026-12-22";state.logs[d]=state.logs[d]||[];const N="Egyptian green salad ~400 g (incl. ~1 tsp oil)",o=state.logs[d].find(e=>/^Egyptian green salad/.test(e.n));if(o)Object.assign(o,{n:N,k:115,p:3,c:14,f:5});state.logs[d].push({id:uid(),n:N,k:115,p:3,c:14,f:5,q:1});state.seeded.push("l1222c")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1222d")){(state.logs["2026-12-22"]||[]).forEach(e=>{if(/^Egyptian green salad/.test(e.n))Object.assign(e,{n:"Egyptian green salad ~400 g (lemon & vinegar, no oil)",k:80,p:3,c:14,f:1})});state.seeded.push("l1222d")}}catch(e){}
 try{ingUpgrade3()}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1229a")){const d="2026-12-29";state.logs[d]=state.logs[d]||[];state.logs[d].push({id:uid(),n:"Béchamel pasta (55 g dry pasta, 10 g butter, 10 g flour, 170 g full-fat milk)",k:420,p:13.5,c:57,f:15,q:1});state.seeded.push("l1229a")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("ingpasta1")){const nz=v=>String(v||"").toLowerCase().trim();[["Carbs","Pasta, dry (penne/spaghetti)",371,13,75,1.5],["Carbs","Pasta (cooked)",158,5.8,31,0.9],["Carbs","White flour",364,10,76,1]].forEach(a=>{if(!state.ing.some(x=>nz(x.n)===nz(a[1])))state.ing.push({id:uid(),cat:a[0],n:a[1],k:a[2],p:a[3],c:a[4],f:a[5]})});state.seeded.push("ingpasta1")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("ryzs1")){const S=state.settings;S.gym="ryzs";if(!S.dbR)S.dbR="2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40";const W=state.workouts.find(w=>w.d==="2026-12-28");if(W){W.gym="ryzs";for(const e of W.ex)if(e.gym==="uni")delete e.gym}state.seeded.push("ryzs1")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1227a")){const d="2026-12-27";state.logs[d]=state.logs[d]||[];state.logs[d].push({id:uid(),n:"Sizzler grilled fillet 300 g raw, Fresh Mushroom sauce, baked potato, sautéed vegetables",k:1350,p:75,c:85,f:75,q:1});state.seeded.push("l1227a")}}catch(e){}
@@ -3247,7 +3248,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-29a";
+const BUILD="2026-12-29b";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
