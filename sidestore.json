@@ -1,0 +1,21 @@
+{
+  "name": "Karim's Tracker",
+  "identifier": "com.karim4547.tracker.source",
+  "apps": [{
+    "name": "Karim's Tracker",
+    "bundleIdentifier": "com.karim4547.tracker",
+    "developerName": "Karim",
+    "localizedDescription": "Personal health, gym and calorie tracker.",
+    "iconURL": "https://raw.githubusercontent.com/karim4547/tracker/main/ios-app/resources/icon-1024.png",
+    "versions": [{
+      "version": "1.0.1",
+      "buildVersion": "1",
+      "date": "2026-12-31T23:06:01Z",
+      "downloadURL": "https://github.com/karim4547/tracker/releases/download/ios-latest/KarimsTracker.ipa",
+      "size": 1090061,
+      "minOSVersion": "15.0"
+    }],
+    "appPermissions": {"entitlements": [], "privacy": {}}
+  }],
+  "news": []
+}
