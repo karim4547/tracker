@@ -3277,6 +3277,7 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1230c")&&state.see
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("steps7k")){state.settings.steps=7000;state.seeded.push("steps7k");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1231a")){const d="2026-12-31";state.logs[d]=state.logs[d]||[];const o=state.logs[d].find(e=>/sun.?dried tomato|tomato chicken bowl/i.test(e.n||""));if(o){const q=o.q||1;Object.assign(o,{k:520/q,p:38/q,c:50/q,f:15/q})}else state.logs[d].push({id:uid(),n:"Sundried tomato chicken bowl",k:520,p:38,c:50,f:15,q:1});state.seeded.push("l1231a");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1231b")&&state.seeded.includes("l1231a")){const o=(state.logs["2026-12-31"]||[]).find(e=>/sun.?dried tomato|tomato chicken bowl/i.test(e.n||""));if(o){const q=o.q||1;Object.assign(o,{n:"Frenzi sun-dried tomato chicken bowl (extra chicken)",k:590/q,p:55/q,c:50/q,f:17/q})}state.seeded.push("l1231b");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
+try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1231c")&&state.seeded.includes("l1231a")){const o=(state.logs["2026-12-31"]||[]).find(e=>/sun.?dried tomato|tomato chicken bowl/i.test(e.n||""));if(o){const q=o.q||1;Object.assign(o,{n:"Frenzi sun-dried tomato chicken bowl",k:580/q,p:50/q,c:50/q,f:17/q})}state.seeded.push("l1231c");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("ingpasta1")){const nz=v=>String(v||"").toLowerCase().trim();[["Carbs","Pasta, dry (penne/spaghetti)",371,13,75,1.5],["Carbs","Pasta (cooked)",158,5.8,31,0.9],["Carbs","White flour",364,10,76,1]].forEach(a=>{if(!state.ing.some(x=>nz(x.n)===nz(a[1])))state.ing.push({id:uid(),cat:a[0],n:a[1],k:a[2],p:a[3],c:a[4],f:a[5]})});state.seeded.push("ingpasta1")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("ryzs1")){const S=state.settings;S.gym="ryzs";if(!S.dbR)S.dbR="2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40";const W=state.workouts.find(w=>w.d==="2026-12-28");if(W){W.gym="ryzs";for(const e of W.ex)if(e.gym==="uni")delete e.gym}state.seeded.push("ryzs1")}}catch(e){}
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("l1227a")){const d="2026-12-27";state.logs[d]=state.logs[d]||[];state.logs[d].push({id:uid(),n:"Sizzler grilled fillet 300 g raw, Fresh Mushroom sauce, baked potato, sautéed vegetables",k:1350,p:75,c:85,f:75,q:1});state.seeded.push("l1227a")}}catch(e){}
@@ -3306,7 +3307,7 @@ ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.rest
 render();
 setTimeout(()=>cloudPull(),800);window.__cp=cloudPull;
 }
-const BUILD="2026-12-31f";
+const BUILD="2026-12-31g";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
