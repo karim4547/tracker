@@ -1,0 +1,13 @@
+{
+  "appId": "com.karim4547.tracker",
+  "appName": "Karim's Tracker",
+  "webDir": "www",
+  "server": {
+    "url": "https://karim4547.github.io/tracker/",
+    "allowNavigation": ["karim4547.github.io"]
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#08130f"
+  }
+}
