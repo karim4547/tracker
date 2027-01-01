@@ -1,0 +1,12 @@
+{
+  "name": "tracker-health",
+  "version": "1.0.0",
+  "description": "Reads daily Apple Health data for Karim's Tracker",
+  "license": "MIT",
+  "author": "karim4547",
+  "repository": { "type": "git", "url": "https://github.com/karim4547/tracker" },
+  "main": "index.js",
+  "files": ["ios/", "TrackerHealth.podspec", "index.js"],
+  "capacitor": { "ios": { "src": "ios" } },
+  "peerDependencies": { "@capacitor/core": ">=7.0.0" }
+}

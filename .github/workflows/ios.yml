@@ -39,6 +39,9 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :UIViewControllerBasedStatusBarAppearance bool false" $PL || true
           /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string 'Take progress and meal photos.'" $PL || true
           /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string 'Pick progress and meal photos.'" $PL || true
+          /usr/libexec/PlistBuddy -c "Add :NSHealthShareUsageDescription string 'Read your steps, sleep, heart and weight to fill in your tracker.'" $PL || true
+          /usr/libexec/PlistBuddy -c "Add :NSHealthUpdateUsageDescription string 'The tracker does not write to Apple Health.'" $PL || true
+          grep -q TrackerHealth Podfile && echo "Health plugin linked" || (echo "Health plugin missing from Podfile"; ls; exit 1)
       - name: Build (unsigned)
         working-directory: ios-app/ios/App
         run: |
@@ -49,6 +52,19 @@ jobs:
           APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
           echo "Built: $APP"
           mkdir -p Payload && cp -R "$APP" Payload/
+          # Ad-hoc sign with the HealthKit entitlement so SideStore keeps it when it re-signs.
+          cat > health.entitlements <<'P'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>com.apple.developer.healthkit</key><true/>
+          <key>com.apple.developer.healthkit.access</key><array/>
+          </dict></plist>
+          P
+          A=Payload/$(basename "$APP")
+          find "$A/Frameworks" -maxdepth 1 \( -name "*.framework" -o -name "*.dylib" \) -exec codesign --force --sign - {} \; 2>/dev/null || true
+          codesign --force --sign - --entitlements health.entitlements "$A"
+          codesign -d --entitlements - "$A" 2>/dev/null | grep -q healthkit && echo "HealthKit entitlement embedded"
           zip -qry KarimsTracker.ipa Payload
           ls -la KarimsTracker.ipa
       - name: Publish to the ios-latest release
@@ -81,7 +97,7 @@ jobs:
                 "size": $SIZE,
                 "minOSVersion": "15.0"
               }],
-              "appPermissions": {"entitlements": [], "privacy": {}}
+              "appPermissions": {"entitlements": ["com.apple.developer.healthkit"], "privacy": {"NSHealthShareUsageDescription": "Read your steps, sleep, heart and weight to fill in your tracker."}}
             }],
             "news": []
           }

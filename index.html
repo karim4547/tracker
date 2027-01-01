@@ -900,7 +900,25 @@ async function cloudPull(manual){const id=gistId();if(!id||cloudBusy)return fals
     if(got){commit();render();toast(`⌚ Watch synced${last&&last.length?": "+last.slice(0,3).join(" · "):got>1?` (${got} days)`:""}`,"good")}else if(manual)toast("Already up to date. The Shortcut uploads on its schedule.","good");
     state.settings.gistOk=Date.now();return true}
   catch(e){if(manual)toast("Couldn't reach your sync note. Check the link in Settings → Apple Health.","warn");return false}finally{cloudBusy=0}}
-async function importHK(){if(gistId()){await cloudPull(1);return}try{const t=await navigator.clipboard.readText();const o=parseHK(t);if(o){applyHK(o);return}toast("Clipboard doesn't have Health data. Run the Shortcut first, or paste it in Settings → Apple Health.","warn")}catch(e){ui.op["Apple Health"]=true;location.hash="targets";toast("Couldn't read the clipboard. Paste it in the box here instead.","warn")}}
+async function importHK(){if(isNative()&&await nativeHK(1))return;if(gistId()){await cloudPull(1);return}try{const t=await navigator.clipboard.readText();const o=parseHK(t);if(o){applyHK(o);return}toast("Clipboard doesn't have Health data. Run the Shortcut first, or paste it in Settings → Apple Health.","warn")}catch(e){ui.op["Apple Health"]=true;location.hash="targets";toast("Couldn't read the clipboard. Paste it in the box here instead.","warn")}}
+/* ===== NATIVE APPLE HEALTH (iPhone app only) ===== */
+const isNative=()=>{try{return !!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()&&Capacitor.nativePromise&&Capacitor.getPlatform&&Capacitor.getPlatform()==="ios")}catch(e){return false}};
+let nhkBusy=0,nhkLast=0,nhkMsg="";
+function nhkClean(x){if(!x||!x.date)return null;const o={date:x.date},R=(k,f)=>{if(x[k]!=null&&isFinite(x[k]))o[k]=f(+x[k])};
+  R("steps",Math.round);R("active",Math.round);R("basal",Math.round);R("exmin",Math.round);R("flights",Math.round);R("dist",v=>Math.round(v*100)/100);
+  R("rhr",Math.round);R("hrv",Math.round);R("resp",r1);R("whr",Math.round);R("spo2",v=>Math.round((v<=1?v*100:v)*10)/10);
+  R("hr",Math.round);R("hrMin",Math.round);R("hrMax",Math.round);R("vo2",r1);R("weight",r1);
+  for(const k of["deep","core","rem","awake"])R(k,Math.round);if(x.sleepMin>0)o.sleep=Math.round(x.sleepMin/60*100)/100;
+  return Object.keys(o).length>1?o:null}
+async function nativeHK(manual){if(!isNative()||nhkBusy)return false;if(!manual&&Date.now()-nhkLast<600000)return false;nhkBusy=1;nhkLast=Date.now();
+  try{const P=(m,a)=>Capacitor.nativePromise("TrackerHealth",m,a||{});const av=await P("available");if(!av||!av.available)throw new Error("Apple Health isn't available on this device");
+    if(manual||!localStorage.getItem("trk-nhk-auth")){await P("request");localStorage.setItem("trk-nhk-auth","1")}
+    const r=await P("read",{days:manual?14:7}),D=(r&&r.days)||[];let n=0,last=null;const td=ymd(new Date());
+    for(const x of D){const o=nhkClean(x);if(!o)continue;const cur=(state.hk||{})[o.date]||{};if(Object.keys(o).every(k=>k==="date"||cur[k]===o[k]))continue;const b=applyHK(o,1);n++;if(o.date===td)last=b}
+    localStorage.setItem("trk-nhk-at",String(Date.now()));nhkMsg=D.length?"":"Connected, but no data came back. Check Settings → Health → Data Access & Devices → Tracker and turn everything on.";
+    if(n){render();if(manual||last)toast(`⌚ Apple Health synced${last&&last.length?": "+last.slice(0,3).join(" · "):` (${n} day${n>1?"s":""})`}`,"good")}else if(manual)toast(D.length?"⌚ Apple Health is up to date":"⌚ No Health data yet. Allow access in Settings → Health → Data Access & Devices → Tracker.",D.length?"good":"warn");
+    return true}
+  catch(e){nhkMsg=String(e&&e.message||e||"Couldn't read Apple Health");if(manual)toast("⌚ "+nhkMsg,"warn");return false}finally{nhkBusy=0}}
 const hkD=d=>{const h=(state.hk||{})[d]||{};return h.badd&&h.basal!=null?{...h,basal:h.basal+h.badd}:h};
 function hkBase(k,d,n){const out=[];const t=pd(d);for(let i=1;i<=n;i++){const x=new Date(t);x.setDate(x.getDate()-i);const v=hkD(ymd(x))[k];if(v!=null)out.push(v)}return out.length>=3?out.reduce((a,b)=>a+b,0)/out.length:null}
 function tBaseA(){const K=state.hk||{},v=Object.keys(K).map(d=>K[d]).filter(h=>h.temp!=null&&h.tdev!=null).map(h=>h.temp-h.tdev);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
@@ -923,7 +941,8 @@ function vWatch(){const d=ui.date,h=hkD(d),R=recovery(d),has=Object.keys(h).leng
   ${R?`<div class="rec" style="--c:${R.lv[1]}"><div class="rsc"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--soft)" stroke-width="9"/><circle class="arc" cx="42" cy="42" r="34" fill="none" stroke="${R.lv[1]}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(213.6*R.sc/100).toFixed(1)} 213.6" transform="rotate(-90 42 42)"/><text x="42" y="49" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">${R.sc}</text></svg></div><div><div class="mut sm">Recovery</div><b class="big2" style="color:${R.lv[1]}">${R.lv[0]}</b><p class="sm">${R.lv[2]}</p><p class="mut sm">${R.why.join(" · ")}${R.base?"":" · baseline builds after 3 days of syncs"}</p></div></div>`:""}
   <div class="wts">${T("👟",h.steps!=null?fmt(h.steps):null,"steps")}${T("🔥",h.active!=null?fmt(h.active):null,"active kcal")}${T("⚡",h.active!=null&&h.basal!=null?fmt(h.active+h.basal):null,"total burn")}${T("⏱",h.exmin!=null?fmt(h.exmin):null,"exercise min")}${T("❤️",h.rhr!=null?fmt(h.rhr):null,"resting bpm")}${T("📈",h.hrv!=null?fmt(h.hrv):null,"HRV ms")}${T("😴",h.sleep!=null?hmS(h.sleep*60):null,"asleep")}${T("🩸",h.spo2!=null?h.spo2+"%":null,"blood O₂")}${T("🧍",h.stand!=null?fmt(h.stand):null,"stand min")}${T("☀️",h.daylight!=null?fmt(h.daylight):null,"daylight min")}</div>
   <button class="ghost wide" data-a="gowa">📊 Full Watch analysis →</button><p class="mut sm">Synced ${h.t?new Date(h.t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):""}. ${gistId()?"Updates on its own from your Shortcut's schedule.":"Sync again later for updated numbers."}</p></section>`}
-function vHealthSet(){const S=state.settings;return `<details class="card" data-d="Apple Health" ${ui.op["Apple Health"]?"open":""}><summary><h2>⌚ Apple Health</h2></summary>
+function vHealthSet(){const S=state.settings,nat=isNative(),nat_t=+localStorage.getItem("trk-nhk-at")||0;return `<details class="card" data-d="Apple Health" ${ui.op["Apple Health"]?"open":""}><summary><h2>⌚ Apple Health</h2></summary>
+  ${nat?`<div class="tip"><b>📲 Direct from Apple Health:</b> the iPhone app reads your steps, sleep, heart and weight straight from Health every time you open it. No Shortcut needed. ${nat_t?`<b class="ok">Working ✓</b> Last read ${new Date(nat_t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}.`:""}${nhkMsg?`<br><span class="warn">${esc(nhkMsg)}</span>`:""}<div class="row" style="gap:8px;margin-top:8px"><button class="pri" data-a="nhknow">Read Apple Health now</button></div></div>`:""}
   <div class="tip"><b>✨ Auto-sync (no buttons):</b> your Shortcut uploads your Watch data to a private note on your GitHub on a schedule, and this app pulls it in every time you open it. ${gistId()?`<b class="ok">Connected ✓</b>`:"Set it up once after the basic Shortcut below works:"}</div>
   <ol class="guide">
    <li><b>Make the private note:</b> open <b>gist.github.com</b> (signed in). Filename <b>health.txt</b>, content <b>TRK</b>, then tap <b>Create secret gist</b>. Copy the page link and paste it here:</li></ol>
@@ -3039,7 +3058,7 @@ document.addEventListener("click",e=>{
   else if(a==="editf"){const x=state.foods.find(f=>f.id===b.dataset.id),f=document.getElementById("ff");if(x&&f){const dd=f.closest("details");if(dd)dd.open=true;for(const k of["id","n","u","k","p","c","f"])f.elements[k].value=x[k]??"";f.scrollIntoView({behavior:"smooth"});f.elements.n.focus()}}
   else if(a==="baknow"){bakNow()}
   else if(a==="sbin"){const em=(document.getElementById("sbe")||{}).value||"",pw=(document.getElementById("sbp")||{}).value||"";if(!em||!pw){toast("Enter your email and password.","warn");return}b.disabled=true;b.textContent="Signing in…";sbSignIn(em.trim(),pw).then(()=>sbSync(1)).catch(e=>{toast("Couldn't sign in: "+esc(e.message||e),"warn");render()})}
-  else if(a==="sbnow"){sbSync(1)}
+  else if(a==="sbnow"){sbSync(1)}else if(a==="nhknow"){nativeHK(1).then(()=>render())}
   else if(a==="sbout"){sbSet(null);sbMsg="";render();toast("Signed out of cloud sync. Your data stays on this device.","good")}
   else if(a==="rkth"){state.settings.rkTheme=b.checked?1:0;if(b.checked){setSkin(rkSkin());toast(`Theme set for your rank: ${RKSKN[rkSkin()]}`,"good")}else commit()}
   else if(a==="msrsnz"){state.settings.msrSnz=Date.now()+3*DAY;commit()}
@@ -3093,7 +3112,7 @@ document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.
 window.addEventListener("scroll",()=>{if(document.querySelector(".tipg")){clearTimeout(tipT);tipT=setTimeout(clearTips,400)}},{passive:true});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="exq"){const q=e.target.value.trim().toLowerCase();document.querySelectorAll(".libg").forEach(g=>{if(!q){g.hidden=g.dataset.r!==ui.exr;g.querySelectorAll(".librow").forEach(r=>r.hidden=false);return}let any=0;g.querySelectorAll(".librow").forEach(r=>{const m=r.dataset.nm.includes(q);r.hidden=!m;if(m)any=1});g.hidden=!any})}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="gaq"){e.preventDefault();const q=e.target.value.trim();if(q)gymAsk(q)}});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){cloudPull();try{sbSync()}catch(e){}}else if(sbA()){clearTimeout(sbT);try{syncMark();sbPush(1).catch(()=>{})}catch(e){}}if(document.visibilityState==="visible"&&ui.hkPend&&Date.now()-ui.hkPend<600000){render();const b=document.querySelector(".watch");if(b&&ui.tab==="today")b.scrollIntoView({behavior:"smooth",block:"center"});toast("Shortcut done? Tap ✓ to finish syncing","good")}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){cloudPull();try{sbSync()}catch(e){}try{nativeHK()}catch(e){}}else if(sbA()){clearTimeout(sbT);try{syncMark();sbPush(1).catch(()=>{})}catch(e){}}if(document.visibilityState==="visible"&&ui.hkPend&&Date.now()-ui.hkPend<600000){render();const b=document.querySelector(".watch");if(b&&ui.tab==="today")b.scrollIntoView({behavior:"smooth",block:"center"});toast("Shortcut done? Tap ✓ to finish syncing","good")}});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS[h]&&h!==ui.tab){ui.tab=h;ui.msg="";ui.enter=1;render();window.scrollTo(0,0)}});
 try{if(!state.achInit)checkAch()}catch(e){}
 try{if((state.ingv||0)<4){ingUp3();localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
@@ -3356,9 +3375,9 @@ try{state.seeded=state.seeded||[];if(!state.seeded.includes("inbody1122")){const
 try{state.seeded=state.seeded||[];if(!state.seeded.includes("lychee1")){if(!state.foods.some(f=>/^Lychee warm bowl/.test(f.n)))state.foods.unshift({id:uid(),n:"Lychee warm bowl (corn + red beans)",u:"1 bowl",k:960,p:67,c:115,f:27});state.seeded.push("lychee1");localStorage.setItem("ft-state",JSON.stringify(state))}}catch(e){}
 ui.enter=1;if(ui.restEnd>Date.now())restI=setInterval(tickRest,250);else ui.restEnd=0;
 render();
-setTimeout(()=>cloudPull(),800);setTimeout(()=>{try{sbSync()}catch(e){}},1200);window.__cp=cloudPull;
+setTimeout(()=>cloudPull(),800);setTimeout(()=>{try{sbSync()}catch(e){}try{nativeHK()}catch(e){}},1200);window.__cp=cloudPull;
 }
-const BUILD="2027-01-01a";
+const BUILD="2027-01-01b";
 (function(){let drag=null;const set=(el,x)=>{const r=el.getBoundingClientRect();el.style.setProperty("--x",Math.max(0,Math.min(100,(x-r.left)/r.width*100))+"%")};
   document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest("#phcmp");if(el){drag=el;set(el,e.clientX)}});
   document.addEventListener("pointermove",e=>{if(drag)set(drag,e.clientX)});
