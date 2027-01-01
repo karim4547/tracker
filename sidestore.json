@@ -8,14 +8,14 @@
     "localizedDescription": "Personal health, gym and calorie tracker.",
     "iconURL": "https://raw.githubusercontent.com/karim4547/tracker/main/ios-app/resources/icon-1024.png",
     "versions": [{
-      "version": "1.0.1",
-      "buildVersion": "1",
-      "date": "2026-12-31T23:06:01Z",
+      "version": "1.0.3",
+      "buildVersion": "3",
+      "date": "2027-01-01T01:28:53Z",
       "downloadURL": "https://github.com/karim4547/tracker/releases/download/ios-latest/KarimsTracker.ipa",
-      "size": 1090061,
+      "size": 1159285,
       "minOSVersion": "15.0"
     }],
-    "appPermissions": {"entitlements": [], "privacy": {}}
+    "appPermissions": {"entitlements": ["com.apple.developer.healthkit"], "privacy": {"NSHealthShareUsageDescription": "Read your steps, sleep, heart and weight to fill in your tracker."}}
   }],
   "news": []
 }
